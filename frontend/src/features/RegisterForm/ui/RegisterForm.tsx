@@ -1,3 +1,5 @@
+import './styles.scss';
+
 const RegisterForm = () => {
   return (
     <form action="" className="register-form">
@@ -17,7 +19,7 @@ const RegisterForm = () => {
         <label htmlFor="register-form__password-input">Повторите пароль:</label>
         <input id="register-form__check-password-input" type="text" />
       </div>
-      <button></button>
+      <button className="primary-button register-form__button">зарегестрироваться</button>
     </form>
   );
 };

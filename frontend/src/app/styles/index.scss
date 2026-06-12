@@ -1,5 +1,6 @@
 @use './reset';
 @use './mixins';
+@use './variables';
 
 body {
   width: 100%;
@@ -15,4 +16,16 @@ body {
 
 html.no-scroll {
   scrollbar-gutter: auto;
+}
+
+.primary-button {
+  padding: 10px;
+  border: v.$button-border;
+  border-radius: 4px;
+
+  @include m.transition(background-color);
+
+  &:hover {
+    background-color: v.$button-color;
+  }
 }
