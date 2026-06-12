@@ -1,0 +1,53 @@
+// Центрирование через Flexbox
+@mixin flex-center($direction: row) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: $direction;
+}
+
+// Миксин для быстрого распределения элементов по сторонам
+@mixin flex-between($align: center, $wrap: nowrap) {
+  display: flex;
+  justify-content: space-between;
+  align-items: $align;
+  flex-wrap: $wrap;
+}
+
+// Миксин для вертикального Flexbox (колонки)
+@mixin flex-column($justify: flex-start, $align: stretch, $gap: 0) {
+  display: flex;
+  flex-direction: column;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+// Идеальное позиционирование по центру внутри relative-родителя
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// Быстрое создание псевдоэлемента
+@mixin pseudo($display: block, $pos: absolute, $content: '') {
+  content: $content;
+  display: $display;
+  position: $pos;
+}
+
+// Быстрое создание анимаций для определённых событий
+@mixin transition($properties...) {
+  $result: ();
+  @each $property in $properties {
+    $result: append($result, $property 0.25s cubic-bezier(0.4, 0, 0.2, 1), comma);
+  }
+  transition: $result;
+}
+
+// Перевод пикселей в rem
+@function rem($pixels, $context: 16) {
+  @return ($pixels / $context) * 1rem;
+}

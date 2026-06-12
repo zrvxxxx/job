@@ -9,5 +9,15 @@ export default defineConfig({
 		alias: { 
 			'@': path.resolve(__dirname, './src'), 
 		}
-	}
+	},
+	css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: `
+          @use "@/app/styles/_variables.scss" as v;
+          @use "@/app/styles/_mixins.scss" as m;
+        `,
+      },
+    },
+  },
 });
