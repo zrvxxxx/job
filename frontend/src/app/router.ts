@@ -8,7 +8,16 @@ const router = createBrowserRouter([
   {
     path: '/',
     Component: App,
-    children: [{ index: true, Component: HomePage }],
+    children: [
+      { index: true, Component: HomePage },
+      {
+        path: 'register',
+        async lazy() {
+          const { default: RegisterPage } = await import('@/pages/RegisterPage');
+          return { Component: RegisterPage };
+        },
+      },
+    ],
   },
 ]);
 
