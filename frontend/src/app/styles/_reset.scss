@@ -45,7 +45,7 @@ video,
 canvas,
 svg {
   display: block;
-  max-width: 100%; // Картинка никогда не вылезет за пределы своего родителя 
+  max-width: 100%; // Картинка никогда не вылезет за пределы своего родителя
   height: auto; // Сохраняем пропорции
 }
 
@@ -63,7 +63,7 @@ select {
 // Настройки конкретно для кнопок
 button {
   cursor: pointer;
-  
+
   &:disabled {
     cursor: default; // Если кнопка заблокирована — курсор обычный
   }
@@ -94,7 +94,7 @@ table {
   html:focus-within {
     scroll-behavior: auto;
   }
-  
+
   *,
   *::before,
   *::after {

@@ -2,5 +2,13 @@
 @use './mixins';
 
 body {
-    font-family: 'Roboto', sans-serif;
+  width: 100%;
+  height: 100%;
+  padding-top: 60px;
+  font-family: 'Roboto', sans-serif;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
 }

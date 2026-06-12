@@ -1,13 +1,16 @@
-import { Outlet } from 'react-router'
-import './styles/index.scss'
+import { Outlet } from 'react-router';
+
+import Header from '@/widgets/Header';
+
+import './styles/index.scss';
 
 function App() {
   return (
     <>
-      <header></header>
+      <Header />
       <Outlet />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

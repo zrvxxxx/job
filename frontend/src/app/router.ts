@@ -1,15 +1,15 @@
-import { createBrowserRouter } from "react-router"
-import App from "./App"
-import Home from "@/pages/Home"
+import { createBrowserRouter } from 'react-router';
+
+import App from './App';
+
+import Home from '@/pages/Home';
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     Component: App,
-    children: [
-        { index: true, Component: Home }
-    ]
+    children: [{ index: true, Component: Home }],
   },
-])
+]);
 
-export default router
+export default router;

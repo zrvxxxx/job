@@ -1,9 +1,5 @@
 const Home = () => {
-    return (
-        <>
-        asfasd
-        </>
-    )
-}
+  return <></>;
+};
 
-export default Home
+export default Home;
