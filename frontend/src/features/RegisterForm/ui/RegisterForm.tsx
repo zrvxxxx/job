@@ -1,25 +1,63 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+
+import FormInputFieldErrorMessage from '@/shared/ui/FormInputFieldErrorMessage';
+
+import onSubmit from '../model/onSubmit';
+import {
+  RegisterFormSchema,
+  type RegisterForm as RegisterFormType,
+} from '../model/RegisterFormSchema';
 import './styles.scss';
 
 const RegisterForm = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<RegisterFormType>({
+    resolver: zodResolver(RegisterFormSchema),
+    defaultValues: {
+      email: '',
+      name: '',
+      password: '',
+      confirmPassword: '',
+    },
+  });
+
   return (
-    <form action="" className="register-form">
+    <form onSubmit={handleSubmit(onSubmit)} action="" className="register-form">
       <div className="register-form__email">
-        <label htmlFor="register-form__email-input">Введите почту:</label>
-        <input id="register-form__email-input" type="email" />
+        <label htmlFor="register-form__email-label">Введите почту:</label>
+        {errors.email?.message ? <FormInputFieldErrorMessage text={errors.email.message} /> : null}
+        <input {...register('email')} id="register-form__email-input" type="email" />
       </div>
       <div className="register-form__name">
-        <label htmlFor="register-form__name-input">Введите имя:</label>
-        <input id="register-form__name-input" type="text" />
+        <label htmlFor="register-form__name-label">Введите имя:</label>
+        {errors.name?.message ? <FormInputFieldErrorMessage text={errors.name.message} /> : null}
+        <input {...register('name')} id="register-form__name-input" type="text" />
       </div>
       <div className="register-form__password">
-        <label htmlFor="register-form__password-input">Введите пароль:</label>
-        <input id="register-form__password-input" type="text" />
+        <label htmlFor="register-form__password-label">Введите пароль:</label>
+        {errors.password?.message ? (
+          <FormInputFieldErrorMessage text={errors.password.message} />
+        ) : null}
+        <input {...register('password')} id="register-form__password-input" type="text" />
       </div>
-      <div className="register-form__check-password">
-        <label htmlFor="register-form__password-input">Повторите пароль:</label>
-        <input id="register-form__check-password-input" type="text" />
+      <div className="register-form__confirm-password">
+        <label htmlFor="register-form__confirm-password-label">Повторите пароль:</label>
+        {errors.confirmPassword?.message ? (
+          <FormInputFieldErrorMessage text={errors.confirmPassword.message} />
+        ) : null}
+        <input
+          {...register('confirmPassword')}
+          id="register-form__confirm-password-input"
+          type="text"
+        />
       </div>
-      <button className="primary-button register-form__button">зарегестрироваться</button>
+      <button className="primary-button register-form__button">
+        {isSubmitting ? '...регистрация' : 'зарегестрироваться'}
+      </button>
     </form>
   );
 };
