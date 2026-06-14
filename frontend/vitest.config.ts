@@ -13,6 +13,6 @@ export default defineConfig({
     test: {
         globals: true,
         environment: 'jsdom',
-        setupFiles: ['./src/shared/tests/setup.ts'],
+        setupFiles: ['./tests/setup.ts'],
     },
 });
