@@ -15,6 +15,7 @@ class UserController {
   async register(req: Request, res: Response) {
     try {
         const userRegisterDto = UserRegisterDto.create(req.body)
+        await this.UserService.register(userRegisterDto)
         res.status(201).json({
             success: true,
         })
