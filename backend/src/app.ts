@@ -1,0 +1,18 @@
+import cors from 'cors';
+import express from 'express';
+
+import pool from './config/postgres.js';
+import UserController from './modules/users/user.controller.js';
+import UserRepository from './modules/users/user.repository.js';
+import UserService from './modules/users/user.service.js';
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const userRepository = new UserRepository(pool);
+const userService = new UserService(userRepository);
+const userController = new UserController(userService);
+app.use('/register', userController.router);
+
+export default app;

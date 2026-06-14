@@ -29,7 +29,13 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     
-    "skipLibCheck": true               
+    "skipLibCheck": true,
+
+    "ignoreDeprecations": "6.0",
+    "baseUrl": "./src",
+    "paths": {
+      "@/*": ["*"]
+    }
   },
   "include": ["src/**/*"],             
   "exclude": [                         
