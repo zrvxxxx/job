@@ -3,11 +3,11 @@ import { useForm } from 'react-hook-form';
 
 import FormInputFieldErrorMessage from '@/shared/ui/FormInputFieldErrorMessage';
 
-import onSubmit from '../model/onSubmit';
 import {
   RegisterFormSchema,
   type RegisterForm as RegisterFormType,
 } from '../model/RegisterFormSchema';
+import useUserRegister from '../model/useUserRegister';
 import './styles.scss';
 
 const RegisterForm = () => {
@@ -24,6 +24,8 @@ const RegisterForm = () => {
       confirmPassword: '',
     },
   });
+
+  const { onSubmit } = useUserRegister();
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} action="" className="register-form">

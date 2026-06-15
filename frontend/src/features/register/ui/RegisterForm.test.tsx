@@ -1,12 +1,19 @@
+import { QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
+
+import { queryClient } from '@/app/queryClient';
 
 import RegisterForm from './RegisterForm';
 
 describe('RegisterForm', () => {
   beforeEach(() => {
-    render(<RegisterForm />);
+    render(
+      <QueryClientProvider client={queryClient}>
+        <RegisterForm />
+      </QueryClientProvider>,
+    );
   });
 
   it('Проверка структуры формы на соответствие ожидаемой', () => {
