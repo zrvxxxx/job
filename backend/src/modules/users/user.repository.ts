@@ -19,7 +19,7 @@ class UserRepository {
     name: string;
     email: string;
   }): Promise<boolean> {
-    const query = 'SELECT EXISTS (SELECT 1 FROM users WHERE name = $1 OR email = $2';
+    const query = 'SELECT EXISTS (SELECT 1 FROM users WHERE name = $1 OR email = $2)';
     const { rows } = await this.pool.query(query, [name, email]);
     return rows[0].exists;
   }
