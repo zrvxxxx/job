@@ -21,7 +21,8 @@ class UserController {
       res.status(201).json({
         success: true,
       });
-    } catch {
+    } catch(error: any) {
+      console.error(error)
       res.status(400).json({
         success: false,
       });
