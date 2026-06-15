@@ -6,10 +6,12 @@ import type UserService from './user.service.js';
 class UserController {
   public readonly router = Router();
 
-  constructor(private readonly UserService: UserService) {}
+  constructor(private readonly UserService: UserService) {
+    this.initRoutes()
+  }
 
   async initRoutes() {
-    this.router.post('/', this.register);
+    this.router.post('/', this.register.bind(this));
   }
 
   async register(req: Request, res: Response) {
