@@ -7,7 +7,7 @@
     "module": "nodenext",              
     "moduleResolution": "nodenext",    
     "lib": ["ES2022"],                
-    "types": ["node"],               
+    "types": ["node", "vitest/globals"],               
 
     "sourceMap": true,                 
     "declaration": false,              

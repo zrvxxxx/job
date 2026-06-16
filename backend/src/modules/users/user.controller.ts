@@ -10,7 +10,7 @@ class UserController {
     this.initRoutes()
   }
 
-  async initRoutes() {
+  private initRoutes() {
     this.router.post('/', this.register.bind(this));
   }
 
