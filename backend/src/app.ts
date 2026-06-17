@@ -13,6 +13,6 @@ app.use(express.json());
 const userRepository = new UserRepository(pool);
 const userService = new UserService(userRepository);
 const userController = new UserController(userService);
-app.use('/register', userController.router);
+app.use('/user', userController.router);
 
 export default app;

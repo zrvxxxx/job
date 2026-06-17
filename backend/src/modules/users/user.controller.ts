@@ -7,7 +7,7 @@ class UserController {
   public readonly router = Router();
 
   constructor(private readonly UserService: UserService) {
-    this.initRoutes()
+    this.initRoutes();
   }
 
   private initRoutes() {
@@ -21,8 +21,8 @@ class UserController {
       res.status(201).json({
         success: true,
       });
-    } catch(error: any) {
-      console.error(error)
+    } catch (error: any) {
+      console.error(error);
       res.status(400).json({
         success: false,
       });

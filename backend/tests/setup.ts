@@ -1,8 +1,9 @@
-import { afterEach, vi } from 'vitest';
 import dotenv from 'dotenv'
+import { afterEach, vi } from 'vitest';
 
 dotenv.config({
-  path: '.env.test',
+  path: '../.env.test',
+  override: true,
 })
 
 afterEach(() => {

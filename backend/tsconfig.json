@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "rootDir": "./src",
+    "rootDir": ".",
     "outDir": "./dist",
 
     "target": "ES2022",                
@@ -32,16 +32,14 @@
     "skipLibCheck": true,
 
     "ignoreDeprecations": "6.0",
-    "baseUrl": "./src",
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["*"]
+      "@/*": ["src/*"]
     }
   },
-  "include": ["src/**/*"],             
+  "include": ["src/**/*", "tests/**/*"],             
   "exclude": [                         
     "node_modules", 
-    "dist", 
-    "**/*.spec.ts",                    
-    "**/*.test.ts"
+    "dist" 
   ]
 }
