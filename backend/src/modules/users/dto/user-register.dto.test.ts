@@ -36,4 +36,29 @@ describe('UserRegisterDto', () => {
 
         expect(createUserRegisterDto).toThrow()
     })
+
+    it('Проверка что при отсутствии @ в поле почты dto вернёт ошибку', () => {
+        const createUserRegisterDto = () => {
+            UserRegisterDto.create({
+                name: 'oleg',
+                email: 'asdfasdfgmail.com',
+                password: 'aasfd1414aA!',
+            })
+        }
+
+        expect(createUserRegisterDto).toThrow()
+    })
+
+
+    it('Проверка что при отсутствии спец символа в строке пароля dto вернёт ошибку', () => {
+        const createUserRegisterDto = () => {
+            UserRegisterDto.create({
+                name: 'oleg',
+                email: 'asdfasdf@gmail.com',
+                password: 'aasfd1414aA',
+            })
+        }
+
+        expect(createUserRegisterDto).toThrow()
+    })
 })
