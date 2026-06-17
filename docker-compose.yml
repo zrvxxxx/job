@@ -36,6 +36,20 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_DB=${POSTGRES_NAME}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+  test-postgres-db:
+    image: postgres:16-alpine
+    restart: always
+    volumes: 
+      - test_pg_data:/var/lib/postgresql/data
+    ports: 
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_DB=${POSTGRES_NAME}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    env_file: 
+      - .env.test
 
 volumes:
   pg_data:  
+  test_pg_data:
