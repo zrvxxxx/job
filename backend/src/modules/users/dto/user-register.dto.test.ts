@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { UserRegisterDto } from './user-register.dto';
+import { UserRegisterDto } from './user-register.dto.js';
 
 describe('UserRegisterDto', () => {
   it('Проверка что dto создаётся корректно', () => {
