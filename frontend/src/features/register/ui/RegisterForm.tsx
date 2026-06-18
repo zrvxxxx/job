@@ -30,45 +30,45 @@ const RegisterForm = () => {
   return (
     <form onSubmit={handleSubmit(onSubmit)} action="" className="register-form">
       <div className="register-form__email">
-        <label htmlFor="register-form__email-label">Введите почту:</label>
+        <label htmlFor="register-form__email">Введите почту:</label>
         {errors.email?.message ? <FormInputFieldErrorMessage text={errors.email.message} /> : null}
         <input
           {...register('email')}
-          id="register-form__email-input"
+          id="register-form__email"
           type="email"
           aria-label="Ввод почты"
         />
       </div>
       <div className="register-form__name">
-        <label htmlFor="register-form__name-label">Введите имя:</label>
+        <label htmlFor="register-form__name">Введите имя:</label>
         {errors.name?.message ? <FormInputFieldErrorMessage text={errors.name.message} /> : null}
         <input
           {...register('name')}
-          id="register-form__name-input"
+          id="register-form__name"
           type="text"
           aria-label="Ввод имени"
         />
       </div>
       <div className="register-form__password">
-        <label htmlFor="register-form__password-label">Введите пароль:</label>
+        <label htmlFor="register-form__password">Введите пароль:</label>
         {errors.password?.message ? (
           <FormInputFieldErrorMessage text={errors.password.message} />
         ) : null}
         <input
           {...register('password')}
-          id="register-form__password-input"
+          id="register-form__password"
           type="text"
           aria-label="Ввод пароля"
         />
       </div>
       <div className="register-form__confirm-password">
-        <label htmlFor="register-form__confirm-password-label">Подтвердите пароль:</label>
+        <label htmlFor="register-form__confirm-password">Подтвердите пароль:</label>
         {errors.confirmPassword?.message ? (
           <FormInputFieldErrorMessage text={errors.confirmPassword.message} />
         ) : null}
         <input
           {...register('confirmPassword')}
-          id="register-form__confirm-password-input"
+          id="register-form__confirm-password"
           type="text"
           aria-label="Подтверждение пароля"
         />
