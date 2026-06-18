@@ -13,12 +13,59 @@ test.describe('RegisterForm', () => {
         await expect(page.getByText('Пароль должен содержать как минимум 8-мь символов')).toBeVisible()
     })
 
-    test('', async ({ page }) => {
-        await page.getByLabel(/Введите почту:/i).fill('oleggmail.com')
-        await page.getByLabel('Введите имя:').fill('oleg')
-        await page.getByLabel('Введите пароль:').fill('14532safafA!sadf')
-        await page.getByLabel('Подтвердите пароль:').fill('14532safafA!sadf')
+    test('Проверка что при вводе неккоректной почты форма выдаёт ошибку', async ({ page }) => {
+        await page.getByLabel('Ввод почты').fill('oleg@gmailcom')
+        await page.getByLabel('Ввод имени').fill('oleg')
+        await page.getByLabel('Ввод пароля').fill('14532safafA!sadf')
+        await page.getByLabel('Подтверждение пароля').fill('14532safafA!sadf')
+
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
 
         await expect(page.getByText('Некорректная почта')).toBeVisible()
+    })
+
+    test('Проверка что при вводе пароля без заглавной буквы форма выдаёт ошибку', async ({ page }) => {
+        await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
+        await page.getByLabel('Ввод имени').fill('oleg')
+        await page.getByLabel('Ввод пароля').fill('14532safaf!sadf')
+        await page.getByLabel('Подтверждение пароля').fill('14532safaf!sadf')
+
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+        await expect(page.getByText('Пароль должен содержать хотя бы одну заглавную (большую) букву')).toBeVisible()
+    })
+
+    test('Проверка что при вводе пароля без строчной буквы форма выдаёт ошибку', async ({ page }) => {
+        await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
+        await page.getByLabel('Ввод имени').fill('oleg')
+        await page.getByLabel('Ввод пароля').fill('145322222!A')
+        await page.getByLabel('Подтверждение пароля').fill('145322222!A')
+
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+        await expect(page.getByText('Пароль должен содержать хотя бы одну строчную (маленькую) букву')).toBeVisible()
+    })
+
+    test('Проверка что при вводе пароля без цифры форма выдаст ошибку', async ({ page }) => {
+        await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
+        await page.getByLabel('Ввод имени').fill('oleg')
+        await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A')
+        await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A')
+
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+        await expect(page.getByText('Пароль должен содержать хотя бы одну цифру')).toBeVisible()
+    })
+
+
+    test('Проверка что если подтверждаемый пароль не совпадет форма выдаст ошибку', async ({ page }) => {
+        await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
+        await page.getByLabel('Ввод имени').fill('oleg')
+        await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234')
+        await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A244141')
+
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+        await expect(page.getByText('Пароли не совпадают')).toBeVisible()
     })
 })
