@@ -1,5 +1,7 @@
 @use './reset';
 @use './mixins';
+@use './variables';
+@use './utilities';
 
 body {
   width: 100%;
@@ -11,4 +13,16 @@ body {
 #root {
   width: 100%;
   height: 100%;
+}
+
+.primary-button {
+  padding: 10px;
+  border: v.$button-border;
+  border-radius: 4px;
+
+  @include m.transition(background-color);
+
+  &:hover {
+    background-color: v.$button-color;
+  }
 }

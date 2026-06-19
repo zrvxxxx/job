@@ -71,6 +71,17 @@ export default tseslint.config(
             'sibling',
             'index',
           ],
+
+          pathGroups: [
+            {
+              pattern: '@/**',
+              group: 'internal',
+              position: 'before',
+            },
+          ],
+
+          pathGroupsExcludedImportTypes: ['builtin'],
+
           alphabetize: {
             order: 'asc',
             caseInsensitive: true,

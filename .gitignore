@@ -13,6 +13,9 @@ dist-ssr
 *.local
 
 .env
+.env.test
+
+test-results
 
 # Editor directories and files
 .vscode/*

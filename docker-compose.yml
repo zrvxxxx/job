@@ -1,0 +1,74 @@
+services: 
+  nginx: 
+    image: nginx:stable-alpine
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
+  frontend:
+    build: ./frontend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules/
+    ports:
+      - "5173:5173"
+  backend:
+    build: ./backend
+    volumes:
+      - ./backend:/app
+      - /app/dist/
+      - /app/node_modules/
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+  postgres-db:
+    image: postgres:16-alpine
+    restart: always
+    volumes: 
+      - pg_data:/var/lib/postgresql/data
+    ports: 
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_DB=${POSTGRES_NAME}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+  test-nginx: 
+    image: nginx:stable-alpine
+    volumes:
+      - ./nginx/nginx.test.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - test-backend
+  test-backend:
+    build: ./backend
+    volumes:
+      - ./backend:/app
+      - /app/dist/
+      - /app/node_modules/
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.test
+  test-postgres-db:
+    image: postgres:16-alpine
+    restart: always
+    volumes: 
+      - test_pg_data:/var/lib/postgresql/data
+    ports: 
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_DB=${POSTGRES_NAME}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    env_file: 
+      - .env.test
+
+volumes:
+  pg_data:  
+  test_pg_data:
