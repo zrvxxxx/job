@@ -37,9 +37,10 @@ describe('Users', () => {
                 password: 'asga1412Afa!14',
             })
 
-        expect(response.status).toBe(400)
+        expect(response.status).toBe(409)
         expect(response.body).toEqual({
             success: false,
+            message: 'Такой пользователь уже существует',
         })
     })
 })
