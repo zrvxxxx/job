@@ -14,6 +14,7 @@ const RegisterForm = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormType>({
     resolver: zodResolver(RegisterFormSchema),
@@ -25,7 +26,7 @@ const RegisterForm = () => {
     },
   });
 
-  const { onSubmit } = useUserRegister();
+  const { onSubmit } = useUserRegister(setError);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} action="" className="register-form">
@@ -68,6 +69,9 @@ const RegisterForm = () => {
           aria-label="Подтверждение пароля"
         />
       </div>
+      {errors.root?.userExist?.message ? (
+        <FormInputFieldErrorMessage text={errors.root?.userExist.message} />
+      ) : null}
       <button className="primary-button register-form__button">
         {isSubmitting ? '...регистрация' : 'зарегестрироваться'}
       </button>

@@ -6,17 +6,20 @@ import registerAPI from '../api/registerAPI';
 import type { RegisterForm } from './RegisterFormSchema';
 import type { RegisterUserData } from './types';
 
-const useUserRegister = () => {
+const useUserRegister = (setError: any) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
     mutationFn: async (data: RegisterUserData) => {
       const response = await registerAPI.registerUser(data);
-      if (!response.success) {throw new Error();}
+      if (!response.success) {
+        throw new Error();
+      }
 
       return response;
     },
     onSuccess: () => navigate('/'),
+    onError: () => setError('root.userExist', { message: 'пользователь с таким именем или почтой уже существует' })
   });
 
   const onSubmit = ({ name, email, password }: RegisterForm) => {
