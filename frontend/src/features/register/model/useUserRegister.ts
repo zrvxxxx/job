@@ -9,7 +9,11 @@ const useUserRegister = () => {
   const navigate = useNavigate()
 
   const mutation = useMutation({
-    mutationFn: registerAPI.registerUser,
+    mutationFn: async (userData: { name: string, email: string, password: string }) => {
+      const response = await registerAPI.registerUser(userData)
+
+      if(!response.success) throw new Error()
+    },
     onSuccess: () => navigate('/')
   });
 
