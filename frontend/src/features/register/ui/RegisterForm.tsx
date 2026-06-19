@@ -71,10 +71,10 @@ const RegisterForm = () => {
       </div>
       <div>
         {errors.root?.userExist?.message ? (
-            <FormInputFieldErrorMessage text={errors.root?.userExist.message} />
+          <FormInputFieldErrorMessage text={errors.root?.userExist.message} />
         ) : null}
         <button className="primary-button register-form__button">
-            {isSubmitting ? '...регистрация' : 'зарегестрироваться'}
+          {isSubmitting ? '...регистрация' : 'зарегестрироваться'}
         </button>
       </div>
     </form>

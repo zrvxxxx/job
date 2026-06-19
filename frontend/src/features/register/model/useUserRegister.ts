@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { type UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
 import registerAPI from '../api/registerAPI';
@@ -6,7 +7,7 @@ import registerAPI from '../api/registerAPI';
 import type { RegisterForm } from './RegisterFormSchema';
 import type { RegisterUserData } from './types';
 
-const useUserRegister = (setError: any) => {
+const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
@@ -19,7 +20,10 @@ const useUserRegister = (setError: any) => {
       return response;
     },
     onSuccess: () => navigate('/'),
-    onError: () => setError('root.userExist', { message: 'пользователь с таким именем или почтой уже существует' })
+    onError: () =>
+      setError('root.userExist', {
+        message: 'пользователь с таким именем или почтой уже существует',
+      }),
   });
 
   const onSubmit = ({ name, email, password }: RegisterForm) => {

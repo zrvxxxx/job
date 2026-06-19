@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test'
 
+import { resetDb } from '../helpers/reset-db'
+
 test.describe('RegisterForm', () => {
     test.beforeEach(async ({ page }) => {
+        await resetDb()
         await page.goto('/user')
     })
 
@@ -77,5 +80,23 @@ test.describe('RegisterForm', () => {
         await page.getByRole('button', { name: 'зарегестрироваться' }).click()
 
         await expect(page).toHaveURL('/')
+    })
+
+    test('Проверка что при вводе данных уже существущего пользователя выводится сообщение о ошибке и страница остаётся прежней', async ({ page }) => {
+        await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`)
+        await page.getByLabel('Ввод имени').fill('olegasf')
+        await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234')
+        await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A234')
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+        await page.goto('/user')
+
+        await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`)
+        await page.getByLabel('Ввод имени').fill('olegasf')
+        await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234')
+        await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A234')
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+        await expect(page.getByText('пользователь с таким именем или почтой уже существует')).toBeVisible()
+        await expect(page).toHaveURL('/user')
     })
 })
