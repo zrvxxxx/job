@@ -2,6 +2,7 @@ import cors from 'cors';
 import express from 'express';
 
 import pool from './config/postgres.js';
+import errorMiddleware from './middlewares/error.middleware.js';
 import UserController from './modules/users/user.controller.js';
 import UserRepository from './modules/users/user.repository.js';
 import UserService from './modules/users/user.service.js';
@@ -14,5 +15,7 @@ const userRepository = new UserRepository(pool);
 const userService = new UserService(userRepository);
 const userController = new UserController(userService);
 app.use('/user', userController.router);
+
+app.use(errorMiddleware);
 
 export default app;
