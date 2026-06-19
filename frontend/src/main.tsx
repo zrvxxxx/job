@@ -5,7 +5,6 @@ import { RouterProvider } from 'react-router/dom';
 import '@fontsource/roboto';
 import '@fontsource/roboto/500';
 
-
 import { queryClient } from './app/queryClient';
 import router from './app/router';
 

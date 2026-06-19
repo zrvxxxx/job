@@ -42,12 +42,7 @@ const RegisterForm = () => {
       <div className="register-form__name">
         <label htmlFor="register-form__name">Введите имя:</label>
         {errors.name?.message ? <FormInputFieldErrorMessage text={errors.name.message} /> : null}
-        <input
-          {...register('name')}
-          id="register-form__name"
-          type="text"
-          aria-label="Ввод имени"
-        />
+        <input {...register('name')} id="register-form__name" type="text" aria-label="Ввод имени" />
       </div>
       <div className="register-form__password">
         <label htmlFor="register-form__password">Введите пароль:</label>

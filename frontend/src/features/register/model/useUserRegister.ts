@@ -1,20 +1,22 @@
 import { useMutation } from '@tanstack/react-query';
+import { useNavigate } from 'react-router';
 
 import registerAPI from '../api/registerAPI';
 
 import type { RegisterForm } from './RegisterFormSchema';
-import { useNavigate } from 'react-router';
+import type { RegisterUserData } from './types';
 
 const useUserRegister = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: async (userData: { name: string, email: string, password: string }) => {
-      const response = await registerAPI.registerUser(userData)
+    mutationFn: async (data: RegisterUserData) => {
+      const response = await registerAPI.registerUser(data);
+      if (!response.success) {throw new Error();}
 
-      if(!response.success) throw new Error()
+      return response;
     },
-    onSuccess: () => navigate('/')
+    onSuccess: () => navigate('/'),
   });
 
   const onSubmit = ({ name, email, password }: RegisterForm) => {
