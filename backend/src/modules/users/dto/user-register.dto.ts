@@ -1,6 +1,6 @@
 import z from 'zod';
 
-export const UserRegiserSchema = z.object({
+export const UserRegisterSchema = z.object({
   name: z
     .string()
     .trim()
@@ -27,7 +27,7 @@ export const UserRegiserSchema = z.object({
     ),
 });
 
-export type UserRegister = z.infer<typeof UserRegiserSchema>;
+export type UserRegister = z.infer<typeof UserRegisterSchema>;
 
 export class UserRegisterDto {
   public name!: string;
@@ -35,7 +35,7 @@ export class UserRegisterDto {
   public password!: string;
 
   static create(data: UserRegister) {
-    const result = UserRegiserSchema.parse(data);
+    const result = UserRegisterSchema.parse(data);
     return Object.assign(new UserRegisterDto(), result);
   }
 }
