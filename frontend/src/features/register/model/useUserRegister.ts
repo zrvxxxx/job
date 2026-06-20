@@ -19,7 +19,9 @@ const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
 
       return response;
     },
+
     onSuccess: () => navigate('/'),
+
     onError: () =>
       setError('root.userExist', {
         message: 'пользователь с таким именем или почтой уже существует',
