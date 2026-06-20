@@ -1,11 +1,11 @@
 import UserAlreadyExistsError from '@/errors/user-already-exist-error.js';
-import type { UserRegister } from './dto/user-register.dto.js';
+import type { UserRegisterData } from './dto/user-register.dto.js';
 import UserRepository from './user.repository.js';
 
 class UserService {
   constructor(private readonly UserRepository: UserRepository) {}
 
-  async register(UserRegisterData: UserRegister) {
+  async register(UserRegisterData: UserRegisterData) {
     const { name, email } = UserRegisterData;
 
     const isUserExists = await this.UserRepository.existsByEmailOrUsername({ name, email });
