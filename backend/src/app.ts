@@ -3,11 +3,14 @@ import express from 'express';
 
 import pool from './config/postgres.js';
 import errorMiddleware from './middlewares/error.middleware.js';
+import logger from './middlewares/logger.middleware.js';
 import UserController from './modules/users/user.controller.js';
 import UserRepository from './modules/users/user.repository.js';
 import UserService from './modules/users/user.service.js';
 
 const app = express();
+
+app.use(logger);
 app.use(cors());
 app.use(express.json());
 
