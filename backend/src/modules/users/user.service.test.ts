@@ -1,3 +1,4 @@
+import bcrypt from 'bcrypt';
 import { describe, expect, it, vi } from 'vitest';
 
 import UserService from './user.service.js';
@@ -41,5 +42,25 @@ describe('UserService', () => {
     ).rejects.toThrow('Такой пользователь уже существует');
 
     expect(userRepositoryMock.create).not.toHaveBeenCalled();
+  });
+
+  it('Проверка что сервис создаёт корректный хэш пароль', async () => {
+    const userData = {
+      name: 'oleg',
+      email: 'asdf@gmail.com',
+      password: '12341241a!A',
+    };
+
+    const userRepositoryMock = {
+      existsByEmailOrUsername: vi.fn().mockResolvedValue(false),
+      create: vi.fn().mockResolvedValue(undefined),
+    };
+
+    const userService = new UserService(userRepositoryMock as any);
+    await userService.register(userData);
+
+    const hashedPasswordFromCalledMockFn = userRepositoryMock.create.mock.calls[0]?.at(0)?.password;
+
+    expect(await bcrypt.compare(userData.password, hashedPasswordFromCalledMockFn)).toBe(true);
   });
 });
