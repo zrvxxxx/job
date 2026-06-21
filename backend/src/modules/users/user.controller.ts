@@ -8,7 +8,7 @@ import asyncHandler from '@/utills/async-handler.js';
 class UserController {
   public readonly router = Router();
 
-  constructor(private readonly UserService: UserService) {
+  constructor(private readonly userService: UserService) {
     this.initRoutes();
   }
 
@@ -18,7 +18,7 @@ class UserController {
 
   async register(req: Request, res: Response) {
     const userRegisterDto = UserRegisterDto.create(req.body);
-    await this.UserService.register(userRegisterDto);
+    await this.userService.register(userRegisterDto);
     res.status(201).json({
       success: true,
     });

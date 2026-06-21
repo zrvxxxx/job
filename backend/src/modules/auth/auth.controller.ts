@@ -5,7 +5,7 @@ import asyncHandler from "@/utills/async-handler.js";
 class AuthController {
     public readonly router = Router()
 
-    constructor(private readonly AuthService: AuthService) {
+    constructor(private readonly authService: AuthService) {
         this.initRoutes()
     }
 
@@ -16,3 +16,5 @@ class AuthController {
     async login(req: Request, res: Response) {
     }
 }
+
+export default AuthController
