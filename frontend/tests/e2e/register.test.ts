@@ -5,7 +5,7 @@ import { resetDb } from '../helpers/reset-db'
 test.describe('RegisterForm', () => {
     test.beforeEach(async ({ page }) => {
         await resetDb()
-        await page.goto('/user')
+        await page.goto('/user/register')
     })
 
     test('Проверка валидации пустой формы', async ({ page }) => {
@@ -88,7 +88,7 @@ test.describe('RegisterForm', () => {
         await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234')
         await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A234')
         await page.getByRole('button', { name: 'зарегестрироваться' }).click()
-        await page.goto('/user')
+        await page.goto('/user/register')
 
         await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`)
         await page.getByLabel('Ввод имени').fill('olegasf')

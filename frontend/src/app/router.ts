@@ -12,10 +12,22 @@ const router = createBrowserRouter([
       { index: true, Component: HomePage },
       {
         path: 'user',
-        async lazy() {
-          const { default: RegisterPage } = await import('@/pages/RegisterPage');
-          return { Component: RegisterPage };
-        },
+        children: [
+          {
+            path: 'register',
+            async lazy() {
+              const { default: RegisterPage } = await import('@/pages/RegisterPage');
+              return { Component: RegisterPage };
+            },
+          }, 
+          {
+            path: 'login',
+            async lazy() {
+              const { default: LoginPage } = await import('@/pages/LoginPage');
+              return { Component: LoginPage };
+            },
+          }
+        ]
       },
     ],
   },
