@@ -19,15 +19,15 @@ const router = createBrowserRouter([
               const { default: RegisterPage } = await import('@/pages/RegisterPage');
               return { Component: RegisterPage };
             },
-          }, 
+          },
           {
             path: 'login',
             async lazy() {
               const { default: LoginPage } = await import('@/pages/LoginPage');
               return { Component: LoginPage };
             },
-          }
-        ]
+          },
+        ],
       },
     ],
   },

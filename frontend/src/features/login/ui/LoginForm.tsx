@@ -1,27 +1,60 @@
-import './styles.scss'
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+
+import FormInputFieldErrorMessage from '@/shared/ui/FormInputFieldErrorMessage';
+
+import { LoginFormSchema, type LoginForm as LoginFormType } from '../model/LoginFormSchema';
+import useUserLogin from '../model/useUserLogin';
+import './styles.scss';
 
 const LoginForm = () => {
-    return (
-        <form action="" className="login-form">
-            <div className="login-form__identifier">
-                <label htmlFor="login-form__identifier">Эл. почта или имя пользователя:</label>
-                <input id="login-form__identifier" type="text" aria-label="Ввод идентификатора" />
-            </div>
-            <div className="login-form__password">
-                <label htmlFor="login-form__password">Пароль:</label>
-                <input
-                    id="login-form__password"
-                    type="text"
-                    aria-label="Ввод пароля"
-                />
-            </div>
-            <div>
-                <button className="primary-button login-form__button">
-                    вход
-                </button>
-            </div>
-        </form>
-    )
-}
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginFormType>({
+    resolver: zodResolver(LoginFormSchema),
+    defaultValues: {
+      identifier: '',
+      password: '',
+    },
+  });
 
-export default LoginForm
+  const { onSubmit } = useUserLogin();
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} action="" className="login-form">
+      <div className="login-form__identifier">
+        <label htmlFor="login-form__identifier">Эл. почта или имя пользователя:</label>
+        {errors.identifier?.message ? (
+          <FormInputFieldErrorMessage text={errors.identifier.message} />
+        ) : null}
+        <input
+          {...register('identifier')}
+          id="login-form__identifier"
+          type="text"
+          aria-label="Ввод идентификатора"
+        />
+      </div>
+      <div className="login-form__password">
+        <label htmlFor="login-form__password">Пароль:</label>
+        {errors.password?.message ? (
+          <FormInputFieldErrorMessage text={errors.password.message} />
+        ) : null}
+        <input
+          {...register('password')}
+          id="login-form__password"
+          type="text"
+          aria-label="Ввод пароля"
+        />
+      </div>
+      <div>
+        <button className="primary-button login-form__button">
+          {isSubmitting ? '...вход' : 'войти'}
+        </button>
+      </div>
+    </form>
+  );
+};
+
+export default LoginForm;
