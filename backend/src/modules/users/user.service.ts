@@ -1,3 +1,5 @@
+import bcrypt from 'bcrypt'
+
 import type { UserRegisterData } from './dto/user-register.dto.js';
 import UserRepository from './user.repository.js';
 
@@ -7,14 +9,16 @@ class UserService {
   constructor(private readonly UserRepository: UserRepository) {}
 
   async register(UserRegisterData: UserRegisterData) {
-    const { name, email } = UserRegisterData;
+    const { name, email, password } = UserRegisterData;
 
     const isUserExists = await this.UserRepository.existsByEmailOrUsername({ name, email });
     if (isUserExists) {
       throw new UserAlreadyExistsError('Такой пользователь уже существует');
     }
 
-    return await this.UserRepository.create(UserRegisterData);
+    const hashedPassword = await bcrypt.hash(password, 10)
+
+    return await this.UserRepository.create({...UserRegisterData, password: hashedPassword});
   }
 }
 
