@@ -59,8 +59,8 @@ describe('UserService', () => {
     const userService = new UserService(userRepositoryMock as any);
     await userService.register(userData);
 
-    const hashedPasswordFromCalledMockFn = userRepositoryMock.create.mock.calls[0]?.at(0)?.password;
+    const hashedPasswordFromMockFunctionCall = userRepositoryMock.create.mock.calls[0]?.at(0)?.password;
 
-    expect(await bcrypt.compare(userData.password, hashedPasswordFromCalledMockFn)).toBe(true);
+    expect(await bcrypt.compare(userData.password, hashedPasswordFromMockFunctionCall)).toBe(true);
   });
 });
