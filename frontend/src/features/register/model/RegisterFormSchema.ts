@@ -16,7 +16,6 @@ export const RegisterFormSchema = z
       .regex(/^[a-zA-Zа-яА-ЯёЁ\s-]+$/, 'Имя не должно состоять из цифр или спецсимволов'),
     password: z
       .string()
-      .trim()
       .min(8, 'Пароль должен содержать как минимум 8-мь символов')
       .max(128, 'Пароль не должен быть длиннее 128-ми символов')
       .regex(/[A-ZА-ЯЁ]/, 'Пароль должен содержать хотя бы одну заглавную (большую) букву')
@@ -26,7 +25,7 @@ export const RegisterFormSchema = z
         /[^A-Za-zА-Яа-яЁё0-9]/,
         'Пароль должен содержать хотя бы один специальный символ (например: !, @, #, $, %, * )',
       ),
-    confirmPassword: z.string().trim(),
+    confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'Пароли не совпадают',
