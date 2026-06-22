@@ -1,8 +1,10 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 
-import LoginForm from '@/features/login';
+import LoginFormSkeleton from '@/features/login/ui/LoginFormSkeleton';
 
 import './styles.scss';
+
+const LoginForm = lazy(() => import('@/features/login'));
 
 const LoginPage = () => {
   useEffect(() => {
@@ -15,7 +17,9 @@ const LoginPage = () => {
 
   return (
     <main className="login-page__main">
-      <LoginForm />
+      <Suspense fallback={<LoginFormSkeleton />}>
+        <LoginForm />
+      </Suspense>
     </main>
   );
 };
