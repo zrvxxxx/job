@@ -7,7 +7,7 @@ describe('UserService', () => {
   it('Проверка что сервис отрабатывает корректно при отсутствии юзера в базе', async () => {
     const userRepositoryMock = {
       existsByEmailOrUsername: vi.fn().mockResolvedValue(false),
-      create: vi.fn().mockResolvedValue(undefined),
+      create: vi.fn().mockResolvedValue({ id: '12345', name: 'oleg' }),
     };
 
     const userService = new UserService(userRepositoryMock as any);
@@ -28,7 +28,7 @@ describe('UserService', () => {
   it('Проверка что если пользователь есть в базе сервис отработает корректно и не сделает лишних запросов', async () => {
     const userRepositoryMock = {
       existsByEmailOrUsername: vi.fn().mockResolvedValue(true),
-      create: vi.fn().mockResolvedValue(undefined),
+      create: vi.fn().mockResolvedValue({ id: '12345', name: 'oleg' }),
     };
 
     const userService = new UserService(userRepositoryMock as any);
@@ -53,7 +53,7 @@ describe('UserService', () => {
 
     const userRepositoryMock = {
       existsByEmailOrUsername: vi.fn().mockResolvedValue(false),
-      create: vi.fn().mockResolvedValue(undefined),
+      create: vi.fn().mockResolvedValue({ id: '12345', name: 'oleg' }),
     };
 
     const userService = new UserService(userRepositoryMock as any);

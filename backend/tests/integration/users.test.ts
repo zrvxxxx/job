@@ -19,9 +19,7 @@ describe('Users', () => {
             })
 
         expect(response.status).toBe(201)
-        expect(response.body).toEqual({
-            success: true,
-        })
+        expect(response.body.success).toBe(true)
     })
 
     it('Проверка что сервер отдаст корректный ответ при попытке зарегистрироваться с уже существующими в базе данными пользователя', async () => {
