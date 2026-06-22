@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 
+import generateAccessToken from '@/config/jwt.js';
 import ConflictError from '@/errors/conflict-error.js';
 
 import type { UserRegisterData } from './dto/user-register.dto.js';
@@ -18,7 +19,12 @@ class UserService {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    return await this.userRepository.create({ ...registerData, password: hashedPassword });
+    const user = await this.userRepository.create({ ...registerData, password: hashedPassword });
+
+    return await generateAccessToken({
+      userId: user.id,
+      username: user.name,
+    });
   }
 }
 

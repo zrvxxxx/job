@@ -1,11 +1,11 @@
 import bcrypt from 'bcrypt';
 
+import generateAccessToken from '@/config/jwt.js';
 import UnauthorizedError from '@/errors/unauthorized-error.js';
 
 import type UserRepository from '../users/user.repository.js';
 
 import type { AuthLoginData } from './dto/auth-login.dto.js';
-import generateAccessToken from '@/config/jwt.js';
 
 class AuthService {
   constructor(private readonly userRepository: UserRepository) {}
@@ -21,7 +21,10 @@ class AuthService {
       throw new UnauthorizedError('Неверный логин или пароль');
     }
 
-    return await generateAccessToken(user.name)
+    return await generateAccessToken({
+      userId: user.id,
+      username: user.name,
+    });
   }
 }
 
