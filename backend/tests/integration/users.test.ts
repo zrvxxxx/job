@@ -1,7 +1,9 @@
+import { jwtVerify } from 'jose';
 import request from 'supertest'
 import { describe, it } from "vitest";
 
 import app from '@/app.js'
+import env from '@/config/env.js';
 import pool from '@/config/postgres.js';
 
 describe('Users', () => {
@@ -40,5 +42,22 @@ describe('Users', () => {
             success: false,
             message: 'Такой пользователь уже существует',
         })
+    })
+
+    it('Проверка что при регистрации сервер возвращает в ответе корректный токен', async () => {
+        const response = await request(app)
+            .post('/user')
+            .send({
+                name: 'oleg',
+                email: 'oleg@gmail.com',
+                password: '12345fasdfaA!sadf'
+            })
+
+        const { rows } = await pool.query("SELECT id FROM users WHERE name = 'oleg'")
+
+        const tokenData = await jwtVerify(response.body.token, env.JWT_SECRET)
+
+        expect(tokenData.payload['userId']).toBe(rows[0].id)
+        expect(tokenData.payload['username']).toBe('oleg')
     })
 })
