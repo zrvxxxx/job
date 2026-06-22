@@ -5,7 +5,6 @@ import asyncHandler from '@/utills/async-handler.js';
 import type AuthService from './auth.service.js';
 import { AuthLoginDto } from './dto/auth-login.dto.js';
 
-
 class AuthController {
   public readonly router = Router();
 

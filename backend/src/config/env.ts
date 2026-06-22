@@ -4,6 +4,8 @@ const env = {
   POSTGRES_PASSWORD: process.env['POSTGRES_PASSWORD'],
   POSTGRES_HOST: process.env['POSTGRES_HOST'],
   POSTGRES_PORT: process.env['POSTGRES_PORT'],
+
+  JWT_SECRET: process.env['JWT_SECRET'],
 };
 
 export default env;

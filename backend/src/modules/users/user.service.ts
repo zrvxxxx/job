@@ -5,7 +5,6 @@ import ConflictError from '@/errors/conflict-error.js';
 import type { UserRegisterData } from './dto/user-register.dto.js';
 import UserRepository from './user.repository.js';
 
-
 class UserService {
   constructor(private readonly userRepository: UserRepository) {}
 

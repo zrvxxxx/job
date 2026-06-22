@@ -5,7 +5,6 @@ import asyncHandler from '@/utills/async-handler.js';
 import { UserRegisterDto } from './dto/user-register.dto.js';
 import type UserService from './user.service.js';
 
-
 class UserController {
   public readonly router = Router();
 
