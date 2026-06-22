@@ -12,6 +12,12 @@ class UserRepository {
     return rows[0];
   }
 
+  async getByIdentifier(identifier: string) {
+    const query = 'SELECT 1 FROM users WHERE name = $1 OR email = $1';
+    const { rows } = await this.pool.query(query, [identifier])
+    return rows
+  }
+
   async existsByEmailOrUsername({
     name,
     email,
