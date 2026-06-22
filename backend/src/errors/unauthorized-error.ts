@@ -1,9 +1,9 @@
-import AppError from "./app-error.js";
+import AppError from './app-error.js';
 
 class UnauthorizedError extends AppError {
-    constructor(message: string) {
-        super(401, message)
-    }
+  constructor(message: string) {
+    super(401, message);
+  }
 }
 
-export default UnauthorizedError
+export default UnauthorizedError;

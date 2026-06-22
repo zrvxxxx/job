@@ -1,9 +1,10 @@
 import { Router, type Request, type Response } from 'express';
 
-import type AuthService from './auth.service.js';
-
 import asyncHandler from '@/utills/async-handler.js';
+
+import type AuthService from './auth.service.js';
 import { AuthLoginDto } from './dto/auth-login.dto.js';
+
 
 class AuthController {
   public readonly router = Router();
@@ -17,11 +18,11 @@ class AuthController {
   }
 
   async login(req: Request, res: Response) {
-    const authLoginDto = AuthLoginDto.create(req.body)
-    await this.authService.login(authLoginDto)
+    const authLoginDto = AuthLoginDto.create(req.body);
+    await this.authService.login(authLoginDto);
     res.status(201).json({
-        success: true
-    })
+      success: true,
+    });
   }
 }
 
