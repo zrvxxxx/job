@@ -7,14 +7,12 @@ type AccessTokenPayload = {
   username: string;
 };
 
-const secret = new TextEncoder().encode(env.JWT_SECRET);
-
 const generateAccessToken = async (payload: AccessTokenPayload) => {
   return await new SignJWT(payload)
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('24h')
-    .sign(secret);
+    .sign(env.JWT_SECRET);
 };
 
 export default generateAccessToken;
