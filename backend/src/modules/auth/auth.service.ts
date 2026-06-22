@@ -1,6 +1,5 @@
 class AuthService {
-    async login() {
-    } 
+  async login() {}
 }
 
-export default AuthService
+export default AuthService;
