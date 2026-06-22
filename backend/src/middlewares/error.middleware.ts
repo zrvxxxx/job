@@ -1,11 +1,11 @@
 import type { Response, Request, NextFunction } from 'express';
 
-import ConflictError from '@/errors/conflict-error.js';
+import AppError from '@/errors/app-error.js';
 
 const errorMiddleware = (error: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(`[ERROR] ${error}`);
 
-  if (error instanceof ConflictError) {
+  if (error instanceof AppError) {
     return res.status(error.status).json({
       success: false,
       message: error.message,
