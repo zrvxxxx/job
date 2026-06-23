@@ -11,6 +11,7 @@ const LoginForm = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormType>({
     resolver: zodResolver(LoginFormSchema),
@@ -20,7 +21,7 @@ const LoginForm = () => {
     },
   });
 
-  const { onSubmit } = useUserLogin();
+  const { onSubmit } = useUserLogin(setError);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} action="" className="login-form">
@@ -49,6 +50,9 @@ const LoginForm = () => {
         />
       </div>
       <div>
+        {errors.root?.auth?.message ? (
+          <FormInputFieldErrorMessage text={errors.root?.auth.message} />
+        ) : null}
         <button className="primary-button login-form__button">
           {isSubmitting ? '...вход' : 'войти'}
         </button>
