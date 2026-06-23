@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test'
 
-import { resetDb } from '../helpers/reset-db'
+import db from '../helpers/db'
 
 test.describe('RegisterForm', () => {
     test.beforeEach(async ({ page }) => {
-        await resetDb()
+        await db.reset()
         await page.goto('/user/register')
     })
 
@@ -97,6 +97,6 @@ test.describe('RegisterForm', () => {
         await page.getByRole('button', { name: 'зарегестрироваться' }).click()
 
         await expect(page.getByText('пользователь с таким именем или почтой уже существует')).toBeVisible()
-        await expect(page).toHaveURL('/user')
+        await expect(page).toHaveURL('/user/register')
     })
 })
