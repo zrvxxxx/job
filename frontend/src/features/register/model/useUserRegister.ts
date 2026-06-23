@@ -6,6 +6,7 @@ import registerAPI from '../api/registerAPI';
 
 import type { RegisterForm } from './RegisterFormSchema';
 import type { RegisterUserData } from './types';
+import tokenStorage from '@/shared/lib/local-storage';
 
 const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
   const navigate = useNavigate();
@@ -20,7 +21,17 @@ const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
       return response;
     },
 
-    onSuccess: () => navigate('/'),
+    onSuccess: (data) => {
+      const isSaved = tokenStorage.saveToken(data.token)
+
+      if(!isSaved) {
+        alert('Не удалось сохранить данные входа.')
+
+        return
+      }
+
+      navigate('/')
+    },
 
     onError: () =>
       setError('root.userExist', {
