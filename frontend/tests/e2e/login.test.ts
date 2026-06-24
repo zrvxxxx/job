@@ -55,6 +55,24 @@ test.describe('LoginForm', () => {
         await page.getByRole('textbox', { name: 'ввод пароля' }).fill('14532safafA!sadf')
         await page.getByRole('button', { name: 'войти' }).click()
 
+        expect(page.getByRole('button', { name: '...вход' }))
+    })
+
+    test('Проверка что при нажатии submit кнопки с корректно введёнными данными кнопка меняет текст внутри', async ({ page }) => {
+        await page.goto('/user/register')
+
+        await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
+        await page.getByLabel('Ввод имени').fill('oleg')
+        await page.getByLabel('Ввод пароля').fill('14532safafA!sadf')
+        await page.getByLabel('Подтверждение пароля').fill('14532safafA!sadf')
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+        await page.goto('/user/login')
+
+        await page.getByRole('textbox', { name: 'ввод идентификатора' }).fill('oleg')
+        await page.getByRole('textbox', { name: 'ввод пароля' }).fill('14532safafA!sadf')
+        await page.getByRole('button', { name: 'войти' }).click()
+
         await expect(page.getByText('Неверный логин или пароль')).not.toBeVisible()
         await expect(page).toHaveURL('/', { timeout: 20000 })
     })

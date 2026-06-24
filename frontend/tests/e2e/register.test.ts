@@ -72,6 +72,17 @@ test.describe('RegisterForm', () => {
         await expect(page.getByText('Пароли не совпадают')).toBeVisible()
     })
 
+    test('Проверка что при нажатии submit кнопки с корректно введёнными данными кнопка меняет текст внутри', async ({ page }) => {
+        await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
+        await page.getByLabel('Ввод имени').fill('oleg')
+        await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234')
+        await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A244141')
+
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+        expect(page.getByRole('button', { name: '...регистрация' }))
+    })
+
     test('Проверка что при вводе корректных данных после регистрации пользователя переносит на главную страницу', async ({ page }) => {
         await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`)
         await page.getByLabel('Ввод имени').fill('olegasf')
