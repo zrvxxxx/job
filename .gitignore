@@ -16,6 +16,7 @@ dist-ssr
 .env.test
 
 test-results
+coverage
 
 # Editor directories and files
 .vscode/*

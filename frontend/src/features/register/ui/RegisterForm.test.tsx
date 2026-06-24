@@ -15,7 +15,7 @@ describe('RegisterForm', () => {
         <QueryClientProvider client={queryClient}>
           <RegisterForm />
         </QueryClientProvider>
-      </MemoryRouter>
+      </MemoryRouter>,
     );
   });
 

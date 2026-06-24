@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test'
 
-import { resetDb } from '../helpers/reset-db'
+import db from '../helpers/db'
 
 test.describe('RegisterForm', () => {
     test.beforeEach(async ({ page }) => {
-        await resetDb()
-        await page.goto('/user')
+        await page.goto('/user/register')
+        await page.evaluate(() => localStorage.removeItem('job_token'))
+        await db.reset()
     })
 
     test('Проверка валидации пустой формы', async ({ page }) => {
@@ -71,6 +72,17 @@ test.describe('RegisterForm', () => {
         await expect(page.getByText('Пароли не совпадают')).toBeVisible()
     })
 
+    test('Проверка что при нажатии submit кнопки с корректно введёнными данными кнопка меняет текст внутри', async ({ page }) => {
+        await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
+        await page.getByLabel('Ввод имени').fill('oleg')
+        await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234')
+        await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A244141')
+
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+        expect(page.getByRole('button', { name: '...регистрация' }))
+    })
+
     test('Проверка что при вводе корректных данных после регистрации пользователя переносит на главную страницу', async ({ page }) => {
         await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`)
         await page.getByLabel('Ввод имени').fill('olegasf')
@@ -88,7 +100,8 @@ test.describe('RegisterForm', () => {
         await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234')
         await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A234')
         await page.getByRole('button', { name: 'зарегестрироваться' }).click()
-        await page.goto('/user')
+
+        await page.goto('/user/register')
 
         await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`)
         await page.getByLabel('Ввод имени').fill('olegasf')
@@ -97,6 +110,18 @@ test.describe('RegisterForm', () => {
         await page.getByRole('button', { name: 'зарегестрироваться' }).click()
 
         await expect(page.getByText('пользователь с таким именем или почтой уже существует')).toBeVisible()
-        await expect(page).toHaveURL('/user')
+        await expect(page).toHaveURL('/user/register')
+    })
+
+    test('Проверка что при выполненной регистрации добавляется токен входа', async ({ page }) => {
+        await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`)
+        await page.getByLabel('Ввод имени').fill('olegasf')
+        await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234')
+        await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A234')
+
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+        expect(page.evaluate(() => localStorage.getItem('job_token'))).not.toBeNull()
+        expect(page.evaluate(() => localStorage.getItem('job_token'))).not.toBe("")
     })
 })

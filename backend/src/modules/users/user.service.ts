@@ -1,18 +1,30 @@
-import type { UserRegister } from './dto/user-register.dto.js';
+import bcrypt from 'bcrypt';
+
+import generateAccessToken from '@/config/jwt.js';
+import ConflictError from '@/errors/conflict-error.js';
+
+import type { UserRegisterData } from './dto/user-register.dto.js';
 import UserRepository from './user.repository.js';
 
 class UserService {
-  constructor(private readonly UserRepository: UserRepository) {}
+  constructor(private readonly userRepository: UserRepository) {}
 
-  async register(UserRegisterData: UserRegister) {
-    const { name, email } = UserRegisterData;
+  async register(registerData: UserRegisterData) {
+    const { name, email, password } = registerData;
 
-    const isUserExists = await this.UserRepository.existsByEmailOrUsername({ name, email });
+    const isUserExists = await this.userRepository.existsByEmailOrUsername({ name, email });
     if (isUserExists) {
-      throw new Error('Такой пользователь уже существует');
+      throw new ConflictError('Такой пользователь уже существует');
     }
 
-    return await this.UserRepository.create(UserRegisterData);
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await this.userRepository.create({ ...registerData, password: hashedPassword });
+
+    return await generateAccessToken({
+      userId: user.id,
+      username: user.name,
+    });
   }
 }
 
