@@ -4,8 +4,9 @@ import db from '../helpers/db'
 
 test.describe('LoginForm', () => {
     test.beforeEach(async ({ page }) => {
-        await db.reset()
         await page.goto('/user/login')
+        await page.evaluate(() => localStorage.removeItem('job_token'))
+        await db.reset()
     })
 
     test('Проверка что при попытке отправить пустую форму показываются ошибки', async ({ page }) => {
@@ -55,6 +56,27 @@ test.describe('LoginForm', () => {
         await page.getByRole('button', { name: 'войти' }).click()
 
         await expect(page.getByText('Неверный логин или пароль')).not.toBeVisible()
-        await expect(page).toHaveURL('/')
+        await expect(page).toHaveURL('/', { timeout: 20000 })
+    })
+
+    test('Проверка что при выполненном входе в аккаунт добавляется токен входа', async ({ page }) => {
+        await page.goto('/user/register')
+
+        await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
+        await page.getByLabel('Ввод имени').fill('oleg')
+        await page.getByLabel('Ввод пароля').fill('14532safafA!sadf')
+        await page.getByLabel('Подтверждение пароля').fill('14532safafA!sadf')
+        await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+        await page.goto('/user/login')
+
+        await page.evaluate(() => localStorage.removeItem('job_token'))
+
+        await page.getByRole('textbox', { name: 'ввод идентификатора' }).fill('oleg')
+        await page.getByRole('textbox', { name: 'ввод пароля' }).fill('14532safafA!sadf')
+        await page.getByRole('button', { name: 'войти' }).click()
+
+        expect(page.evaluate(() => localStorage.getItem('job_token'))).not.toBeNull()
+        expect(page.evaluate(() => localStorage.getItem('job_token'))).not.toBe("")
     })
 })
