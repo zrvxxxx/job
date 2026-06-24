@@ -40,7 +40,7 @@ const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
   });
 
   const onSubmit = ({ name, email, password }: RegisterForm) => {
-    Promise.resolve(mutation.mutate({ name, email, password }))
+    return Promise.resolve(mutation.mutate({ name, email, password }))
   };
 
   return {
