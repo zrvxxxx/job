@@ -1,5 +1,5 @@
 export const tokenStorage = {
-    saveToken(token: string) {
+    save(token: string) {
         try {
             localStorage.setItem('job_token', token)
 
@@ -7,6 +7,14 @@ export const tokenStorage = {
         } catch {
             return false 
         }
+    },
+
+    get(token: string) {
+        return localStorage.getItem(token)
+    },
+
+    has(token: string) {
+        return localStorage.getItem(token) ? true : false
     }
 }
 

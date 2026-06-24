@@ -6,7 +6,7 @@ import loginAPI from '../api/loginAPI';
 
 import type { LoginForm } from './LoginFormSchema';
 import type { LoginUserData } from './types';
-import tokenStorage from '@/shared/lib/local-storage';
+import tokenStorage from '@/shared/lib/token-storage';
 
 
 const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
@@ -23,7 +23,7 @@ const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
     },
 
     onSuccess: (data) => {
-      const isSaved = tokenStorage.saveToken(data.token)
+      const isSaved = tokenStorage.save(data.token)
 
       if(!isSaved) {
         alert('Не удалось сохранить данные входа.')
