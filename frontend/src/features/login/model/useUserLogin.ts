@@ -41,8 +41,8 @@ const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
     },
   });
 
-  const onSubmit = (loginFormData: LoginForm) => {
-    mutation.mutate(loginFormData);
+  const onSubmit = async (loginFormData: LoginForm) => {
+    await mutation.mutateAsync(loginFormData);
   };
 
   return {
