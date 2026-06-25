@@ -2,18 +2,19 @@ import { useMutation } from '@tanstack/react-query';
 import { type UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
+import tokenStorage from '@/shared/lib/token-storage';
+
 import registerAPI from '../api/registerAPI';
 
 import type { RegisterForm } from './RegisterFormSchema';
-import type { RegisterUserData } from './types';
-import tokenStorage from '@/shared/lib/token-storage';
+import type { RegisterCredentials } from './types';
 
 const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: async (data: RegisterUserData) => {
-      const response = await registerAPI.registerUser(data);
+    mutationFn: async (registerCredentials: RegisterCredentials) => {
+      const response = await registerAPI.registerUser(registerCredentials);
       if (!response.success) {
         throw new Error();
       }
@@ -21,16 +22,16 @@ const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
       return response;
     },
 
-    onSuccess: (data) => {
-      const isSaved = tokenStorage.save(data.token)
+    onSuccess: (response) => {
+      const isSaved = tokenStorage.save(response.token);
 
-      if(!isSaved) {
-        alert('Не удалось сохранить данные входа.')
+      if (!isSaved) {
+        alert('Не удалось сохранить данные входа.');
 
-        return
+        return;
       }
 
-      navigate('/')
+      navigate('/');
     },
 
     onError: () =>
@@ -40,12 +41,11 @@ const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
   });
 
   const onSubmit = async ({ name, email, password }: RegisterForm) => {
-    await mutation.mutateAsync({ name, email, password })
+    await mutation.mutateAsync({ name, email, password });
   };
 
   return {
     onSubmit,
-    mutation,
   };
 };
 
