@@ -28,7 +28,7 @@ class AuthController {
   }
 
   async getMe(req: Request, res: Response) {
-    const userData = this.authService.getMe(extractToken(req));
+    const userData = await this.authService.getMe(extractToken(req));
     res.status(201).json({
       success: true,
       data: userData,
