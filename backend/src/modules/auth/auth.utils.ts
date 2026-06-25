@@ -1,18 +1,19 @@
-import UnauthorizedError from "@/errors/unauthorized-error.js";
-import { type Request } from "express"
+import { type Request } from 'express';
+
+import UnauthorizedError from '@/errors/unauthorized-error.js';
 
 export const extractToken = (req: Request) => {
-    const authHeader = req.get('Authorization')
+  const authHeader = req.get('Authorization');
 
-    if (!authHeader) {
-        throw new UnauthorizedError('Токен отсутствует');
-    }
+  if (!authHeader) {
+    throw new UnauthorizedError('Токен отсутствует');
+  }
 
-    const [type, token] = authHeader?.split(' ')
+  const [type, token] = authHeader.split(' ');
 
-    if (type !== 'Bearer' || !token) {
-        throw new UnauthorizedError('Некорректный токен');
-    }
+  if (type !== 'Bearer' || !token) {
+    throw new UnauthorizedError('Некорректный токен');
+  }
 
-    return token;
-}
+  return token;
+};

@@ -1,18 +1,18 @@
 import bcrypt from 'bcrypt';
+import { jwtVerify } from 'jose';
 
+import env from '@/config/env.js';
 import generateAccessToken from '@/config/jwt.js';
 import UnauthorizedError from '@/errors/unauthorized-error.js';
 
 import type UserRepository from '../users/user.repository.js';
 
-import type { AuthLoginData } from './dto/auth-login.dto.js';
-import { jwtVerify } from 'jose';
-import env from '@/config/env.js';
+import type { AuthLoginPayload } from './dto/auth-login.dto.js';
 
 class AuthService {
   constructor(private readonly userRepository: UserRepository) {}
 
-  async login({ identifier, password }: AuthLoginData) {
+  async login({ identifier, password }: AuthLoginPayload) {
     const user = await this.userRepository.getByIdentifier(identifier);
     if (!user) {
       throw new UnauthorizedError('Неверный логин или пароль');
@@ -30,11 +30,11 @@ class AuthService {
   }
 
   async getMe(token: string) {
-    const { 
-      payload: { userId, username }
-     } = await jwtVerify(token, env.JWT_SECRET)
+    const {
+      payload: { userId, username },
+    } = await jwtVerify(token, env.JWT_SECRET);
 
-    return { id: userId, name: username }
+    return { id: userId, name: username };
   }
 }
 
