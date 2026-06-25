@@ -4,6 +4,7 @@ import asyncHandler from '@/utills/async-handler.js';
 
 import type AuthService from './auth.service.js';
 import { AuthLoginDto } from './dto/auth-login.dto.js';
+import { extractToken } from './auth.utils.js';
 
 class AuthController {
   public readonly router = Router();
@@ -27,7 +28,11 @@ class AuthController {
   }
 
   async getMe(req: Request, res: Response) {
-
+    const userData = this.authService.getMe(extractToken(req))
+    res.status(201).json({
+      success: true,
+      data: userData,
+    })
   }
 }
 

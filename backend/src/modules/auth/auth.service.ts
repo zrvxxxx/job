@@ -6,6 +6,8 @@ import UnauthorizedError from '@/errors/unauthorized-error.js';
 import type UserRepository from '../users/user.repository.js';
 
 import type { AuthLoginData } from './dto/auth-login.dto.js';
+import { jwtVerify } from 'jose';
+import env from '@/config/env.js';
 
 class AuthService {
   constructor(private readonly userRepository: UserRepository) {}
@@ -25,6 +27,14 @@ class AuthService {
       userId: user.id,
       username: user.name,
     });
+  }
+
+  async getMe(token: string) {
+    const { 
+      payload: { userId, username }
+     } = await jwtVerify(token, env.JWT_SECRET)
+
+    return { id: userId, name: username }
   }
 }
 
