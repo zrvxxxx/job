@@ -14,6 +14,7 @@ class AuthController {
 
   private initRoutes() {
     this.router.post('/', asyncHandler(this.login.bind(this)));
+    this.router.get('/me', asyncHandler(this.getMe.bind(this)))
   }
 
   async login(req: Request, res: Response) {
@@ -23,6 +24,10 @@ class AuthController {
       success: true,
       token,
     });
+  }
+
+  async getMe(req: Request, res: Response) {
+
   }
 }
 
