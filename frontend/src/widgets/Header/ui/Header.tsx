@@ -9,7 +9,7 @@ const Header = () => {
 
   const renderHeaderInfo = () => {
     if(user) {
-      return <div className="header-info">user.name</div>
+      return <div className="header-info">{user.name}</div>
     }
 
     return <div className="header-info">вы не зарегестрированы</div>
