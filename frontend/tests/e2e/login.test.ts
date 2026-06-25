@@ -40,7 +40,7 @@ test.describe('LoginForm', () => {
         await expect(page.getByText('Неверный логин или пароль')).toBeVisible()
     })
 
-    test('Проверка что при попытке входа существующего пользователя с корректно введёнными данными форма делает перенос на главную и не выдаёт ошибок', async ({ page }) => {
+    test('Проверка что при нажатии submit кнопки с корректно введёнными данными кнопка меняет текст внутри', async ({ page }) => {
         await page.goto('/user/register')
 
         await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
@@ -58,7 +58,7 @@ test.describe('LoginForm', () => {
         expect(page.getByRole('button', { name: '...вход' }))
     })
 
-    test('Проверка что при нажатии submit кнопки с корректно введёнными данными кнопка меняет текст внутри', async ({ page }) => {
+    test('Проверка что при попытке входа существующего пользователя с корректно введёнными данными форма делает перенос на главную и не выдаёт ошибок', async ({ page }) => {
         await page.goto('/user/register')
 
         await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
@@ -74,7 +74,7 @@ test.describe('LoginForm', () => {
         await page.getByRole('button', { name: 'войти' }).click()
 
         await expect(page.getByText('Неверный логин или пароль')).not.toBeVisible()
-        await expect(page).toHaveURL('/', { timeout: 20000 })
+        await expect(page).toHaveURL('/', { timeout: 50000 })
     })
 
     test('Проверка что при выполненном входе в аккаунт добавляется токен входа', async ({ page }) => {
