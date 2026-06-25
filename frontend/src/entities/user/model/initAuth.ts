@@ -9,9 +9,10 @@ const initAuth = async () => {
     const token = tokenStorage.get('job_token');
     if (!token) {throw new Error();}
 
-    const user = await userAPI.getMe(token);
+    const { success, data } = await userAPI.getMe(token);
+    if(!success) {throw new Error();}
 
-    useUserStore.getState().setUser(user);
+    useUserStore.getState().setUser(data);
   } catch {
     useUserStore.getState().clearUser();
   }
