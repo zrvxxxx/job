@@ -23,10 +23,18 @@ class AuthService {
       throw new UnauthorizedError('Неверный логин или пароль');
     }
 
-    return await generateAccessToken({
+    const token = await generateAccessToken({
       userId: user.id,
       username: user.name,
     });
+
+    return {
+      token,
+      user: {
+        id: user.id,
+        name: user.name
+      }
+    }
   }
 
   async getMe(token: string) {

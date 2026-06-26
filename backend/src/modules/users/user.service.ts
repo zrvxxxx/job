@@ -20,11 +20,19 @@ class UserService {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await this.userRepository.create({ ...registerData, password: hashedPassword });
-
-    return await generateAccessToken({
+  
+    const token = await generateAccessToken({
       userId: user.id,
       username: user.name,
     });
+
+    return {
+      token,
+      user: {
+        id: user.id,
+        name: user.name,
+      }
+    }
   }
 }
 

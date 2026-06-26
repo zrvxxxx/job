@@ -20,12 +20,10 @@ class AuthController {
 
   async login(req: Request, res: Response) {
     const authLoginDto = AuthLoginDto.create(req.body);
-    const token = await this.authService.login(authLoginDto);
+    const userData = await this.authService.login(authLoginDto);
     res.status(201).json({
       success: true,
-      data: {
-        token,
-      },
+      data: userData,
     });
   }
 
