@@ -8,6 +8,7 @@ import registerAPI from '../api/registerAPI';
 
 import type { RegisterForm } from './RegisterFormSchema';
 import type { RegisterCredentials } from './types';
+import useUserStore from '@/entities/user/model/useUserStore';
 
 const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
   const navigate = useNavigate();
@@ -22,8 +23,8 @@ const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
       return response;
     },
 
-    onSuccess: (response) => {
-      const isSaved = tokenStorage.save(response.data.token);
+    onSuccess: ({ data: { token, user } }) => {
+      const isSaved = tokenStorage.save(token);
 
       if (!isSaved) {
         alert('Не удалось сохранить данные входа.');
@@ -31,6 +32,7 @@ const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
         return;
       }
 
+      useUserStore.getState().setUser(user)
       navigate('/');
     },
 

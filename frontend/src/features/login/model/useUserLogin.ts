@@ -8,6 +8,7 @@ import loginAPI from '../api/loginAPI';
 
 import type { LoginForm } from './LoginFormSchema';
 import type { LoginCredentials } from './types';
+import useUserStore from '@/entities/user/model/useUserStore';
 
 const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
   const navigate = useNavigate();
@@ -22,8 +23,8 @@ const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
       return response;
     },
 
-    onSuccess: (response) => {
-      const isSaved = tokenStorage.save(response.data.token);
+    onSuccess: ({ data: { token , user } }) => {
+      const isSaved = tokenStorage.save(token);
 
       if (!isSaved) {
         alert('Не удалось сохранить данные входа.');
@@ -31,6 +32,7 @@ const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
         return;
       }
 
+      useUserStore.getState().setUser(user)
       navigate('/');
     },
 
