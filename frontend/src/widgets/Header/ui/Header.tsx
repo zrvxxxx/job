@@ -12,7 +12,16 @@ const Header = () => {
       return <div className="header-info">{user.name}</div>
     }
 
-    return <div className="header-info">вы не зарегестрированы</div>
+    return (
+      <div className="header-info">
+        <Link className="header__register-link" to={'/user/register'}>
+          register
+        </Link>
+        <Link className="header__login-link primary-link" to={'/user/login'}>
+          login
+        </Link>
+      </div>
+    )
   }
 
   return (
