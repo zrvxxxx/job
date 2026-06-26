@@ -54,7 +54,7 @@ describe('AuthService', () => {
 
     const userService = new AuthService(userRepositoryMock as any);
 
-    const token = await userService.login({
+    const { token } = await userService.login({
       identifier: 'oleg',
       password: '12341241a!A',
     });
