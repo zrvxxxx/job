@@ -23,7 +23,7 @@ const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
     },
 
     onSuccess: (response) => {
-      const isSaved = tokenStorage.save(response.token);
+      const isSaved = tokenStorage.save(response.data.token);
 
       if (!isSaved) {
         alert('Не удалось сохранить данные входа.');

@@ -23,7 +23,9 @@ class AuthController {
     const token = await this.authService.login(authLoginDto);
     res.status(201).json({
       success: true,
-      token,
+      data: {
+        token,
+      },
     });
   }
 

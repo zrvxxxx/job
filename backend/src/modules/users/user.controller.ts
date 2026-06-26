@@ -21,7 +21,9 @@ class UserController {
     const token = await this.userService.register(userRegisterDto);
     res.status(201).json({
       success: true,
-      token,
+      data: {
+        token,
+      }
     });
   }
 }
