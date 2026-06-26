@@ -27,7 +27,7 @@ describe('Auth', () => {
 
         expect(response.status).toBe(201)
         expect(response.body.success).toBe(true)
-        expect(typeof response.body.token).toBe('string')
+        expect(typeof response.body.data.token).toBe('string')
     })
 
     it('Проверка что попытке входа сервер создаёт корректный токен', async () => {
@@ -43,7 +43,7 @@ describe('Auth', () => {
                 password: '12345fasdfaA!sadf'
             })
 
-        const tokenData = await jwtVerify(response.body.token, env.JWT_SECRET)
+        const tokenData = await jwtVerify(response.body.data.token, env.JWT_SECRET)
 
         expect(tokenData.payload['userId']).toBe(rows[0].id)
         expect(tokenData.payload['username']).toBe('oleg')
