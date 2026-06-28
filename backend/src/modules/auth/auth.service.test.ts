@@ -3,9 +3,9 @@ import { jwtVerify } from 'jose';
 import { describe, expect, it, vi } from 'vitest';
 
 import env from '@/config/env.js';
+import generateAccessToken from '@/config/jwt.js';
 
 import AuthService from './auth.service.js';
-import generateAccessToken from '@/config/jwt.js';
 
 describe('AuthService', () => {
   it('Проверка что сервис отрабатывает корректно при отсутствии юзера в базе', async () => {
@@ -67,13 +67,13 @@ describe('AuthService', () => {
   });
 
   it('Проверка что getMe корректно обрабатывает токен и возвращает корректные данные', async () => {
-    const token = await generateAccessToken({ userId: '12345', username: 'oleg' })
+    const token = await generateAccessToken({ userId: '12345', username: 'oleg' });
 
-    const authService = new AuthService(null as any)
-    
+    const authService = new AuthService(null as any);
+
     expect(await authService.getMe(token)).toEqual({
-      id: '12345', 
+      id: '12345',
       name: 'oleg',
-    })
-  })
+    });
+  });
 });

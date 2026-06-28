@@ -32,9 +32,9 @@ class AuthService {
       token,
       user: {
         id: user.id,
-        name: user.name
-      }
-    }
+        name: user.name,
+      },
+    };
   }
 
   async getMe(token: string) {

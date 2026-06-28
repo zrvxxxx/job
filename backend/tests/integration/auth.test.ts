@@ -5,8 +5,8 @@ import { describe, it } from "vitest";
 
 import app from '@/app.js'
 import env from '@/config/env.js';
-import pool from '@/config/postgres.js';
 import generateAccessToken from '@/config/jwt.js';
+import pool from '@/config/postgres.js';
 
 describe('Auth', () => {
     beforeEach(async () => {

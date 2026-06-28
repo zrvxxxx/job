@@ -9,12 +9,12 @@ export const tokenStorage = {
     }
   },
 
-  get(token: string) {
-    return localStorage.getItem(token);
+  get(tokenName: string) {
+    return localStorage.getItem(tokenName);
   },
 
-  has(token: string) {
-    return localStorage.getItem(token) ? true : false;
+  has(tokenName: string) {
+    return localStorage.getItem(tokenName) ? true : false;
   },
 };
 
