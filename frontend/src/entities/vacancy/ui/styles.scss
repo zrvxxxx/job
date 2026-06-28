@@ -1,0 +1,73 @@
+.vacancy-card {
+  min-width: 224px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: v.$bg-color;
+  color: v.$text-color;
+  border: v.$vacancy-border;
+  border-radius: 12px;
+
+  @include m.transition(border, box-shadow, transform);
+
+  &:hover {
+    border: 1px solid v.$primary-color;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+}
+
+.vacancy-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.vacancy-card__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: v.$text-color;
+}
+
+.vacancy-card__company {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: v.$primary-color;
+}
+
+.vacancy-card__salary {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: v.$button-color;
+  border: v.$button-border;
+  color: v.$text-color;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.vacancy-card__location {
+  font-size: 14px;
+  color: v.$primary-color;
+}
+
+.vacancy-card__button {
+  margin-top: 4px;
+  padding: 10px 14px;
+  border: v.$button-border;
+  border-radius: 8px;
+  background: v.$button-color;
+  color: v.$text-color;
+  font-weight: 600;
+  cursor: pointer;
+
+  @include m.transition(background, border);
+
+  &:hover {
+    background: rgba(102, 102, 102, 0.25);
+    border: 2px solid v.$primary-color;
+  }
+}
