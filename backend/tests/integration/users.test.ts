@@ -55,7 +55,7 @@ describe('Users', () => {
 
         const { rows } = await pool.query("SELECT id FROM users WHERE name = 'oleg'")
 
-        const tokenData = await jwtVerify(response.body.token, env.JWT_SECRET)
+        const tokenData = await jwtVerify(response.body.data.token, env.JWT_SECRET)
 
         expect(tokenData.payload['userId']).toBe(rows[0].id)
         expect(tokenData.payload['username']).toBe('oleg')

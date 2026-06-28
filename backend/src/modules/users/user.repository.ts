@@ -1,12 +1,13 @@
 import { Pool } from 'pg';
 
-import type { UserRegisterData } from './dto/user-register.dto.js';
-import type { User } from './user.entity.js';
+import type { UserEntity } from '@/types/db.types.js';
+
+import type { UserRegisterPayload } from './dto/user-register.dto.js';
 
 class UserRepository {
   constructor(private readonly pool: Pool) {}
 
-  async create({ name, email, password }: UserRegisterData): Promise<User> {
+  async create({ name, email, password }: UserRegisterPayload): Promise<UserEntity> {
     const query = 'INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *';
     const { rows } = await this.pool.query(query, [name, email, password]);
     return rows[0];

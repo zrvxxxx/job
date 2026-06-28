@@ -2,19 +2,20 @@ import { useMutation } from '@tanstack/react-query';
 import type { UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
+import useUserStore from '@/entities/user/model/useUserStore';
+import tokenStorage from '@/shared/lib/token-storage';
+
 import loginAPI from '../api/loginAPI';
 
 import type { LoginForm } from './LoginFormSchema';
-import type { LoginUserData } from './types';
-import tokenStorage from '@/shared/lib/local-storage';
-
+import type { LoginCredentials } from './types';
 
 const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: async (loginData: LoginUserData) => {
-      const response = await loginAPI.login(loginData);
+    mutationFn: async (loginCredentials: LoginCredentials) => {
+      const response = await loginAPI.login(loginCredentials);
       if (!response.success) {
         throw new Error();
       }
@@ -22,16 +23,17 @@ const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
       return response;
     },
 
-    onSuccess: (data) => {
-      const isSaved = tokenStorage.saveToken(data.token)
+    onSuccess: ({ data: { token, user } }) => {
+      const isSaved = tokenStorage.save(token);
 
-      if(!isSaved) {
-        alert('Не удалось сохранить данные входа.')
+      if (!isSaved) {
+        alert('Не удалось сохранить данные входа.');
 
-        return
+        return;
       }
 
-      navigate('/')
+      useUserStore.getState().setUser(user);
+      navigate('/');
     },
 
     onError: () => {
@@ -41,8 +43,8 @@ const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
     },
   });
 
-  const onSubmit = async (loginFormData: LoginForm) => {
-    await mutation.mutateAsync(loginFormData);
+  const onSubmit = async (loginCredentials: LoginForm) => {
+    await mutation.mutateAsync(loginCredentials);
   };
 
   return {
