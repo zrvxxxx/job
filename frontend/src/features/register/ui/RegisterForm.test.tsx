@@ -20,16 +20,16 @@ describe('RegisterForm', () => {
   });
 
   it('Проверка структуры формы на соответствие ожидаемой', () => {
-    expect(screen.getByText('Введите почту:'));
+    expect(screen.getByText('Почта:'));
     expect(screen.getByRole('textbox', { name: 'Ввод почты' }));
 
-    expect(screen.getByText('Введите имя:'));
+    expect(screen.getByText('Имя:'));
     expect(screen.getByRole('textbox', { name: 'Ввод имени' }));
 
-    expect(screen.getByText('Введите пароль:'));
+    expect(screen.getByText('Пароль:'));
     expect(screen.getByRole('textbox', { name: 'Ввод пароля' }));
 
-    expect(screen.getByText('Подтвердите пароль:'));
+    expect(screen.getByText('Подтверждение пароля:'));
     expect(screen.getByRole('textbox', { name: 'Подтверждение пароля' }));
 
     expect(screen.getByRole('button')).toHaveTextContent('зарегестрироваться');
