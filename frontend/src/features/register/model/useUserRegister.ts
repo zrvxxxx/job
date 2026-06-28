@@ -2,13 +2,13 @@ import { useMutation } from '@tanstack/react-query';
 import { type UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
+import useUserStore from '@/entities/user/model/useUserStore';
 import tokenStorage from '@/shared/lib/token-storage';
 
 import registerAPI from '../api/registerAPI';
 
 import type { RegisterForm } from './RegisterFormSchema';
 import type { RegisterCredentials } from './types';
-import useUserStore from '@/entities/user/model/useUserStore';
 
 const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
   const navigate = useNavigate();
@@ -32,7 +32,7 @@ const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
         return;
       }
 
-      useUserStore.getState().setUser(user)
+      useUserStore.getState().setUser(user);
       navigate('/');
     },
 

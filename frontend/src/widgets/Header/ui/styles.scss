@@ -26,15 +26,16 @@
     font-size: m.rem(18);
     gap: 10px;
 
-    &>a.header__register-link, &>a.header__login-link {
+    & > a.header__register-link,
+    & > a.header__login-link {
       padding-block: 7px;
       padding-inline: 10px;
       border-radius: 6px;
-      
+
       @include m.transition(transform);
 
       &:hover {
-        transform: scale(99%)
+        transform: scale(99%);
       }
     }
   }

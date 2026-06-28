@@ -5,11 +5,11 @@ import useUserStore from '@/entities/user/model/useUserStore';
 import './styles.scss';
 
 const Header = () => {
-  const user = useUserStore((state) => state.user)
+  const user = useUserStore((state) => state.user);
 
   const renderHeaderInfo = () => {
-    if(user) {
-      return <div className="header-info">{user.name}</div>
+    if (user) {
+      return <div className="header-info">{user.name}</div>;
     }
 
     return (
@@ -21,8 +21,8 @@ const Header = () => {
           login
         </Link>
       </div>
-    )
-  }
+    );
+  };
 
   return (
     <header className="header">

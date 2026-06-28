@@ -2,13 +2,13 @@ import { useMutation } from '@tanstack/react-query';
 import type { UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
+import useUserStore from '@/entities/user/model/useUserStore';
 import tokenStorage from '@/shared/lib/token-storage';
 
 import loginAPI from '../api/loginAPI';
 
 import type { LoginForm } from './LoginFormSchema';
 import type { LoginCredentials } from './types';
-import useUserStore from '@/entities/user/model/useUserStore';
 
 const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
       return response;
     },
 
-    onSuccess: ({ data: { token , user } }) => {
+    onSuccess: ({ data: { token, user } }) => {
       const isSaved = tokenStorage.save(token);
 
       if (!isSaved) {
@@ -32,7 +32,7 @@ const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
         return;
       }
 
-      useUserStore.getState().setUser(user)
+      useUserStore.getState().setUser(user);
       navigate('/');
     },
 
