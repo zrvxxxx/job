@@ -16,7 +16,7 @@ const VacancyCard = ({ vacancy }: { vacancy: Vacancy }) => {
         </div>
         <div className="vacancy-card__salary">{salary}</div>
       </div>
-      <div className="vacancy-card__location">📍 {editedLocation}</div>
+      <div className="vacancy-card__location">{editedLocation}</div>
       <button className="vacancy-card__button">Подробнее</button>
     </article>
   );
