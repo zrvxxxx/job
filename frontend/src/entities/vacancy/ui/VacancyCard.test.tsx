@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { queryClient } from '@/app/queryClient';
+
 import VacancyCard from './VacancyCard';
 
 describe('VacancyCard', () => {
@@ -19,16 +20,16 @@ describe('VacancyCard', () => {
     render(
       <MemoryRouter>
         <QueryClientProvider client={queryClient}>
-            <VacancyCard vacancy={vacancy} />
+          <VacancyCard vacancy={vacancy} />
         </QueryClientProvider>
       </MemoryRouter>,
     );
   });
 
   it('Проверка что карточка отображает все требуемые от неё данные корректно', () => {
-    expect(screen.getByText('Frontend')).toBeVisible()
-    expect(screen.getByText('google')).toBeVisible()
-    expect(screen.getByText('5 рублей')).toBeVisible()
-    expect(screen.getByText('Германия')).toBeVisible()
-  })
-})
+    expect(screen.getByText('Frontend')).toBeVisible();
+    expect(screen.getByText('google')).toBeVisible();
+    expect(screen.getByText('5 рублей')).toBeVisible();
+    expect(screen.getByText('Германия')).toBeVisible();
+  });
+});
