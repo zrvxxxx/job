@@ -9,6 +9,9 @@ import AuthService from './modules/auth/auth.service.js';
 import UserController from './modules/user/user.controller.js';
 import UserRepository from './modules/user/user.repository.js';
 import UserService from './modules/user/user.service.js';
+import VacancyController from './modules/vacancy/vacancy.controller.js';
+import VacancyRepository from './modules/vacancy/vacancy.repository.js';
+import VacancyService from './modules/vacancy/vacancy.service.js';
 
 const app = express();
 
@@ -24,6 +27,11 @@ app.use('/user', userController.router);
 const authService = new AuthService(userRepository);
 const authController = new AuthController(authService);
 app.use('/auth', authController.router);
+
+const vacancyRepository = new VacancyRepository(pool);
+const vacancyService = new VacancyService(vacancyRepository);
+const vacancyController = new VacancyController(vacancyService);
+app.use('/vacancies', vacancyController.router);
 
 app.use(errorMiddleware);
 

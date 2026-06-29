@@ -5,4 +5,5 @@ export type Vacancy = {
   salary: string;
   location: string;
   description?: string;
+  created_at?: string;
 };
