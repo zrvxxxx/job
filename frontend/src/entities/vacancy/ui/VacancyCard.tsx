@@ -8,7 +8,7 @@ const VacancyCard = ({ vacancy }: { vacancy: Vacancy }) => {
   const editedLocation = location[0].toUpperCase() + location.slice(1);
 
   return (
-    <article className="vacancy-card">
+    <article className="vacancy-card" data-testid="vacancy-card">
       <div className="vacancy-card__header">
         <div className="vacancy-card__info">
           <h2 className="vacancy-card__title">{editedTitle}</h2>
