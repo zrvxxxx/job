@@ -21,7 +21,7 @@ class VacancyController {
     const vacancyGetDto = VacancyGetDto(req.query)
     const vacancies = await this.vacancyService.get(vacancyGetDto);
     res.status(201).json({
-      success: false,
+      success: true,
       data: {
         vacancies
       }
