@@ -22,7 +22,7 @@ app.use(express.json());
 const userRepository = new UserRepository(pool);
 const userService = new UserService(userRepository);
 const userController = new UserController(userService);
-app.use('/user', userController.router);
+app.use('/users', userController.router);
 
 const authService = new AuthService(userRepository);
 const authController = new AuthController(authService);
