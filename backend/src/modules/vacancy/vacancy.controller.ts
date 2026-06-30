@@ -4,6 +4,7 @@ import { Router } from 'express';
 import asyncHandler from '@/utills/async-handler.js';
 
 import type VacancyService from './vacancy.service.js';
+import { VacancyGetDto } from './dto/vacancy-get.dto.js';
 
 class VacancyController {
   public readonly router = Router();
@@ -17,9 +18,13 @@ class VacancyController {
   }
 
   async get(req: Request, res: Response) {
-    await this.vacancyService.get();
+    const vacancyGetDto = VacancyGetDto(req.query)
+    const vacancies = await this.vacancyService.get(vacancyGetDto);
     res.status(201).json({
       success: false,
+      data: {
+        vacancies
+      }
     });
   }
 }
