@@ -15,7 +15,9 @@ const VacancyList = () => {
     const vacancies: React.ReactNode[] = [];
 
     data?.pages.forEach((page: Vacancy[]) => {
-      page.forEach((vacancy) => vacancies.push(<VacancyCard vacancy={vacancy} />));
+      page.forEach((vacancy) => 
+        vacancies.push(<VacancyCard key={vacancy.id} vacancy={vacancy} />)
+      );
     });
 
     return vacancies;
