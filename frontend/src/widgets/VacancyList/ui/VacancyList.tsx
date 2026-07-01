@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 
-import VacancyCard from '@/entities/vacancy';
 import type { Vacancy } from '@/entities/vacancy/model/types';
 import useVacanciesQuery from '@/entities/vacancy/model/useVacanciesQuery';
+import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 
 import './styles.scss';
+
+const VacancyCard = lazy(() => import('@/entities/vacancy'))
 
 const VacancyList = () => {
   const loaderRef = useRef(null);
@@ -15,8 +17,12 @@ const VacancyList = () => {
     const vacancies: React.ReactNode[] = [];
 
     data?.pages.forEach((page: Vacancy[]) => {
-      page.forEach((vacancy) => 
-        vacancies.push(<VacancyCard key={vacancy.id} vacancy={vacancy} />)
+      page.forEach((vacancy) =>
+        vacancies.push(
+          <Suspense fallback={<VacancyCardSkeleton />}>
+            <VacancyCard key={vacancy.id} vacancy={vacancy} />
+          </Suspense>
+        )
       );
     });
 
@@ -25,7 +31,7 @@ const VacancyList = () => {
 
   useEffect(() => {
     const loaderTarget = loaderRef.current;
-    if (!loaderTarget) {return;}
+    if (!loaderTarget) { return; }
 
     const observer = new IntersectionObserver((entries) => {
       const [entry] = entries;
