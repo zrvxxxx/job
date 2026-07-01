@@ -13,7 +13,7 @@ describe('Users', () => {
 
     it('Проверка что при создании пользователя сервер отдаёт корректный ответ и статус', async () => {
         const response = await request(app)
-            .post('/user')
+            .post('/users')
             .send({
                 name: 'oleg',
                 email: 'oleg@gmail.com',
@@ -30,7 +30,7 @@ describe('Users', () => {
             ['oleg', 'oleg@gmail.com', 'asga1412Afa!14'])
 
         const response = await request(app)
-            .post('/user')
+            .post('/users')
             .send({
                 name: 'oleg',
                 email: 'oleg@gmail.com',
@@ -46,7 +46,7 @@ describe('Users', () => {
 
     it('Проверка что при регистрации сервер возвращает в ответе корректный токен', async () => {
         const response = await request(app)
-            .post('/user')
+            .post('/users')
             .send({
                 name: 'oleg',
                 email: 'oleg@gmail.com',

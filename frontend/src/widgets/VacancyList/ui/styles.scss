@@ -1,0 +1,7 @@
+.vacancies__title {
+  margin-bottom: 40px;
+}
+
+.vacancies__list {
+  @include m.flex-column($gap: 35px);
+}

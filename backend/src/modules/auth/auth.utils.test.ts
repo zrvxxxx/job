@@ -1,29 +1,29 @@
-import { describe, it } from "vitest";
+import { describe, it } from 'vitest';
 
-import { extractToken } from "./auth.utils.js";
+import { extractToken } from './auth.utils.js';
 
 describe('AuthUtils', () => {
-    it('Проверка что функция корректно обрабатывает заголовок', () => {
-        const get = vi.fn().mockReturnValue('Bearer token')
+  it('Проверка что функция корректно обрабатывает заголовок', () => {
+    const get = vi.fn().mockReturnValue('Bearer token');
 
-        const req = { get }
+    const req = { get };
 
-        expect(extractToken(req as any)).toBe('token')
-    })
+    expect(extractToken(req as any)).toBe('token');
+  });
 
-    it('Проверка что функция корректно обрабатывает заголовок без токена', () => {
-        const get = vi.fn().mockReturnValue('Bearer')
+  it('Проверка что функция корректно обрабатывает заголовок без токена', () => {
+    const get = vi.fn().mockReturnValue('Bearer');
 
-        const req = { get }
+    const req = { get };
 
-        expect(() => extractToken(req as any)).toThrow('Некорректный токен')
-    })
+    expect(() => extractToken(req as any)).toThrow('Некорректный токен');
+  });
 
-    it('Проверка что функция корректно обрабатывает пустой заголовок', () => {
-        const get = vi.fn().mockReturnValue('')
+  it('Проверка что функция корректно обрабатывает пустой заголовок', () => {
+    const get = vi.fn().mockReturnValue('');
 
-        const req = { get }
+    const req = { get };
 
-        expect(() => extractToken(req as any)).toThrow('Токен отсутствует')
-    })
-})
+    expect(() => extractToken(req as any)).toThrow('Токен отсутствует');
+  });
+});

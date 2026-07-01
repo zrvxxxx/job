@@ -5,7 +5,7 @@ import env from '@/config/env.js';
 import generateAccessToken from '@/config/jwt.js';
 import UnauthorizedError from '@/errors/unauthorized-error.js';
 
-import type UserRepository from '../users/user.repository.js';
+import type UserRepository from '../user/user.repository.js';
 
 import type { AuthLoginPayload } from './dto/auth-login.dto.js';
 
@@ -32,9 +32,9 @@ class AuthService {
       token,
       user: {
         id: user.id,
-        name: user.name
-      }
-    }
+        name: user.name,
+      },
+    };
   }
 
   async getMe(token: string) {
