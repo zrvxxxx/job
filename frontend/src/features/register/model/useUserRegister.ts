@@ -8,14 +8,14 @@ import tokenStorage from '@/shared/lib/token-storage';
 import registerAPI from '../api/registerAPI';
 
 import type { RegisterForm } from './RegisterFormSchema';
-import type { RegisterCredentials } from './types';
+import type { Register } from './types';
 
 const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: async (registerCredentials: RegisterCredentials) => {
-      const response = await registerAPI.registerUser(registerCredentials);
+    mutationFn: async (registerData: Register) => {
+      const response = await registerAPI.registerUser(registerData);
       if (!response.success) {
         throw new Error();
       }
