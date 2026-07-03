@@ -1,9 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 
-import FormInputFieldErrorMessage from '@/shared/ui/FormInputFieldErrorMessage';
+import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
-import { LoginFormSchema, type LoginForm as LoginFormType } from '../model/LoginFormSchema';
+import { LoginFormSchema, type LoginForm as LoginFormType } from '../model/loginFormSchema';
 import useUserLogin from '../model/useUserLogin';
 import './styles.scss';
 

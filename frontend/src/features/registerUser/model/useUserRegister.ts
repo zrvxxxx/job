@@ -3,11 +3,11 @@ import { type UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
 import useUserStore from '@/entities/user/model/useUserStore';
-import tokenStorage from '@/shared/lib/token-storage';
+import tokenStorage from '@/shared/lib/tokenStorage';
 
 import registerAPI from '../api/registerAPI';
 
-import type { RegisterForm } from './RegisterFormSchema';
+import type { RegisterForm } from './registerFormSchema';
 import type { Register } from './types';
 
 const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {

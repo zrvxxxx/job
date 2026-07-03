@@ -1,5 +1,5 @@
-import Container from '@/shared/ui/Container/Container';
-import VacancyList from '@/widgets/VacancyList';
+import Container from '@/shared/ui/container/Container';
+import VacancyList from '@/widgets/vacancyList';
 
 import './styles.scss';
 

@@ -1,13 +1,13 @@
 import type { Register } from '../model/types';
 
 const registerAPI = {
-  async registerUser(registerCredentials: Register) {
+  async registerUser(registerData: Register) {
     const response = await fetch('/api/users', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(registerCredentials),
+      body: JSON.stringify(registerData),
     });
     return await response.json();
   },

@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect } from 'react';
 
-import RegisterFormSkeleton from '@/features/register/ui/RegisterFormSkeleton';
+import RegisterFormSkeleton from '@/features/registerUser/ui/RegisterFormSkeleton';
 
 import './styles.scss';
 
-const RegisterForm = lazy(() => import('@/features/register'));
+const RegisterForm = lazy(() => import('@/features/registerUser'));
 
 const RegisterPage = () => {
   useEffect(() => {

@@ -1,12 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 
-import FormInputFieldErrorMessage from '@/shared/ui/FormInputFieldErrorMessage';
+import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 import {
   RegisterFormSchema,
   type RegisterForm as RegisterFormType,
-} from '../model/RegisterFormSchema';
+} from '../model/registerFormSchema';
 import useUserRegister from '../model/useUserRegister';
 import './styles.scss';
 

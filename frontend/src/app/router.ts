@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 
-import HomePage from '@/pages/HomePage';
+import HomePage from '@/pages/homePage';
 
 import App from './App';
 
@@ -16,14 +16,14 @@ const router = createBrowserRouter([
           {
             path: 'register',
             async lazy() {
-              const { default: RegisterPage } = await import('@/pages/RegisterPage');
+              const { default: RegisterPage } = await import('@/pages/userRegisterPage');
               return { Component: RegisterPage };
             },
           },
           {
             path: 'login',
             async lazy() {
-              const { default: LoginPage } = await import('@/pages/LoginPage');
+              const { default: LoginPage } = await import('@/pages/userLoginPage');
               return { Component: LoginPage };
             },
           },
@@ -35,7 +35,7 @@ const router = createBrowserRouter([
           {
             path: 'register',
             async lazy() {
-              const { default: CompanyRegisterPage } = await import('@/pages/CompanyRegisterPage');
+              const { default: CompanyRegisterPage } = await import('@/pages/companyRegisterPage');
               return { Component: CompanyRegisterPage };
             },
           },

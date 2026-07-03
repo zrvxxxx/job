@@ -3,11 +3,11 @@ import type { UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
 import useUserStore from '@/entities/user/model/useUserStore';
-import tokenStorage from '@/shared/lib/token-storage';
+import tokenStorage from '@/shared/lib/tokenStorage';
 
 import loginAPI from '../api/loginAPI';
 
-import type { LoginForm } from './LoginFormSchema';
+import type { LoginForm } from './loginFormSchema';
 import type { LoginCredentials } from './types';
 
 const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
