@@ -1,14 +1,31 @@
 import type { Response, Request, NextFunction } from 'express';
 
-const logger = (req: Request, res: Response, next: NextFunction) => {
-  const start = Date.now();
+const logger = (
+  req: Request, 
+  res: Response, 
+  next: NextFunction
+) => {
+  const { method, originalUrl } = req;
 
-  console.log(`[REQUEST] ${req.method} ${req.originalUrl}`);
+  const startTime = Date.now();
+
+  console.log({
+    type: 'request',
+    method,
+    url: originalUrl,
+  });
 
   res.on('finish', () => {
-    console.log(
-      `[RESPONSE] ${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - start}ms`,
-    );
+    const { statusCode } = res;
+    const processingTime = Date.now() - startTime;
+
+    console.log({
+      type: 'response',
+      method,
+      url: originalUrl,
+      statusCode,
+      processingTime,
+    });
   });
 
   next();
