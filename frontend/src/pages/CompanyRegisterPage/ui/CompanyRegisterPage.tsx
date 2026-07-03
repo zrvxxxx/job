@@ -1,8 +1,10 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 
-import CompanyRegisterForm from "@/features/registerCompany";
+import CompanyRegisterFormSkeleton from "@/features/registerCompany/ui/CompanyRegisterFormSkeleton";
 
 import './styles.scss'
+
+const CompanyRegisterForm = lazy(() => import('@/features/registerCompany'))
 
 const CompanyRegisterPage = () => {
   useEffect(() => {
@@ -15,7 +17,9 @@ const CompanyRegisterPage = () => {
 
   return (
     <main className="company-register-page__main">
-        <CompanyRegisterForm />
+        <Suspense fallback={<CompanyRegisterFormSkeleton />}>
+            <CompanyRegisterForm />
+        </Suspense>
     </main>
   );
 }
