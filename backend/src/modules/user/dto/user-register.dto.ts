@@ -27,14 +27,14 @@ export const UserRegisterSchema = z.object({
     ),
 });
 
-export type UserRegisterPayload = z.infer<typeof UserRegisterSchema>;
+export type UserRegister = z.infer<typeof UserRegisterSchema>;
 
 export class UserRegisterDto {
   public name!: string;
   public email!: string;
   public password!: string;
 
-  static create(data: UserRegisterPayload) {
+  static create(data: UserRegister) {
     const result = UserRegisterSchema.parse(data);
     return Object.assign(new UserRegisterDto(), result);
   }

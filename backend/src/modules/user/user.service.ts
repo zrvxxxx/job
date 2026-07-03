@@ -3,13 +3,13 @@ import bcrypt from 'bcrypt';
 import generateAccessToken from '@/config/jwt.js';
 import ConflictError from '@/errors/conflict-error.js';
 
-import type { UserRegisterPayload } from './dto/user-register.dto.js';
+import type { UserRegister } from './dto/user-register.dto.js';
 import UserRepository from './user.repository.js';
 
 class UserService {
   constructor(private readonly userRepository: UserRepository) {}
 
-  async register(registerData: UserRegisterPayload) {
+  async register(registerData: UserRegister) {
     const { name, email, password } = registerData;
 
     const isUserExists = await this.userRepository.existsByEmailOrUsername({ name, email });
