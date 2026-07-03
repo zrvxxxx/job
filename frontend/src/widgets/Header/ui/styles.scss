@@ -5,6 +5,7 @@
   position: fixed;
   top: 0;
   left: 0;
+  z-index: 9999;
   background-color: rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -21,6 +22,30 @@
   }
 
   &-info {
+    display: flex;
+    flex-wrap: nowrap;
     font-size: m.rem(18);
+    gap: 10px;
+
+    & > a.header__register-link,
+    & > a.header__login-link {
+      padding-block: 7px;
+      padding-inline: 10px;
+      border-radius: 6px;
+
+      @include m.transition(transform);
+
+      &:hover {
+        transform: scale(99%);
+      }
+    }
+  }
+
+  &__register-link {
+    border: v.$button-border;
+  }
+
+  &__login-link {
+    border: 2px solid black;
   }
 }

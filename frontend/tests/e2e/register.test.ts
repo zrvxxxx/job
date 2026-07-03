@@ -76,7 +76,7 @@ test.describe('RegisterForm', () => {
         await page.getByLabel('Ввод почты').fill('oleg@gmail.com')
         await page.getByLabel('Ввод имени').fill('oleg')
         await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234')
-        await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A244141')
+        await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A234')
 
         await page.getByRole('button', { name: 'зарегестрироваться' }).click()
 

@@ -3,6 +3,7 @@ import { jwtVerify } from 'jose';
 import { describe, expect, it, vi } from 'vitest';
 
 import env from '@/config/env.js';
+import generateAccessToken from '@/config/jwt.js';
 
 import AuthService from './auth.service.js';
 
@@ -12,10 +13,10 @@ describe('AuthService', () => {
       getByIdentifier: vi.fn().mockResolvedValue(undefined),
     };
 
-    const userService = new AuthService(userRepositoryMock as any);
+    const authService = new AuthService(userRepositoryMock as any);
 
     const login = async () => {
-      await userService.login({
+      await authService.login({
         identifier: 'oleg',
         password: '12341241a!A',
       });
@@ -32,10 +33,10 @@ describe('AuthService', () => {
         .mockResolvedValue({ id: '12345', name: 'oleg', password: hashedPassword }),
     };
 
-    const userService = new AuthService(userRepositoryMock as any);
+    const authService = new AuthService(userRepositoryMock as any);
 
     const login = async () => {
-      await userService.login({
+      await authService.login({
         identifier: 'oleg',
         password: '12341241a!A131',
       });
@@ -52,9 +53,9 @@ describe('AuthService', () => {
         .mockResolvedValue({ id: '12345', name: 'oleg', password: hashedPassword }),
     };
 
-    const userService = new AuthService(userRepositoryMock as any);
+    const authService = new AuthService(userRepositoryMock as any);
 
-    const token = await userService.login({
+    const { token } = await authService.login({
       identifier: 'oleg',
       password: '12341241a!A',
     });
@@ -63,5 +64,16 @@ describe('AuthService', () => {
 
     expect(payload['userId']).toBe('12345');
     expect(payload['username']).toBe('oleg');
+  });
+
+  it('Проверка что getMe корректно обрабатывает токен и возвращает корректные данные', async () => {
+    const token = await generateAccessToken({ userId: '12345', username: 'oleg' });
+
+    const authService = new AuthService(null as any);
+
+    expect(await authService.getMe(token)).toEqual({
+      id: '12345',
+      name: 'oleg',
+    });
   });
 });

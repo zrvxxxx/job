@@ -20,13 +20,13 @@ export const AuthLoginSchema = z.object({
     ),
 });
 
-export type AuthLoginData = z.infer<typeof AuthLoginSchema>;
+export type AuthLoginPayload = z.infer<typeof AuthLoginSchema>;
 
 export class AuthLoginDto {
   public identifier!: string;
   public password!: string;
 
-  static create(data: AuthLoginData) {
+  static create(data: AuthLoginPayload) {
     const result = AuthLoginSchema.parse(data);
     return Object.assign(new AuthLoginDto(), result);
   }

@@ -31,7 +31,7 @@ const RegisterForm = () => {
   return (
     <form onSubmit={handleSubmit(onSubmit)} action="" className="register-form">
       <div className="register-form__email">
-        <label htmlFor="register-form__email">Введите почту:</label>
+        <label htmlFor="register-form__email">Почта:</label>
         {errors.email?.message ? <FormInputFieldErrorMessage text={errors.email.message} /> : null}
         <input
           {...register('email')}
@@ -41,12 +41,12 @@ const RegisterForm = () => {
         />
       </div>
       <div className="register-form__name">
-        <label htmlFor="register-form__name">Введите имя:</label>
+        <label htmlFor="register-form__name">Имя:</label>
         {errors.name?.message ? <FormInputFieldErrorMessage text={errors.name.message} /> : null}
         <input {...register('name')} id="register-form__name" type="text" aria-label="Ввод имени" />
       </div>
       <div className="register-form__password">
-        <label htmlFor="register-form__password">Введите пароль:</label>
+        <label htmlFor="register-form__password">Пароль:</label>
         {errors.password?.message ? (
           <FormInputFieldErrorMessage text={errors.password.message} />
         ) : null}
@@ -58,7 +58,7 @@ const RegisterForm = () => {
         />
       </div>
       <div className="register-form__confirm-password">
-        <label htmlFor="register-form__confirm-password">Подтвердите пароль:</label>
+        <label htmlFor="register-form__confirm-password">Подтверждение пароля:</label>
         {errors.confirmPassword?.message ? (
           <FormInputFieldErrorMessage text={errors.confirmPassword.message} />
         ) : null}

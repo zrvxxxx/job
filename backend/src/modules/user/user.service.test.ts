@@ -76,7 +76,7 @@ describe('UserService', () => {
 
     const userService = new UserService(userRepositoryMock as any);
 
-    const token = await userService.register({
+    const { token } = await userService.register({
       name: 'oleg',
       email: 'asdf@gmail.com',
       password: '12341241a!A',

@@ -1,5 +1,3 @@
-const JWT_SECRET = new TextEncoder().encode(process.env['JWT_SECRET']);
-
 const env = {
   POSTGRES_USER: process.env['POSTGRES_USER'],
   POSTGRES_NAME: process.env['POSTGRES_NAME'],
@@ -7,7 +5,7 @@ const env = {
   POSTGRES_HOST: process.env['POSTGRES_HOST'],
   POSTGRES_PORT: process.env['POSTGRES_PORT'],
 
-  JWT_SECRET,
+  JWT_SECRET: new TextEncoder().encode(process.env['JWT_SECRET']),
 };
 
 export default env;
