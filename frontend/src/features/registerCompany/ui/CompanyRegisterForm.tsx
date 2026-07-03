@@ -1,4 +1,4 @@
-import './styles.scss'
+import './styles.scss';
 
 const CompanyRegisterForm = () => {
   return (
@@ -9,19 +9,11 @@ const CompanyRegisterForm = () => {
       </div>
       <div className="company-register-form__email">
         <label htmlFor="company-register-form__email">Почта:</label>
-        <input
-          id="company-register-form__email"
-          type="email"
-          aria-label="Ввод почты"
-        />
+        <input id="company-register-form__email" type="email" aria-label="Ввод почты" />
       </div>
       <div className="company-register-form__password">
         <label htmlFor="company-register-form__password">Пароль:</label>
-        <input
-          id="company-register-form__password"
-          type="text"
-          aria-label="Ввод пароля"
-        />
+        <input id="company-register-form__password" type="text" aria-label="Ввод пароля" />
       </div>
       <div className="company-register-form__confirm-password">
         <label htmlFor="company-register-form__confirm-password">Подтверждение пароля:</label>
@@ -38,6 +30,6 @@ const CompanyRegisterForm = () => {
       </div>
     </form>
   );
-}
+};
 
-export default CompanyRegisterForm
+export default CompanyRegisterForm;

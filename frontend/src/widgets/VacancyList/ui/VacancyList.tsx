@@ -6,7 +6,7 @@ import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 
 import './styles.scss';
 
-const VacancyCard = lazy(() => import('@/entities/vacancy'))
+const VacancyCard = lazy(() => import('@/entities/vacancy'));
 
 const VacancyList = () => {
   const loaderRef = useRef(null);
@@ -21,8 +21,8 @@ const VacancyList = () => {
         vacancies.push(
           <Suspense fallback={<VacancyCardSkeleton />}>
             <VacancyCard key={vacancy.id} vacancy={vacancy} />
-          </Suspense>
-        )
+          </Suspense>,
+        ),
       );
     });
 
@@ -31,7 +31,9 @@ const VacancyList = () => {
 
   useEffect(() => {
     const loaderTarget = loaderRef.current;
-    if (!loaderTarget) { return; }
+    if (!loaderTarget) {
+      return;
+    }
 
     const observer = new IntersectionObserver((entries) => {
       const [entry] = entries;

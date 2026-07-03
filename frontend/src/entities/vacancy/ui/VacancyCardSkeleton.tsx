@@ -1,7 +1,7 @@
-import './skeletonStyles.scss'
+import './skeletonStyles.scss';
 
 const VacancyCardSkeleton = () => {
-    return <div className="skeleton vacancy-card_skeleton"></div>
-}
+  return <div className="skeleton vacancy-card_skeleton"></div>;
+};
 
-export default VacancyCardSkeleton
+export default VacancyCardSkeleton;

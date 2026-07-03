@@ -38,9 +38,9 @@ const router = createBrowserRouter([
               const { default: CompanyRegisterPage } = await import('@/pages/CompanyRegisterPage');
               return { Component: CompanyRegisterPage };
             },
-          }
-        ]
-      }
+          },
+        ],
+      },
     ],
   },
 ]);
