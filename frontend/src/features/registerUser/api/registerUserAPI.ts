@@ -1,7 +1,7 @@
-import type { Register } from '../model/types';
+import type { UserRegister } from '../model/types';
 
 const registerUserAPI = {
-  async registerUser(registerData: Register) {
+  async register(registerData: UserRegister) {
     const response = await fetch('/api/users', {
       method: 'POST',
       headers: {

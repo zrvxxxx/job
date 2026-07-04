@@ -3,7 +3,11 @@ import { useForm } from 'react-hook-form';
 
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
-import { CompanyRegisterFormSchema } from '../model/companyRegisterFormSchema';
+import {
+  type CompanyRegisterForm,
+  CompanyRegisterFormSchema,
+} from '../model/CompanyRegisterFormSchema';
+import useRegisterCompany from '../model/useRegisterCompany';
 
 import './styles.scss';
 
@@ -11,8 +15,9 @@ const CompanyRegisterForm = () => {
   const {
     handleSubmit,
     register,
+    setError,
     formState: { errors, isSubmitting },
-  } = useForm({
+  } = useForm<CompanyRegisterForm>({
     resolver: zodResolver(CompanyRegisterFormSchema),
     defaultValues: {
       name: '',
@@ -22,7 +27,7 @@ const CompanyRegisterForm = () => {
     },
   });
 
-  const onSubmit = () => {};
+  const { onSubmit } = useRegisterCompany(setError);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} action="" className="company-register-form">
