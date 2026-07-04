@@ -1,6 +1,6 @@
 import { Pool } from 'pg';
 
-import type { UserEntity } from '@/types/db.types.js';
+import type { UserEntity } from '@/types/db.js';
 
 import type { UserRegister } from './dto/user-register.dto.js';
 

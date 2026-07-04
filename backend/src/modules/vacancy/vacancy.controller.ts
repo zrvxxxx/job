@@ -1,7 +1,7 @@
 import { type Request, type Response } from 'express';
 import { Router } from 'express';
 
-import asyncHandler from '@/utills/async-handler.js';
+import asyncHandler from '@/utills/asyncHandler.js';
 
 import type VacancyService from './vacancy.service.js';
 import { VacancyGetDto } from './dto/vacancy-get.dto.js';

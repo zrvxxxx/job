@@ -1,4 +1,4 @@
-import AppError from './app-error.js';
+import AppError from './AppError.js';
 
 class ConflictError extends AppError {
   constructor(message: string) {

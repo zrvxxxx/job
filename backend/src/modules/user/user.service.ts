@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt';
 
 import generateAccessToken from '@/config/jwt.js';
-import ConflictError from '@/errors/conflict-error.js';
+import ConflictError from '@/errors/ConflictError.js';
 
 import type { UserRegister } from './dto/user-register.dto.js';
 import UserRepository from './user.repository.js';

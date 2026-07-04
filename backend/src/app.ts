@@ -2,8 +2,8 @@ import cors from 'cors';
 import express from 'express';
 
 import pool from './config/postgres.js';
-import errorMiddleware from './middlewares/error.middleware.js';
-import logger from './middlewares/logger.middleware.js';
+import errorMiddleware from './middlewares/errorMiddleware.js';
+import logger from './middlewares/logger.js';
 import AuthController from './modules/auth/auth.controller.js';
 import AuthService from './modules/auth/auth.service.js';
 import UserController from './modules/user/user.controller.js';

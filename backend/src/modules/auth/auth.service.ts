@@ -3,7 +3,7 @@ import { jwtVerify } from 'jose';
 
 import env from '@/config/env.js';
 import generateAccessToken from '@/config/jwt.js';
-import UnauthorizedError from '@/errors/unauthorized-error.js';
+import UnauthorizedError from '@/errors/UnauthorizedError.js';
 
 import type UserRepository from '../user/user.repository.js';
 

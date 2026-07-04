@@ -1,6 +1,6 @@
 import type { Response, Request, NextFunction } from 'express';
 
-import AppError from '@/errors/app.js';
+import AppError from '@/errors/AppError.js';
 
 const errorMiddleware = (
   error: Error, 

@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from 'express';
 
-import asyncHandler from '@/utills/async-handler.js';
+import asyncHandler from '@/utills/asyncHandler.js';
 
 import type AuthService from './auth.service.js';
 import { extractToken } from './auth.utils.js';

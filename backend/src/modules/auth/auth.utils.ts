@@ -1,6 +1,6 @@
 import { type Request } from 'express';
 
-import UnauthorizedError from '@/errors/unauthorized-error.js';
+import UnauthorizedError from '@/errors/UnauthorizedError.js';
 
 export const extractToken = (req: Request) => {
   const authHeader = req.get('Authorization');
