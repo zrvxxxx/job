@@ -3,6 +3,7 @@ import { Router, type Request, type Response } from "express";
 import asyncHandler from "@/utills/asyncHandler.js";
 
 import type CompanyService from "./company.service.js";
+import { companyRegisterDto } from "./dto/company-register.dto.js";
 
 class CompanyController {
     public readonly router = Router()
@@ -16,6 +17,15 @@ class CompanyController {
     }
 
     async register(req: Request, res: Response) {
-
+        const registerData = companyRegisterDto(req.body)
+        const company = this.companyService.register(registerData)
+        res.status(201).json({
+            success: true,
+            data: {
+                company
+            }
+        })
     }
 }
+
+export default CompanyController

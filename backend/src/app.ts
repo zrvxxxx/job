@@ -12,6 +12,9 @@ import UserService from './modules/user/user.service.js';
 import VacancyController from './modules/vacancy/vacancy.controller.js';
 import VacancyRepository from './modules/vacancy/vacancy.repository.js';
 import VacancyService from './modules/vacancy/vacancy.service.js';
+import CompanyRepository from './modules/company/company.repository.js';
+import CompanyService from './modules/company/company.service.js';
+import CompanyController from './modules/company/company.controller.js';
 
 const app = express();
 
@@ -27,6 +30,11 @@ app.use('/users', userController.router);
 const authService = new AuthService(userRepository);
 const authController = new AuthController(authService);
 app.use('/auth', authController.router);
+
+const companyRepository = new CompanyRepository(pool)
+const companyService = new CompanyService(companyRepository)
+const companyController = new CompanyController(companyService)
+app.use('companies', companyController.router)
 
 const vacancyRepository = new VacancyRepository(pool);
 const vacancyService = new VacancyService(vacancyRepository);

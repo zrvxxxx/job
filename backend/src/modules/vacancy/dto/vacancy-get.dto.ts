@@ -7,6 +7,6 @@ export const VacancyGetSchema = z.object({
 
 export type VacancyGet = z.infer<typeof VacancyGetSchema>
 
-export const VacancyGetDto = (query: unknown): VacancyGet => {
+export const vacancyGetDto = (query: unknown): VacancyGet => {
     return VacancyGetSchema.parse(query)
 }
