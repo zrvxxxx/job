@@ -1,6 +1,6 @@
 import type { LoginCredentials } from '../model/types';
 
-const loginAPI = {
+const loginUserAPI = {
   async login(loginCredentials: LoginCredentials) {
     const response = await fetch('/api/auth', {
       method: 'POST',
@@ -13,4 +13,4 @@ const loginAPI = {
   },
 };
 
-export default loginAPI;
+export default loginUserAPI;

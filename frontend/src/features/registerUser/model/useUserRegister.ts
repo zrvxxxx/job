@@ -5,17 +5,17 @@ import { useNavigate } from 'react-router';
 import useUserStore from '@/entities/user/model/useUserStore';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
-import registerAPI from '../api/registerAPI';
+import registerUserAPI from '../api/registerUserAPI';
 
-import type { RegisterForm } from './registerFormSchema';
+import type { UserRegisterForm } from './UserRegisterFormSchema';
 import type { Register } from './types';
 
-const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
+const useUserRegister = (setError: UseFormSetError<UserRegisterForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
     mutationFn: async (registerData: Register) => {
-      const response = await registerAPI.registerUser(registerData);
+      const response = await registerUserAPI.registerUser(registerData);
       if (!response.success) {
         throw new Error();
       }
@@ -42,7 +42,7 @@ const useUserRegister = (setError: UseFormSetError<RegisterForm>) => {
       }),
   });
 
-  const onSubmit = async ({ name, email, password }: RegisterForm) => {
+  const onSubmit = async ({ name, email, password }: UserRegisterForm) => {
     await mutation.mutateAsync({ name, email, password });
   };
 

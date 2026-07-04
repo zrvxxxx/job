@@ -5,17 +5,17 @@ import { useNavigate } from 'react-router';
 import useUserStore from '@/entities/user/model/useUserStore';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
-import loginAPI from '../api/loginAPI';
+import loginUserAPI from '../api/loginUserAPI';
 
-import type { LoginForm } from './loginFormSchema';
+import type { UserLoginForm } from './UserLoginFormSchema';
 import type { LoginCredentials } from './types';
 
-const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
+const useUserLogin = (setError: UseFormSetError<UserLoginForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
     mutationFn: async (loginCredentials: LoginCredentials) => {
-      const response = await loginAPI.login(loginCredentials);
+      const response = await loginUserAPI.login(loginCredentials);
       if (!response.success) {
         throw new Error();
       }
@@ -43,7 +43,7 @@ const useUserLogin = (setError: UseFormSetError<LoginForm>) => {
     },
   });
 
-  const onSubmit = async (loginCredentials: LoginForm) => {
+  const onSubmit = async (loginCredentials: UserLoginForm) => {
     await mutation.mutateAsync(loginCredentials);
   };
 

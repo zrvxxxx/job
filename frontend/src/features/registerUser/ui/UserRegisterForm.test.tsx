@@ -6,14 +6,14 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { queryClient } from '@/app/queryClient';
 
-import RegisterForm from './RegisterForm';
+import UserRegisterForm from './UserRegisterForm';
 
-describe('RegisterForm', () => {
+describe('UserRegisterForm', () => {
   beforeEach(() => {
     render(
       <MemoryRouter>
         <QueryClientProvider client={queryClient}>
-          <RegisterForm />
+          <UserRegisterForm />
         </QueryClientProvider>
       </MemoryRouter>,
     );

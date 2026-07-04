@@ -1,6 +1,6 @@
 import z from 'zod';
 
-export const RegisterFormSchema = z
+export const UserRegisterFormSchema = z
   .object({
     email: z
       .string()
@@ -32,4 +32,4 @@ export const RegisterFormSchema = z
     path: ['confirmPassword'],
   });
 
-export type RegisterForm = z.infer<typeof RegisterFormSchema>;
+export type UserRegisterForm = z.infer<typeof UserRegisterFormSchema>;

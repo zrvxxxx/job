@@ -1,6 +1,6 @@
 import type { Register } from '../model/types';
 
-const registerAPI = {
+const registerUserAPI = {
   async registerUser(registerData: Register) {
     const response = await fetch('/api/users', {
       method: 'POST',
@@ -13,4 +13,4 @@ const registerAPI = {
   },
 };
 
-export default registerAPI;
+export default registerUserAPI;

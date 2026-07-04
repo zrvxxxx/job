@@ -4,20 +4,21 @@ import { useForm } from 'react-hook-form';
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 import {
-  RegisterFormSchema,
-  type RegisterForm as RegisterFormType,
-} from '../model/registerFormSchema';
+  UserRegisterFormSchema,
+  type UserRegisterForm as RegisterFormType,
+} from '../model/UserRegisterFormSchema';
 import useUserRegister from '../model/useUserRegister';
+
 import './styles.scss';
 
-const RegisterForm = () => {
+const UserRegisterForm = () => {
   const {
     register,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormType>({
-    resolver: zodResolver(RegisterFormSchema),
+    resolver: zodResolver(UserRegisterFormSchema),
     defaultValues: {
       email: '',
       name: '',
@@ -29,42 +30,42 @@ const RegisterForm = () => {
   const { onSubmit } = useUserRegister(setError);
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} action="" className="register-form">
-      <div className="register-form__email">
-        <label htmlFor="register-form__email">Почта:</label>
+    <form onSubmit={handleSubmit(onSubmit)} action="" className="user-register-form">
+      <div className="user-register-form__email">
+        <label htmlFor="user-register-form__email">Почта:</label>
         {errors.email?.message ? <FormInputFieldErrorMessage text={errors.email.message} /> : null}
         <input
           {...register('email')}
-          id="register-form__email"
+          id="user-register-form__email"
           type="email"
           aria-label="Ввод почты"
         />
       </div>
-      <div className="register-form__name">
-        <label htmlFor="register-form__name">Имя:</label>
+      <div className="user-register-form__name">
+        <label htmlFor="user-register-form__name">Имя:</label>
         {errors.name?.message ? <FormInputFieldErrorMessage text={errors.name.message} /> : null}
-        <input {...register('name')} id="register-form__name" type="text" aria-label="Ввод имени" />
+        <input {...register('name')} id="user-register-form__name" type="text" aria-label="Ввод имени" />
       </div>
-      <div className="register-form__password">
-        <label htmlFor="register-form__password">Пароль:</label>
+      <div className="user-register-form__password">
+        <label htmlFor="user-register-form__password">Пароль:</label>
         {errors.password?.message ? (
           <FormInputFieldErrorMessage text={errors.password.message} />
         ) : null}
         <input
           {...register('password')}
-          id="register-form__password"
+          id="user-register-form__password"
           type="text"
           aria-label="Ввод пароля"
         />
       </div>
-      <div className="register-form__confirm-password">
-        <label htmlFor="register-form__confirm-password">Подтверждение пароля:</label>
+      <div className="user-register-form__confirm-password">
+        <label htmlFor="user-register-form__confirm-password">Подтверждение пароля:</label>
         {errors.confirmPassword?.message ? (
           <FormInputFieldErrorMessage text={errors.confirmPassword.message} />
         ) : null}
         <input
           {...register('confirmPassword')}
-          id="register-form__confirm-password"
+          id="user-register-form__confirm-password"
           type="text"
           aria-label="Подтверждение пароля"
         />
@@ -73,7 +74,7 @@ const RegisterForm = () => {
         {errors.root?.userExist?.message ? (
           <FormInputFieldErrorMessage text={errors.root?.userExist.message} />
         ) : null}
-        <button className="primary-button register-form__button">
+        <button className="primary-button user-register-form__button">
           {isSubmitting ? '...регистрация' : 'зарегестрироваться'}
         </button>
       </div>
@@ -81,4 +82,4 @@ const RegisterForm = () => {
   );
 };
 
-export default RegisterForm;
+export default UserRegisterForm;

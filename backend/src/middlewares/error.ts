@@ -1,0 +1,26 @@
+import type { Response, Request, NextFunction } from 'express';
+
+import AppError from '@/errors/app.js';
+
+const errorMiddleware = (
+  error: Error, 
+  _req: Request, 
+  res: Response, 
+  _next: NextFunction
+) => {
+  console.error(`[ERROR] ${error}`);
+
+  if (error instanceof AppError) {
+    return res.status(error.status).json({
+      success: false,
+      message: error.message,
+    });
+  }
+
+  return res.status(500).json({
+    success: false,
+    message: 'Ошибка сервера',
+  });
+};
+
+export default errorMiddleware;

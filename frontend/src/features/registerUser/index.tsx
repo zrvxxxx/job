@@ -1,1 +1,1 @@
-export { default } from './ui/RegisterForm';
+export { default } from './ui/UserRegisterForm';
