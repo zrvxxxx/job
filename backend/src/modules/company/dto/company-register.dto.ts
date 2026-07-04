@@ -29,6 +29,6 @@ export const CompanyRegisterSchema = z.object({
 
 export type CompanyRegister = z.infer<typeof CompanyRegisterSchema>;
 
-export const companyRegisterDto = (registerData: CompanyRegister) => {
+export const companyRegisterDto = (registerData: unknown): CompanyRegister => {
   return CompanyRegisterSchema.parse(registerData);
 };
