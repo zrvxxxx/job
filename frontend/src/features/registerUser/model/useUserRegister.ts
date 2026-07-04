@@ -7,8 +7,8 @@ import tokenStorage from '@/shared/lib/tokenStorage';
 
 import registerUserAPI from '../api/registerUserAPI';
 
-import type { UserRegisterForm } from './UserRegisterFormSchema';
 import type { Register } from './types';
+import type { UserRegisterForm } from './UserRegisterFormSchema';
 
 const useUserRegister = (setError: UseFormSetError<UserRegisterForm>) => {
   const navigate = useNavigate();

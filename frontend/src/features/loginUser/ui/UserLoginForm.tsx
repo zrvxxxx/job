@@ -3,7 +3,10 @@ import { useForm } from 'react-hook-form';
 
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
-import { UserLoginFormSchema, type UserLoginForm as LoginFormType } from '../model/UserLoginFormSchema';
+import {
+  UserLoginFormSchema,
+  type UserLoginForm as LoginFormType,
+} from '../model/UserLoginFormSchema';
 import useUserLogin from '../model/useUserLogin';
 
 import './styles.scss';

@@ -7,8 +7,8 @@ import tokenStorage from '@/shared/lib/tokenStorage';
 
 import loginUserAPI from '../api/loginUserAPI';
 
-import type { UserLoginForm } from './UserLoginFormSchema';
 import type { LoginCredentials } from './types';
+import type { UserLoginForm } from './UserLoginFormSchema';
 
 const useUserLogin = (setError: UseFormSetError<UserLoginForm>) => {
   const navigate = useNavigate();

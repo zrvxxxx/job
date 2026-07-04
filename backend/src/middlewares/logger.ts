@@ -1,10 +1,6 @@
 import type { Response, Request, NextFunction } from 'express';
 
-const logger = (
-  req: Request, 
-  res: Response, 
-  next: NextFunction
-) => {
+const logger = (req: Request, res: Response, next: NextFunction) => {
   const { method, originalUrl } = req;
 
   const startTime = Date.now();
