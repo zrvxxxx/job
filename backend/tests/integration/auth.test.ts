@@ -7,6 +7,7 @@ import app from '@/app.js'
 import env from '@/config/env.js';
 import generateAccessToken from '@/config/jwt.js';
 import pool from '@/config/postgres.js';
+import type { AuthTokenPayload } from '@/types/token.js';
 
 describe('Auth', () => {
     beforeEach(async () => {
@@ -46,8 +47,14 @@ describe('Auth', () => {
 
         const tokenData = await jwtVerify(response.body.data.token, env.JWT_SECRET)
 
-        expect(tokenData.payload['userId']).toBe(rows[0].id)
-        expect(tokenData.payload['username']).toBe('oleg')
+        const { type, data } = tokenData.payload as AuthTokenPayload
+
+        if (type !== 'user') {
+            throw new Error()
+        }
+
+        expect(data.userId).toBe(rows[0].id)
+        expect(data.username).toBe('oleg')
     })
 
     it('Проверка что попытке входа на несуществующий аккаунт сервер выдаёт ошибку', async () => {
@@ -61,14 +68,20 @@ describe('Auth', () => {
         expect(response.error).not.toBe(false)
     })
 
-    it('Проверка что путь /auth/me отадёт корректные данные', async () => { 
+    it('Проверка что путь /auth/me отадёт корректные данные', async () => {
         const hashedPassword = await bcrypt.hash('12345fasdfaA!sadf', 10)
 
         const query = 'INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *'
         const { rows } = await pool.query(query, ['oleg', 'oleg@gmail.com', hashedPassword])
         const userData = rows[0]
 
-        const token = await generateAccessToken({ userId: userData.id, username: userData.name })
+        const token = await generateAccessToken({
+            type: 'user',
+            data: {
+                userId: userData.id,
+                username: userData.name
+            }
+        })
 
         const response = await request(app)
             .get('/auth/me')
@@ -107,7 +120,7 @@ describe('Auth', () => {
             message: 'Некорректный токен'
         })
     })
-    
+
     it('Проверка что путь /auth/me при отсутствии токена вернёт ошибку', async () => {
         const response = await request(app)
             .get('/auth/me')

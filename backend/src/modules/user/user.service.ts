@@ -7,7 +7,7 @@ import type { UserRegister } from './dto/user-register.dto.js';
 import UserRepository from './user.repository.js';
 
 class UserService {
-  constructor(private readonly userRepository: UserRepository) {}
+  constructor(private readonly userRepository: UserRepository) { }
 
   async register(registerData: UserRegister) {
     const { name, email, password } = registerData;
@@ -22,8 +22,11 @@ class UserService {
     const user = await this.userRepository.create({ ...registerData, password: hashedPassword });
 
     const token = await generateAccessToken({
-      userId: user.id,
-      username: user.name,
+      type: 'user',
+      data: {
+        userId: user.id,
+        username: user.name,
+      }
     });
 
     return {

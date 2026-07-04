@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import env from '@/config/env.js';
 
 import UserService from './user.service.js';
+import type { AuthTokenPayload } from '@/types/token.js';
 
 describe('UserService', () => {
   it('Проверка что сервис отрабатывает корректно при отсутствии юзера в базе', async () => {
@@ -82,9 +83,13 @@ describe('UserService', () => {
       password: '12341241a!A',
     });
 
-    const { payload } = await jwtVerify(token, env.JWT_SECRET);
+    const { payload }: { payload: AuthTokenPayload } = await jwtVerify(token, env.JWT_SECRET);
 
-    expect(payload['userId']).toBe('12345');
-    expect(payload['username']).toBe('oleg');
+    if(payload.type !== 'user') {
+      throw new Error()
+    }
+
+    expect(payload.data.userId).toBe('12345');
+    expect(payload.data.username).toBe('oleg');
   });
 });

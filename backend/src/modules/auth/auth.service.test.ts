@@ -6,6 +6,7 @@ import env from '@/config/env.js';
 import generateAccessToken from '@/config/jwt.js';
 
 import AuthService from './auth.service.js';
+import type { AuthTokenPayload } from '@/types/token.js';
 
 describe('AuthService', () => {
   it('Проверка что сервис отрабатывает корректно при отсутствии юзера в базе', async () => {
@@ -60,14 +61,24 @@ describe('AuthService', () => {
       password: '12341241a!A',
     });
 
-    const { payload } = await jwtVerify(token, env.JWT_SECRET);
+    const { payload }: { payload: AuthTokenPayload } = await jwtVerify(token, env.JWT_SECRET);
 
-    expect(payload['userId']).toBe('12345');
-    expect(payload['username']).toBe('oleg');
+    if (payload.type !== 'user') {
+      throw new Error()
+    }
+
+    expect(payload.data.userId).toBe('12345');
+    expect(payload.data.username).toBe('oleg');
   });
 
   it('Проверка что getMe корректно обрабатывает токен и возвращает корректные данные', async () => {
-    const token = await generateAccessToken({ userId: '12345', username: 'oleg' });
+    const token = await generateAccessToken({
+      type: 'user',
+      data: {
+        userId: '12345',
+        username: 'oleg'
+      }
+    });
 
     const authService = new AuthService(null as any);
 

@@ -1,14 +1,11 @@
 import { SignJWT } from 'jose';
 
+import type { AuthTokenPayload } from '@/types/token.js';
+
 import env from './env.js';
 
-type AccessTokenPayload = {
-  userId: string;
-  username: string;
-};
-
-const generateAccessToken = async (payload: AccessTokenPayload) => {
-  return await new SignJWT(payload)
+const generateAccessToken = async (tokenOptions: AuthTokenPayload) => {
+  return await new SignJWT(tokenOptions as any)
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('24h')

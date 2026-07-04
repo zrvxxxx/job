@@ -5,6 +5,7 @@ import { describe, it } from "vitest";
 import app from '@/app.js'
 import env from '@/config/env.js';
 import pool from '@/config/postgres.js';
+import type { AuthTokenPayload } from '@/types/token.js';
 
 describe('Users', () => {
     beforeEach(async () => {
@@ -57,7 +58,13 @@ describe('Users', () => {
 
         const tokenData = await jwtVerify(response.body.data.token, env.JWT_SECRET)
 
-        expect(tokenData.payload['userId']).toBe(rows[0].id)
-        expect(tokenData.payload['username']).toBe('oleg')
+        const { type, data } = tokenData.payload as AuthTokenPayload
+
+        if (type !== 'user') {
+            throw new Error()
+        }
+
+        expect(data.userId).toBe(rows[0].id)
+        expect(data.username).toBe('oleg')
     })
 })
