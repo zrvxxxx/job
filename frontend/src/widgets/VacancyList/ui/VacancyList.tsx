@@ -19,7 +19,7 @@ const VacancyList = () => {
     data?.pages.forEach((page: Vacancy[]) => {
       page.forEach((vacancy) =>
         vacancies.push(
-          <Suspense fallback={<VacancyCardSkeleton />}>
+          <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
             <VacancyCard key={vacancy.id} vacancy={vacancy} />
           </Suspense>,
         ),
