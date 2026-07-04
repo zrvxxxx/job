@@ -76,6 +76,9 @@ const CompanyRegisterForm = () => {
         />
       </div>
       <div>
+        {errors.root?.companyExist?.message ? (
+          <FormInputFieldErrorMessage text={errors.root?.companyExist.message} />
+        ) : null}
         <button className="primary-button company-register-form__button">
           {isSubmitting ? '...регистрация' : 'зарегистрировать компанию'}
         </button>
