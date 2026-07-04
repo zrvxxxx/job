@@ -34,7 +34,7 @@ app.use('/auth', authController.router);
 const companyRepository = new CompanyRepository(pool);
 const companyService = new CompanyService(companyRepository);
 const companyController = new CompanyController(companyService);
-app.use('companies', companyController.router);
+app.use('/companies', companyController.router);
 
 const vacancyRepository = new VacancyRepository(pool);
 const vacancyService = new VacancyService(vacancyRepository);

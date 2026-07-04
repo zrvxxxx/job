@@ -18,7 +18,7 @@ class CompanyController {
 
   async register(req: Request, res: Response) {
     const registerData = companyRegisterDto(req.body);
-    const company = this.companyService.register(registerData);
+    const company = await this.companyService.register(registerData);
     res.status(201).json({
       success: true,
       data: {
