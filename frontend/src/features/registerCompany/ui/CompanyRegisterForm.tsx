@@ -35,7 +35,7 @@ const CompanyRegisterForm = () => {
           {...register('name')}
           id="company-register-form__name"
           type="text"
-          aria-label="Ввод имени"
+          aria-label="Ввод названия компании"
         />
       </div>
       <div>
