@@ -27,7 +27,7 @@ const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
 
     onError: () =>
       setError('root.companyExist', {
-        message: 'компания с такой почтой уже существует',
+        message: 'у вас уже есть компания с таким именем',
       }),
   });
 

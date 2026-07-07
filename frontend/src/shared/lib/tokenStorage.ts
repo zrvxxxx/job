@@ -9,7 +9,7 @@ export const tokenStorage = {
     }
   },
 
-  get(tokenName: string) {
+  get(tokenName: string = 'job_token') {
     return localStorage.getItem(tokenName);
   },
 
