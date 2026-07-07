@@ -4,107 +4,61 @@ import { ZodError } from 'zod';
 import { companyRegisterDto } from './company-register.dto.js';
 
 describe('companyRegisterDto', () => {
-  const validData = {
-    name: 'OpenAI',
-    email: 'company@example.com',
-    password: 'Password1!',
-  };
-
   it('должен вернуть валидные данные', () => {
-    expect(companyRegisterDto(validData)).toEqual(validData);
+    const data = {
+      name: 'oleg',
+    };
+
+    expect(companyRegisterDto(data)).toEqual(data);
   });
 
   describe('name', () => {
-    it('должен выбросить ошибку если имя слишком короткое', () => {
+    it('должен выбросить ошибку если название слишком короткое', () => {
       expect(() =>
         companyRegisterDto({
-          ...validData,
           name: 'A',
         }),
       ).toThrow(ZodError);
     });
 
-    it('должен выбросить ошибку если имя слишком длинное', () => {
+    it('должен выбросить ошибку если название слишком длинное', () => {
       expect(() =>
         companyRegisterDto({
-          ...validData,
           name: 'A'.repeat(121),
         }),
       ).toThrow(ZodError);
     });
 
-    it('должен выбросить ошибку если имя содержит цифры', () => {
+    it('должен выбросить ошибку если название содержит цифры', () => {
       expect(() =>
         companyRegisterDto({
-          ...validData,
-          name: 'OpenAI123',
-        }),
-      ).toThrow(ZodError);
-    });
-  });
-
-  describe('email', () => {
-    it('должен выбросить ошибку если email некорректный', () => {
-      expect(() =>
-        companyRegisterDto({
-          ...validData,
-          email: 'invalid-email',
+          name: 'oleg123',
         }),
       ).toThrow(ZodError);
     });
 
-    it('должен выбросить ошибку если email слишком длинный', () => {
+    it('должен выбросить ошибку если название содержит спецсимволы', () => {
       expect(() =>
         companyRegisterDto({
-          ...validData,
-          email: `${'a'.repeat(254)}@test.com`,
-        }),
-      ).toThrow(ZodError);
-    });
-  });
-
-  describe('password', () => {
-    it('должен выбросить ошибку если пароль слишком короткий', () => {
-      expect(() =>
-        companyRegisterDto({
-          ...validData,
-          password: 'Pass1!',
+          name: 'oleg@',
         }),
       ).toThrow(ZodError);
     });
 
-    it('должен выбросить ошибку если нет заглавной буквы', () => {
-      expect(() =>
+    it('должен удалить пробелы по краям', () => {
+      expect(
         companyRegisterDto({
-          ...validData,
-          password: 'password1!',
+          name: '  oleg  ',
         }),
-      ).toThrow(ZodError);
+      ).toEqual({
+        name: 'oleg',
+      });
     });
 
-    it('должен выбросить ошибку если нет строчной буквы', () => {
+    it('должен выбросить ошибку если после удаления пробелов название пустое', () => {
       expect(() =>
         companyRegisterDto({
-          ...validData,
-          password: 'PASSWORD1!',
-        }),
-      ).toThrow(ZodError);
-    });
-
-    it('должен выбросить ошибку если нет цифры', () => {
-      expect(() =>
-        companyRegisterDto({
-          ...validData,
-          password: 'Password!',
-        }),
-      ).toThrow(ZodError);
-    });
-
-    it('должен выбросить ошибку если нет спецсимвола', () => {
-      expect(() =>
-        companyRegisterDto({
-          ...validData,
-          password: 'Password1',
+          name: '   ',
         }),
       ).toThrow(ZodError);
     });

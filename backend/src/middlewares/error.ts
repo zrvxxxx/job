@@ -2,7 +2,7 @@ import type { Response, Request, NextFunction } from 'express';
 
 import AppError from '@/errors/AppError.js';
 
-const errorMiddleware = (error: Error, _req: Request, res: Response, _next: NextFunction) => {
+const error = (error: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(`[ERROR] ${error}`);
 
   if (error instanceof AppError) {
@@ -18,4 +18,4 @@ const errorMiddleware = (error: Error, _req: Request, res: Response, _next: Next
   });
 };
 
-export default errorMiddleware;
+export default error;

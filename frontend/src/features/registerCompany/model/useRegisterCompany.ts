@@ -5,15 +5,14 @@ import { useNavigate } from 'react-router';
 import registerCompanyAPI from '../api/registerCompanyAPI';
 
 import type { CompanyRegisterForm } from './CompanyRegisterFormSchema';
-import type { CompanyRegister } from './types';
 
 
 const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: async (registerData: CompanyRegister) => {
-      const response = await registerCompanyAPI.register(registerData);
+    mutationFn: async (companyName: string) => {
+      const response = await registerCompanyAPI.register({ name: companyName });
       if (!response.success) {
         throw new Error();
       }
@@ -32,8 +31,8 @@ const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
       }),
   });
 
-  const onSubmit = async ({ name, email, password }: CompanyRegisterForm) => {
-    await mutation.mutateAsync({ name, email, password });
+  const onSubmit = async ({ name }: CompanyRegisterForm) => {
+    await mutation.mutateAsync(name);
   };
 
   return {

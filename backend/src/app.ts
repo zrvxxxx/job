@@ -2,7 +2,7 @@ import cors from 'cors';
 import express from 'express';
 
 import pool from './config/postgres.js';
-import errorMiddleware from './middlewares/errorMiddleware.js';
+import error from './middlewares/error.js';
 import logger from './middlewares/logger.js';
 import AuthController from './modules/auth/auth.controller.js';
 import AuthService from './modules/auth/auth.service.js';
@@ -41,6 +41,6 @@ const vacancyService = new VacancyService(vacancyRepository);
 const vacancyController = new VacancyController(vacancyService);
 app.use('/vacancies', vacancyController.router);
 
-app.use(errorMiddleware);
+app.use(error);
 
 export default app;
