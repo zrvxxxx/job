@@ -45,6 +45,13 @@ const router = createBrowserRouter([
         path: 'employer',
         children: [
           {
+            index: true,
+            async lazy() {
+              const { default: EmployerDashboardPage } = await import('@/pages/employerDashboardPage');
+              return { Component: EmployerDashboardPage };
+            },
+          },
+          {
             path: 'get-started',
             async lazy() {
               const { default: EmployerGetStartedPage } = await import('@/pages/employerGetStartedPage');
