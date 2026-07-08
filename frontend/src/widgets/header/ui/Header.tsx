@@ -32,7 +32,7 @@ const Header = () => {
         </Link>
         <div className="left-side__search-type">
           <NavLink to={'/'}>Ищу работу</NavLink>
-          <NavLink to={'/company'}>Ищу сотрудника</NavLink>
+          <NavLink to={user ? '/employer' : '/employer/get-started'}>Ищу сотрудника</NavLink>
         </div>
       </div>
       {renderHeaderInfo()}
