@@ -1,9 +1,20 @@
 import type { Response, Request, NextFunction } from 'express';
+import { ZodError } from 'zod';
 
 import AppError from '@/errors/AppError.js';
 
 const error = (error: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(`[ERROR] ${error}`);
+
+  if (error instanceof ZodError) {
+    return res.status(400).json({
+      success: false,
+      errors: error.issues.map(issue => ({
+        field: issue.path[0],
+        message: issue.message,
+      })),
+    });
+  }
 
   if (error instanceof AppError) {
     return res.status(error.status).json({

@@ -123,6 +123,6 @@ describe('Companies', () => {
         name: 'A',
       });
 
-    expect(response.status).toBe(500);
+    expect(response.status).toBe(400);
   });
 });

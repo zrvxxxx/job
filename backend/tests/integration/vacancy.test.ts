@@ -39,7 +39,7 @@ describe('Vacancy', () => {
             .get('/vacancies')
             .query({ limit: 'asd', offset: 'asd' })
 
-        expect(response.status).toBe(500)
+        expect(response.status).toBe(400)
         expect(response.body.success).toBe(false)
     })
 
@@ -48,7 +48,7 @@ describe('Vacancy', () => {
             .get('/vacancies')
             .query({ limit: Infinity, offset: 9 })
 
-        expect(response.status).toBe(500)
+        expect(response.status).toBe(400)
         expect(response.body.success).toBe(false)
     })
 })
