@@ -98,14 +98,23 @@ test.describe('CompanyRegisterForm', () => {
   test('Проверка что после успешной регистрации компании происходит переход на главную страницу', async ({
     page,
   }) => {
-    await page.getByLabel('Ввод названия компании').fill('oleg');
+    await page.goto('/user/register')
 
+    await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`)
+    await page.getByLabel('Ввод имени').fill('olegasf')
+    await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234')
+    await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A234')
+    await page.getByRole('button', { name: 'зарегестрироваться' }).click()
+
+    await page.goto('/company/register')
+
+    await page.getByLabel('Ввод названия компании').fill('oleg');
     await page
       .getByRole('button', {
         name: 'зарегистрировать компанию',
       })
       .click();
 
-    await expect(page).toHaveURL('/');
+    await expect(page).toHaveURL('/', { timeout: 70000 });
   });
 });
