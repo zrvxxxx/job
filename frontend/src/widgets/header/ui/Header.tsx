@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, NavLink } from 'react-router';
 
 import useUserStore from '@/entities/user/model/useUserStore';
 
@@ -26,10 +26,14 @@ const Header = () => {
 
   return (
     <header className="header">
-      <div className="header-logo">
-        <Link className="header-logo__link" to={'/'}>
+      <div className="header__left-side">
+        <Link className="header-logo" to={'/'}>
           JOB
         </Link>
+        <div className="left-side__search-type">
+          <NavLink to={'/'}>Ищу работу</NavLink>
+          <NavLink to={'/company'}>Ищу сотрудника</NavLink>
+        </div>
       </div>
       {renderHeaderInfo()}
     </header>

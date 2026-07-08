@@ -14,11 +14,13 @@
 
   @include m.flex-between;
 
+  &__left-side {
+    @include m.flex-between($gap: 4vw);
+  }
+
   &-logo {
-    &__link {
-      font-size: m.rem(27);
-      font-weight: 500;
-    }
+    font-size: m.rem(27);
+    font-weight: 500;
   }
 
   &-info {
@@ -27,8 +29,8 @@
     font-size: m.rem(18);
     gap: 10px;
 
-    & > a.header__register-link,
-    & > a.header__login-link {
+    &>a.header__register-link,
+    &>a.header__login-link {
       padding-block: 7px;
       padding-inline: 10px;
       border-radius: 6px;
@@ -48,4 +50,29 @@
   &__login-link {
     border: 2px solid black;
   }
+}
+
+.left-side__search-type {
+  padding: 7px;
+  border-radius: 6px;
+  background-color: rgba(102, 102, 102, 0.2);
+
+  &>a {
+    padding-block: 4px;
+    padding-inline: 20px;
+    border-radius: 6px;
+    text-wrap: nowrap;
+
+    @include m.transition(hover);
+
+    &:hover {
+      background-color: rgba(102, 102, 102, 0.25);
+    }
+
+    &.active {
+      background-color: white;
+    }
+  }
+
+  @include m.flex-between($gap: 10px);
 }

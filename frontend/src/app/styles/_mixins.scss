@@ -7,11 +7,12 @@
 }
 
 // Миксин для быстрого распределения элементов по сторонам
-@mixin flex-between($align: center, $wrap: nowrap) {
+@mixin flex-between($align: center, $wrap: nowrap, $gap: 0px) {
   display: flex;
   justify-content: space-between;
   align-items: $align;
   flex-wrap: $wrap;
+  gap: $gap;
 }
 
 // Миксин для вертикального Flexbox (колонки)
