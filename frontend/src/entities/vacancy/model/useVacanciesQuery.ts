@@ -15,15 +15,18 @@ const getVacancies = async ({ pageParam = 0 }) => {
   return response.data.vacancies;
 };
 
-const useVacanciesQuery = () => useInfiniteQuery({
-  queryKey: ['vacancies'],
-  queryFn: getVacancies,
-  initialPageParam: 0,
+const useVacanciesQuery = () =>
+  useInfiniteQuery({
+    queryKey: ['vacancies'],
+    queryFn: getVacancies,
+    initialPageParam: 0,
 
-  getNextPageParam: (lastPage, pages) => {
-    if (lastPage.length < 20) {return undefined;}
-    return pages.length * 20;
-  },
-});
+    getNextPageParam: (lastPage, pages) => {
+      if (lastPage.length < 20) {
+        return undefined;
+      }
+      return pages.length * 20;
+    },
+  });
 
 export default useVacanciesQuery;

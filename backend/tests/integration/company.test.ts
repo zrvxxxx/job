@@ -1,0 +1,128 @@
+import request from 'supertest';
+import { describe, expect, it, beforeEach } from 'vitest';
+
+import app from '@/app.js';
+import generateAccessToken from '@/config/jwt.js';
+import pool from '@/config/postgres.js';
+
+describe('Companies', () => {
+  beforeEach(async () => {
+    await pool.query('TRUNCATE TABLE companies, users RESTART IDENTITY CASCADE');
+  });
+
+  it('Проверка что создание компании возвращает корректный ответ', async () => {
+    const { rows } = await pool.query(
+      `
+      INSERT INTO users (name, email, password)
+      VALUES ($1, $2, $3)
+      RETURNING *
+      `,
+      ['oleg', 'oleg@gmail.com', 'hashedPassword'],
+    );
+
+    const user = rows[0];
+
+    const token = await generateAccessToken({
+      userId: user.id,
+      username: user.name,
+    });
+
+    const response = await request(app)
+      .post('/companies')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        name: 'bobik',
+      });
+
+    expect(response.status).toBe(201);
+    expect(response.body.success).toBe(true);
+    expect(response.body.data.company.name).toBe('bobik');
+    expect(response.body.data.company.owner_user_id).toBe(user.id);
+  });
+
+  it('Проверка что компания сохраняется в базе данных', async () => {
+    const { rows } = await pool.query(
+      `
+      INSERT INTO users (name, email, password)
+      VALUES ($1, $2, $3)
+      RETURNING *
+      `,
+      ['oleg', 'oleg@gmail.com', 'hashedPassword'],
+    );
+
+    const user = rows[0];
+
+    const token = await generateAccessToken({
+      userId: user.id,
+      username: user.name,
+    });
+
+    await request(app)
+      .post('/companies')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        name: 'bobik',
+      });
+
+    const companyResult = await pool.query(
+      'SELECT * FROM companies',
+    );
+
+    expect(companyResult.rows).toHaveLength(1);
+    expect(companyResult.rows[0].name).toBe('bobik');
+    expect(companyResult.rows[0].owner_user_id).toBe(user.id);
+  });
+
+  it('Проверка что при отсутствии токена сервер возвращает ошибку', async () => {
+    const response = await request(app)
+      .post('/companies')
+      .send({
+        name: 'bobik',
+      });
+
+    expect(response.status).toBe(401);
+    expect(response.body).toEqual({
+      success: false,
+      message: 'Токен отсутствует',
+    });
+  });
+
+  it('Проверка что при некорректном токене сервер возвращает ошибку', async () => {
+    const response = await request(app)
+      .post('/companies')
+      .set('Authorization', 'Bearer invalid-token')
+      .send({
+        name: 'bobik',
+      });
+
+    expect(response.status).toBe(500);
+    expect(response.body.success).toBe(false);
+  });
+
+  it('Проверка что DTO валидирует название компании', async () => {
+    const { rows } = await pool.query(
+      `
+      INSERT INTO users (name, email, password)
+      VALUES ($1, $2, $3)
+      RETURNING *
+      `,
+      ['oleg', 'oleg@gmail.com', 'hashedPassword'],
+    );
+
+    const user = rows[0];
+
+    const token = await generateAccessToken({
+      userId: user.id,
+      username: user.name,
+    });
+
+    const response = await request(app)
+      .post('/companies')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        name: 'A',
+      });
+
+    expect(response.status).toBe(500);
+  });
+});

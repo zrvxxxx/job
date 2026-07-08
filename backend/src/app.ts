@@ -2,10 +2,13 @@ import cors from 'cors';
 import express from 'express';
 
 import pool from './config/postgres.js';
-import errorMiddleware from './middlewares/error.middleware.js';
-import logger from './middlewares/logger.middleware.js';
+import error from './middlewares/error.js';
+import logger from './middlewares/logger.js';
 import AuthController from './modules/auth/auth.controller.js';
 import AuthService from './modules/auth/auth.service.js';
+import CompanyController from './modules/company/company.controller.js';
+import CompanyRepository from './modules/company/company.repository.js';
+import CompanyService from './modules/company/company.service.js';
 import UserController from './modules/user/user.controller.js';
 import UserRepository from './modules/user/user.repository.js';
 import UserService from './modules/user/user.service.js';
@@ -28,11 +31,16 @@ const authService = new AuthService(userRepository);
 const authController = new AuthController(authService);
 app.use('/auth', authController.router);
 
+const companyRepository = new CompanyRepository(pool);
+const companyService = new CompanyService(companyRepository);
+const companyController = new CompanyController(companyService);
+app.use('/companies', companyController.router);
+
 const vacancyRepository = new VacancyRepository(pool);
 const vacancyService = new VacancyService(vacancyRepository);
 const vacancyController = new VacancyController(vacancyService);
 app.use('/vacancies', vacancyController.router);
 
-app.use(errorMiddleware);
+app.use(error);
 
 export default app;

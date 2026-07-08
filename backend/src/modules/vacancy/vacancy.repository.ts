@@ -1,6 +1,6 @@
 import type { Pool } from 'pg';
 
-import type { Vacancy } from '@/types/db.types.js';
+import type { Vacancy } from '@/types/db.js';
 
 class VacancyRepository {
   constructor(private readonly pool: Pool) {}

@@ -1,4 +1,4 @@
-import tokenStorage from '@/shared/lib/token-storage';
+import tokenStorage from '@/shared/lib/tokenStorage';
 
 import userAPI from '../api/userAPI';
 

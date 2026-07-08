@@ -1,0 +1,24 @@
+.company-register-form {
+  width: 30vw;
+  padding: 35px;
+  min-width: 275px;
+  border: v.$main-block-border;
+  border-radius: 6px;
+  font-size: m.rem(18);
+
+  @include m.flex-column($gap: 24px);
+
+  & > div {
+    @include m.flex-column($gap: 15px);
+
+    & input {
+      height: 40px;
+      border: v.$input-border;
+      border-radius: 6px;
+    }
+  }
+
+  &__button {
+    margin-top: 15px;
+  }
+}
