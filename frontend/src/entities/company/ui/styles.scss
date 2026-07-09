@@ -1,0 +1,40 @@
+.company-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 250px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+
+  @include m.transition(transform, box-shadow);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  &__date {
+    margin: 0;
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+}
