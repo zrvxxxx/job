@@ -7,6 +7,10 @@ class VacancyService {
   async get(options: VacancyGet) {
     return await this.vacancyRepository.get(options);
   }
+
+  async getMine(userId: string) {
+    return await this.vacancyRepository.getAllByUserId(userId)
+  }
 }
 
 export default VacancyService;

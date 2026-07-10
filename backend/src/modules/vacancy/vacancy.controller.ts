@@ -5,6 +5,7 @@ import asyncHandler from '@/utills/asyncHandler.js';
 
 import { vacancyGetDto } from './dto/vacancy-get.dto.js';
 import type VacancyService from './vacancy.service.js';
+import authenticate from '@/middlewares/authenticate.js';
 
 class VacancyController {
   public readonly router = Router();
@@ -14,6 +15,7 @@ class VacancyController {
   }
 
   private initRoutes() {
+    this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)))
     this.router.get('/', asyncHandler(this.get.bind(this)));
   }
 
@@ -26,6 +28,19 @@ class VacancyController {
         vacancies,
       },
     });
+  }
+
+  async getMine(req: Request, res: Response) {
+    const userId = req.user.userId
+
+    const vacancies = await this.vacancyService.getMine(userId)
+
+    res.status(200).json({
+      success: true,
+      data: {
+        vacancies,
+      },
+    })
   }
 }
 
