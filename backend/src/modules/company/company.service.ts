@@ -7,6 +7,10 @@ class CompanyService {
   async register(registerData: CreateCompanyData) {
     return await this.companyRepository.create(registerData);
   }
+
+  async getMine(userId: string) {
+    return await this.companyRepository.getAllByUserId(userId)
+  }
 }
 
 export default CompanyService;
