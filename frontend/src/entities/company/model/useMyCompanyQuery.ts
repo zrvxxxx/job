@@ -5,7 +5,7 @@ import companyAPI from "../api/companyAPI"
 const useMyCompanyQuery = (token: string) => {
   return useQuery({
     queryKey: ['my-companies'],
-    queryFn: () => companyAPI.getAllMy(token)
+    queryFn: () => companyAPI.getMy(token)
   })
 }
 

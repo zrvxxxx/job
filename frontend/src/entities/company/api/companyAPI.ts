@@ -1,6 +1,6 @@
 const companyAPI = {
-  async getAllMy(token: string) {
-    const response = await fetch('/api/company/all-my', {
+  async getMy(token: string) {
+    const response = await fetch('/api/companies/my', {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,

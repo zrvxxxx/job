@@ -1,6 +1,6 @@
 const vacancyAPI = {
-  async getAllMy(token: string) {
-    const response = await fetch('/api/vacancies/all-my', {
+  async getMy(token: string) {
+    const response = await fetch('/api/vacancies/my', {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,

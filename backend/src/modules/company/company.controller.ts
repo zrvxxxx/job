@@ -14,6 +14,7 @@ class CompanyController {
   }
 
   private initRoutes() {
+    this.router.get('/my', authenticate)
     this.router.post('/', authenticate, asyncHandler(this.register.bind(this)));
   }
 
