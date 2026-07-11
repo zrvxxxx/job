@@ -4,7 +4,7 @@ import vacancyAPI from "../api/vacancyAPI"
 
 const getMyVacancies = async (token: string) => {
   const response = await vacancyAPI.getMy(token)
-  return response.data ?? null
+  return response.data?.vacancies ?? null
 }
 
 const useMyVacanciesQuery = (token: string) => {
