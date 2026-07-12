@@ -12,9 +12,9 @@ class VacancyRepository {
   }
 
   async getAllByUserId(userId: string): Promise<Vacancy[]> {
-    const query = 'SELECT * FROM vacancies WHERE creator_id = $1'
-    const { rows } = await this.pool.query(query, [userId])
-    return rows
+    const query = 'SELECT * FROM vacancies WHERE creator_id = $1';
+    const { rows } = await this.pool.query(query, [userId]);
+    return rows;
   }
 }
 

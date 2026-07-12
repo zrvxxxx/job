@@ -14,9 +14,9 @@ class CompanyRepository {
   }
 
   async getAllByUserId(userId: string): Promise<Company[]> {
-    const query = 'SELECT * FROM companies WHERE owner_user_id = $1'
-    const { rows } = await this.pool.query(query, [userId])
-    return rows
+    const query = 'SELECT * FROM companies WHERE owner_user_id = $1';
+    const { rows } = await this.pool.query(query, [userId]);
+    return rows;
   }
 }
 

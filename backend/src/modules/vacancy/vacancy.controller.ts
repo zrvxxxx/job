@@ -1,11 +1,11 @@
 import { type Request, type Response } from 'express';
 import { Router } from 'express';
 
+import authenticate from '@/middlewares/authenticate.js';
 import asyncHandler from '@/utills/asyncHandler.js';
 
 import { vacancyGetDto } from './dto/vacancy-get.dto.js';
 import type VacancyService from './vacancy.service.js';
-import authenticate from '@/middlewares/authenticate.js';
 
 class VacancyController {
   public readonly router = Router();
@@ -15,13 +15,15 @@ class VacancyController {
   }
 
   private initRoutes() {
-    this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)))
+    this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)));
     this.router.get('/', asyncHandler(this.get.bind(this)));
   }
 
   async get(req: Request, res: Response) {
     const options = vacancyGetDto(req.query);
+
     const vacancies = await this.vacancyService.get(options);
+
     res.status(201).json({
       success: true,
       data: {
@@ -31,16 +33,16 @@ class VacancyController {
   }
 
   async getMine(req: Request, res: Response) {
-    const userId = req.user.userId
+    const userId = req.user.userId;
 
-    const vacancies = await this.vacancyService.getMine(userId)
+    const vacancies = await this.vacancyService.getMine(userId);
 
     res.status(200).json({
       success: true,
       data: {
         vacancies,
       },
-    })
+    });
   }
 }
 

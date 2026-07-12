@@ -9,7 +9,7 @@ class VacancyService {
   }
 
   async getMine(userId: string) {
-    return await this.vacancyRepository.getAllByUserId(userId)
+    return await this.vacancyRepository.getAllByUserId(userId);
   }
 }
 

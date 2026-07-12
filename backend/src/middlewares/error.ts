@@ -9,7 +9,7 @@ const error = (error: Error, _req: Request, res: Response, _next: NextFunction) 
   if (error instanceof ZodError) {
     return res.status(400).json({
       success: false,
-      errors: error.issues.map(issue => ({
+      errors: error.issues.map((issue) => ({
         field: issue.path[0],
         message: issue.message,
       })),
