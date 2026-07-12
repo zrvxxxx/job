@@ -1,0 +1,21 @@
+.employer-dashboard {
+  &__vacancies {
+    width: 100%;
+    height: 100%;
+    padding: 15px 15px 0 15px;
+
+    @include m.flex-column($gap: 15px);
+  }
+
+  &__my-vacancies {
+    padding: 2px;
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
+
+    @include m.flex-column($gap: 10px);
+
+    &:hover {
+      overflow-y: auto;
+    }
+  }
+}
