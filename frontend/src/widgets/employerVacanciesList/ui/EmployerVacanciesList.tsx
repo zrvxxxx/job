@@ -17,7 +17,7 @@ const EmployerVacanciesList = () => {
   const renderVacancies = () => {
     return vacanciesQuery.data?.map((vacancy: Vacancy) => {
       return (
-        <Suspense fallback={<VacancyCardSkeleton key={vacancy.id} />}>
+        <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
           <VacancyCard vacancy={vacancy} key={vacancy.id} />
         </Suspense>
       )
