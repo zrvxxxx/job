@@ -1,4 +1,5 @@
 import type { Vacancy } from '../model/types';
+
 import './styles.scss';
 
 const VacancyCard = ({ vacancy }: { vacancy: Vacancy }) => {
