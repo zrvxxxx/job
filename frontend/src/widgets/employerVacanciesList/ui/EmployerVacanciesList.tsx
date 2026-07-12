@@ -1,6 +1,9 @@
+import { Suspense } from 'react';
+
 import VacancyCard from '@/entities/vacancy';
 import type { Vacancy } from '@/entities/vacancy/model/types';
 import useMyVacanciesQuery from '@/entities/vacancy/model/useMyVacanciesQuery';
+import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
 import './styles.scss';
@@ -12,7 +15,11 @@ const EmployerVacanciesList = () => {
 
   const renderVacancies = () => {
     return vacanciesQuery.data?.map((vacancy: Vacancy) => {
-      return <VacancyCard vacancy={vacancy} key={vacancy.id} />;
+      return (
+        <Suspense fallback={<VacancyCardSkeleton />}>
+          <VacancyCard vacancy={vacancy} key={vacancy.id} />
+        </Suspense>
+      )
     });
   };
 

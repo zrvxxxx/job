@@ -1,6 +1,9 @@
+import { Suspense } from 'react';
+
 import CompanyCard from '@/entities/company';
 import type { Company } from '@/entities/company/model/types';
 import useMyCompanyQuery from '@/entities/company/model/useMyCompaniesQuery';
+import CompanyCardSkeleton from '@/entities/company/ui/CompanyCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
 import './styles.scss';
@@ -12,7 +15,11 @@ const EmployerCompaniesList = () => {
 
   const renderCompanies = () => {
     return companiesQuery.data?.map((company: Company) => {
-      return <CompanyCard company={company} key={company.id} />;
+      return (
+        <Suspense fallback={<CompanyCardSkeleton />}>
+          <CompanyCard company={company} key={company.id} />;
+        </Suspense>
+      )
     });
   };
 
