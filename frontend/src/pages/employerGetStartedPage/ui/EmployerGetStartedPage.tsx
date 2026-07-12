@@ -1,7 +1,5 @@
 const EmployerGetStartedPage = () => {
-  return (
-    <span>тут будет короткое обучение</span>
-  )
-}
+  return <span>тут будет короткое обучение</span>;
+};
 
-export default EmployerGetStartedPage
+export default EmployerGetStartedPage;

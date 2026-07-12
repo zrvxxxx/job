@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import EmployerCompaniesList from '@/widgets/employerCompaniesList';
 import EmployerVacanciesList from '@/widgets/employerVacanciesList';
 
-import './styles.scss'
+import './styles.scss';
 
 const EmployerDashboardPage = () => {
   useEffect(() => {
@@ -19,7 +19,7 @@ const EmployerDashboardPage = () => {
       <EmployerCompaniesList />
       <EmployerVacanciesList />
     </div>
-  )
-}
+  );
+};
 
-export default EmployerDashboardPage
+export default EmployerDashboardPage;

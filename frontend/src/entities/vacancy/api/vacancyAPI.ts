@@ -5,8 +5,8 @@ const vacancyAPI = {
       headers: {
         Authorization: `Bearer ${token}`,
       },
-    })
-    return await response.json()
+    });
+    return await response.json();
   },
 
   async get({ limit = 20, offset = 0 }) {

@@ -1,4 +1,5 @@
 import tokenStorage from '@/shared/lib/tokenStorage';
+
 import type { CompanyRegister } from '../model/types';
 
 const registerCompanyAPI = {
@@ -7,7 +8,7 @@ const registerCompanyAPI = {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${tokenStorage.get()}`
+        Authorization: `Bearer ${tokenStorage.get()}`,
       },
       body: JSON.stringify(registerData),
     });

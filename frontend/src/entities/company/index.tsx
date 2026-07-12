@@ -1,1 +1,1 @@
-export { default } from './ui/CompanyCard'
+export { default } from './ui/CompanyCard';

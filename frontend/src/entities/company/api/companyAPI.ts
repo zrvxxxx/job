@@ -5,9 +5,9 @@ const companyAPI = {
       headers: {
         Authorization: `Bearer ${token}`,
       },
-    })
-    return await response.json()
+    });
+    return await response.json();
   },
-}
+};
 
-export default companyAPI
+export default companyAPI;
