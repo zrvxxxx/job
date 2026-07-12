@@ -1,12 +1,13 @@
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 
-import VacancyCard from '@/entities/vacancy';
 import type { Vacancy } from '@/entities/vacancy/model/types';
 import useMyVacanciesQuery from '@/entities/vacancy/model/useMyVacanciesQuery';
 import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
 import './styles.scss';
+
+const VacancyCard = lazy(() => import('@/entities/vacancy'))
 
 const EmployerVacanciesList = () => {
   const token = tokenStorage.get();

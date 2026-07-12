@@ -1,12 +1,13 @@
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 
-import CompanyCard from '@/entities/company';
 import type { Company } from '@/entities/company/model/types';
 import useMyCompanyQuery from '@/entities/company/model/useMyCompaniesQuery';
 import CompanyCardSkeleton from '@/entities/company/ui/CompanyCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
 import './styles.scss';
+
+const CompanyCard = lazy(() => import('@/entities/company'))
 
 const EmployerCompaniesList = () => {
   const token = tokenStorage.get();
