@@ -17,7 +17,7 @@ const EmployerCompaniesList = () => {
     return companiesQuery.data?.map((company: Company) => {
       return (
         <Suspense fallback={<CompanyCardSkeleton />}>
-          <CompanyCard company={company} key={company.id} />;
+          <CompanyCard company={company} key={company.id} />
         </Suspense>
       )
     });
