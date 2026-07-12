@@ -13,7 +13,7 @@ const EmployerCompaniesList = () => {
   const renderCompanies = () => {
     return companiesQuery.data.map((company: Company) => {
       return (
-        <CompanyCard company={company} />
+        <CompanyCard company={company} key={company.id} />
       )
     })
   }

@@ -13,7 +13,7 @@ const EmployerVacanciesList = () => {
   const renderVacancies = () => {
     return vacanciesQuery.data.map((vacancy: Vacancy) => {
       return (
-        <VacancyCard vacancy={vacancy} />
+        <VacancyCard vacancy={vacancy} key={vacancy.id} />
       )
     })
   }
