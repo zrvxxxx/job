@@ -11,7 +11,7 @@ const EmployerCompaniesList = () => {
   const companiesQuery = useMyCompanyQuery(token as string)
 
   const renderCompanies = () => {
-    return companiesQuery.data.map((company: Company) => {
+    return companiesQuery.data?.map((company: Company) => {
       return (
         <CompanyCard company={company} key={company.id} />
       )

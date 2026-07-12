@@ -11,7 +11,7 @@ const EmployerVacanciesList = () => {
   const vacanciesQuery = useMyVacanciesQuery(token as string)
 
   const renderVacancies = () => {
-    return vacanciesQuery.data.map((vacancy: Vacancy) => {
+    return vacanciesQuery.data?.map((vacancy: Vacancy) => {
       return (
         <VacancyCard vacancy={vacancy} key={vacancy.id} />
       )
