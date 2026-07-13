@@ -43,7 +43,7 @@
 @mixin transition($properties...) {
   $result: ();
   @each $property in $properties {
-    $result: append($result, $property 0.25s cubic-bezier(0.4, 0, 0.2, 1), comma);
+    $result: append($result, $property 0.2s cubic-bezier(0.4, 0, 0.2, 1), comma);
   }
   transition: $result;
 }

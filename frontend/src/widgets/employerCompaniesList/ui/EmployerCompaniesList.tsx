@@ -6,6 +6,7 @@ import CompanyCardSkeleton from '@/entities/company/ui/CompanyCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
 import './styles.scss';
+import CreateButton from '@/shared/ui/createButton';
 
 const CompanyCard = lazy(() => import('@/entities/company'))
 
@@ -26,7 +27,10 @@ const EmployerCompaniesList = () => {
 
   return (
     <section className="employer-dashboard__companies">
-      <h2>Мои компании:</h2>
+      <div className='employer-dashboard__header'>
+        <h2>Мои компании:</h2>
+        <CreateButton />
+      </div>
       <div className="employer-dashboard__my-companies">{renderCompanies()}</div>
     </section>
   );

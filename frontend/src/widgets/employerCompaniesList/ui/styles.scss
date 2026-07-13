@@ -1,4 +1,8 @@
 .employer-dashboard {
+    &__header {
+        @include m.flex-between();
+    }
+    
   &__companies {
     width: 25vw;
     height: 100%;
