@@ -63,7 +63,7 @@ describe('UserRegisterForm', () => {
     expect(screen.queryByText('Некорректная почта')).not.toBeInTheDocument();
   });
 
-  it('Проверка что после заполнения в поле имени хоть одной буквы сообщение о минимальной длинне строки проподает', async () => {
+  it('Проверка что после заполнения в поле имени хоть одной буквы сообщение о минимальной длинне строки пропадает', async () => {
     const user = userEvent.setup();
 
     const button = screen.getByRole('button');
