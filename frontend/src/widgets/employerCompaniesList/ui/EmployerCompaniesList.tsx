@@ -27,7 +27,7 @@ const EmployerCompaniesList = () => {
 
   return (
     <section className="employer-dashboard__companies">
-      <div className='employer-dashboard__header'>
+      <div className='employer-dashboard__companies-header'>
         <h2>Мои компании:</h2>
         <CreateButton />
       </div>

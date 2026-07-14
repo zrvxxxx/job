@@ -6,6 +6,7 @@ import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
 import './styles.scss';
+import CreateButton from '../../../shared/ui/createButton/CreateButton';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'))
 
@@ -26,8 +27,13 @@ const EmployerVacanciesList = () => {
 
   return (
     <section className="employer-dashboard__vacancies">
-      <h2>Мои вакансии:</h2>
-      <div className="employer-dashboard__my-vacancies">{renderVacancies()}</div>
+      <div className='employer-dashboard__vacancies-header'>
+        <h2>Мои вакансии:</h2>
+        <CreateButton />
+      </div>
+      <div className="employer-dashboard__my-vacancies">
+        {renderVacancies()}
+      </div>
     </section>
   );
 };

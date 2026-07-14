@@ -1,8 +1,4 @@
 .employer-dashboard {
-    &__header {
-        @include m.flex-between();
-    }
-    
   &__companies {
     width: 25vw;
     height: 100%;
@@ -11,6 +7,10 @@
     border-right: 2px solid rgba(102, 102, 102, 0.25);
 
     @include m.flex-column($gap: 15px);
+
+    &-header {
+        @include m.flex-between();
+    }
   }
 
   &__my-companies {

@@ -5,6 +5,10 @@
     padding: 15px 15px 0 15px;
 
     @include m.flex-column($gap: 15px);
+
+    &-header {
+      @include m.flex-between();
+    }
   }
 
   &__my-vacancies {
