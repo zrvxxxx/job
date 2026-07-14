@@ -1,7 +1,7 @@
-import './skeletonStyles.scss'
+import './skeletonStyles.scss';
 
 const CompanyCardSkeleton = () => {
-  return <div className="skeleton company-card_skeleton"></div>
-}
+  return <div className="skeleton company-card_skeleton"></div>;
+};
 
-export default CompanyCardSkeleton
+export default CompanyCardSkeleton;

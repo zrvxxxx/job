@@ -2,8 +2,8 @@ import { lazy, useEffect } from 'react';
 
 import './styles.scss';
 
-const EmployerCompaniesList = lazy(() => import('@/widgets/employerCompaniesList'))
-const EmployerVacanciesList = lazy(() => import('@/widgets/employerVacanciesList'))
+const EmployerCompaniesList = lazy(() => import('@/widgets/employerCompaniesList'));
+const EmployerVacanciesList = lazy(() => import('@/widgets/employerVacanciesList'));
 
 const EmployerDashboardPage = () => {
   useEffect(() => {

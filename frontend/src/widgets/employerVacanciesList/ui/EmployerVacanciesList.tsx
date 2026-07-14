@@ -8,7 +8,7 @@ import tokenStorage from '@/shared/lib/tokenStorage';
 import './styles.scss';
 import CreateButton from '../../../shared/ui/createButton/CreateButton';
 
-const VacancyCard = lazy(() => import('@/entities/vacancy'))
+const VacancyCard = lazy(() => import('@/entities/vacancy'));
 
 const EmployerVacanciesList = () => {
   const token = tokenStorage.get();
@@ -21,19 +21,17 @@ const EmployerVacanciesList = () => {
         <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
           <VacancyCard vacancy={vacancy} key={vacancy.id} />
         </Suspense>
-      )
+      );
     });
   };
 
   return (
     <section className="employer-dashboard__vacancies">
-      <div className='employer-dashboard__vacancies-header'>
+      <div className="employer-dashboard__vacancies-header">
         <h2>Мои вакансии:</h2>
         <CreateButton />
       </div>
-      <div className="employer-dashboard__my-vacancies">
-        {renderVacancies()}
-      </div>
+      <div className="employer-dashboard__my-vacancies">{renderVacancies()}</div>
     </section>
   );
 };

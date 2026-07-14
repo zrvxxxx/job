@@ -8,7 +8,7 @@ describe('CompanyCard', () => {
     id: '12345',
     name: 'Google',
     created_at: '2026-07-12T10:00:00.000Z',
-    owner_user_id: '12345'
+    owner_user_id: '12345',
   };
 
   beforeEach(() => {
@@ -19,13 +19,9 @@ describe('CompanyCard', () => {
     expect(screen.getByText('Google')).toBeVisible();
 
     expect(
-      screen.getByText(
-        `Создана: ${new Date(company.created_at).toLocaleDateString('ru-RU')}`,
-      ),
+      screen.getByText(`Создана: ${new Date(company.created_at).toLocaleDateString('ru-RU')}`),
     ).toBeVisible();
 
-    expect(
-      screen.getByRole('button', { name: 'Подробнее' }),
-    ).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Подробнее' })).toBeVisible();
   });
 });

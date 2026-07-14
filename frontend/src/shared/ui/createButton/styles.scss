@@ -1,17 +1,17 @@
 .create-button {
-    width: 50px;
-    height: 40px;
-    border-radius: 6px;
-    background-color: black;
+  width: 50px;
+  height: 40px;
+  border-radius: 6px;
+  background-color: black;
 
-    @include m.flex-center();
-    @include m.transition(bg-color);
+  @include m.flex-center();
+  @include m.transition(bg-color);
 
-    &:hover {
-        background-color: white;
-        
-        & path {
-            stroke: black;
-        }
+  &:hover {
+    background-color: white;
+
+    & path {
+      stroke: black;
     }
+  }
 }

@@ -9,7 +9,7 @@
     @include m.flex-column($gap: 15px);
 
     &-header {
-        @include m.flex-between();
+      @include m.flex-between();
     }
   }
 

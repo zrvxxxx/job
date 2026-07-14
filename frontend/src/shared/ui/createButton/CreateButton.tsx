@@ -1,8 +1,8 @@
-import './styles.scss'
+import './styles.scss';
 
 const CreateButton = () => {
   return (
-    <button className='create-button'>
+    <button className="create-button">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="20"

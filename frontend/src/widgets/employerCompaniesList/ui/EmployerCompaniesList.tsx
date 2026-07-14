@@ -4,11 +4,11 @@ import type { Company } from '@/entities/company/model/types';
 import useMyCompanyQuery from '@/entities/company/model/useMyCompaniesQuery';
 import CompanyCardSkeleton from '@/entities/company/ui/CompanyCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
-
-import './styles.scss';
 import CreateButton from '@/shared/ui/createButton';
 
-const CompanyCard = lazy(() => import('@/entities/company'))
+import './styles.scss';
+
+const CompanyCard = lazy(() => import('@/entities/company'));
 
 const EmployerCompaniesList = () => {
   const token = tokenStorage.get();
@@ -21,13 +21,13 @@ const EmployerCompaniesList = () => {
         <Suspense key={company.id} fallback={<CompanyCardSkeleton />}>
           <CompanyCard company={company} key={company.id} />
         </Suspense>
-      )
+      );
     });
   };
 
   return (
     <section className="employer-dashboard__companies">
-      <div className='employer-dashboard__companies-header'>
+      <div className="employer-dashboard__companies-header">
         <h2>Мои компании:</h2>
         <CreateButton />
       </div>
