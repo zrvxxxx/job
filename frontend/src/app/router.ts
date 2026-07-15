@@ -42,6 +42,14 @@ const router = createBrowserRouter([
         ],
       },
       {
+        path: 'vacancy', 
+        children: [
+          {
+            path: 'create',
+          }
+        ]
+      },
+      {
         path: 'employer',
         children: [
           {
