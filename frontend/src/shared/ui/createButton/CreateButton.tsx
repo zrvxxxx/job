@@ -1,8 +1,11 @@
 import './styles.scss';
 
-const CreateButton = () => {
+const CreateButton = ({ onClick }) => {
   return (
-    <button className="create-button">
+    <button
+      onClick={() => onClick()}
+      className="create-button"
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="20"
