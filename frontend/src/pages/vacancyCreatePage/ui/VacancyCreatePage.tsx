@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+import VacancyCreateForm from '@/features/createVacancy';
+
 import './styles.scss'
 
 const VacancyCreatePage = () => {
@@ -13,7 +15,7 @@ const VacancyCreatePage = () => {
   
   return (
     <main className="vacancy-create-page__main">
-      vacancy create page
+      <VacancyCreateForm />
     </main>
   );
 }
