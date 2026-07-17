@@ -1,34 +1,82 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+
+import { VacancyCreateFormSchema, type VacancyCreateForm } from '../model/VacancyCreateFormSchema';
+
 import './styles.scss';
+import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 const VacancyCreateForm = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting }
+  } = useForm<VacancyCreateForm>({
+    resolver: zodResolver(VacancyCreateFormSchema)
+  })
+
+  const onSubmit = () => {
+  }
+  
   return (
-    <form action="" className="vacancy-create-form">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      action=""
+      className="vacancy-create-form"
+    >
       <div className="vacancy-create-form__job-title">
         <label htmlFor="vacancy-create-form__job-title">Должность:</label>
-        <input id="vacancy-create-form__job-title" type="text" aria-label="Ввод должности" />
+        {errors.title?.message ? <FormInputFieldErrorMessage text={errors.title.message} /> : null}
+        <input
+          {...register('title')}
+          id="vacancy-create-form__job-title"
+          type="text"
+          aria-label="Ввод должности"
+        />
       </div>
       <div className="vacancy-create-form__salary">
         <label htmlFor="vacancy-create-form__salary">Оклад:</label>
-        <input id="vacancy-create-form__salary" type="text" aria-label="Ввод оклада" />
+        {errors.salary?.message ? <FormInputFieldErrorMessage text={errors.salary.message} /> : null}
+        <input
+          {...register('salary')}
+          id="vacancy-create-form__salary"
+          type="text"
+          aria-label="Ввод оклада"
+        />
       </div>
       <div className="vacancy-create-form__salary">
         <label htmlFor='vacancy-create-form__select-companies'>Ваша компания:</label>
-        <select id="vacancy-create-form__select-companies">
+        {errors.companyId?.message ? <FormInputFieldErrorMessage text={errors.companyId.message} /> : null}
+        <select
+          {...register('companyId')}
+          id="vacancy-create-form__select-companies"
+        >
           <option value="msk">google</option>
           <option value="spb">apple</option>
         </select>
       </div>
       <div className="vacancy-create-form__location">
         <label htmlFor="vacancy-create-form__location">Местонахождение:</label>
-        <input id="vacancy-create-form__location" type="text" aria-label="Ввод местонахождения" />
+        {errors.location?.message ? <FormInputFieldErrorMessage text={errors.location.message} /> : null}
+        <input
+          {...register('location')}
+          id="vacancy-create-form__location"
+          type="text"
+          aria-label="Ввод местонахождения"
+        />
       </div>
       <div className="vacancy-create-form__description">
         <label htmlFor="vacancy-create-form__description">Описание:</label>
-        <textarea id="vacancy-create-form__description" aria-label="Ввод описания" />
+        {errors.description?.message ? <FormInputFieldErrorMessage text={errors.description.message} /> : null}
+        <textarea
+          {...register('description')}
+          id="vacancy-create-form__description"
+          aria-label="Ввод описания" 
+        />
       </div>
       <div>
         <button className="primary-button vacancy-create-form__button">
-          создать вакансию
+          {isSubmitting ? '...вакансия создаётся' : 'создать вакансию'}
         </button>
       </div>
     </form>
