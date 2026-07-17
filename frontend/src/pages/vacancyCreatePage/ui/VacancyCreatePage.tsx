@@ -1,4 +1,6 @@
-import { lazy, useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+
+import VacancyCreateFormSkeleton from '@/features/createVacancy/ui/VacancyCreateFormSkeleton';
 
 import './styles.scss'
 
@@ -15,7 +17,9 @@ const VacancyCreatePage = () => {
   
   return (
     <main className="vacancy-create-page__main">
-      <VacancyCreateForm />
+      <Suspense fallback={<VacancyCreateFormSkeleton />}>
+        <VacancyCreateForm />
+      </Suspense>
     </main>
   );
 }
