@@ -1,10 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 
+import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
+
 import { VacancyCreateFormSchema, type VacancyCreateForm } from '../model/VacancyCreateFormSchema';
 
 import './styles.scss';
-import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 const VacancyCreateForm = () => {
   const {
