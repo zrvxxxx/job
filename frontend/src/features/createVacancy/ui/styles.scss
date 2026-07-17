@@ -1,7 +1,8 @@
 .vacancy-create-form {
   width: 30vw;
-  padding: 35px;
   min-width: 275px;
+  min-height: 806px;
+  padding: 35px;
   border: v.$main-block-border;
   border-radius: 6px;
   font-size: m.rem(18);
@@ -11,10 +12,15 @@
   & > div {
     @include m.flex-column($gap: 15px);
 
-    & input {
+    & input, & textarea, & select {
       height: 40px;
       border: v.$input-border;
       border-radius: 6px;
+    }
+
+    & textarea {
+      min-height: 176px;
+      max-height: 292px;
     }
   }
 
