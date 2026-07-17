@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
-
-import VacancyCreateForm from '@/features/createVacancy';
+import { lazy, useEffect } from 'react';
 
 import './styles.scss'
+
+const VacancyCreateForm = lazy(() => import('@/features/createVacancy'));
 
 const VacancyCreatePage = () => {
   useEffect(() => {
