@@ -3,7 +3,10 @@ import { useForm } from 'react-hook-form';
 
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
-import { VacancyCreateFormSchema, type VacancyCreateForm as VacancyCreateFormType } from '../model/VacancyCreateFormSchema';
+import {
+  VacancyCreateFormSchema,
+  type VacancyCreateForm as VacancyCreateFormType,
+} from '../model/VacancyCreateFormSchema';
 
 import './styles.scss';
 
@@ -11,20 +14,15 @@ const VacancyCreateForm = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting }
+    formState: { errors, isSubmitting },
   } = useForm<VacancyCreateFormType>({
-    resolver: zodResolver(VacancyCreateFormSchema)
-  })
+    resolver: zodResolver(VacancyCreateFormSchema),
+  });
 
-  const onSubmit = () => {
-  }
-  
+  const onSubmit = () => {};
+
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      action=""
-      className="vacancy-create-form"
-    >
+    <form onSubmit={handleSubmit(onSubmit)} action="" className="vacancy-create-form">
       <div className="vacancy-create-form__job-title">
         <label htmlFor="vacancy-create-form__job-title">Должность:</label>
         {errors.title?.message ? <FormInputFieldErrorMessage text={errors.title.message} /> : null}
@@ -37,7 +35,9 @@ const VacancyCreateForm = () => {
       </div>
       <div className="vacancy-create-form__salary">
         <label htmlFor="vacancy-create-form__salary">Оклад:</label>
-        {errors.salary?.message ? <FormInputFieldErrorMessage text={errors.salary.message} /> : null}
+        {errors.salary?.message ? (
+          <FormInputFieldErrorMessage text={errors.salary.message} />
+        ) : null}
         <input
           {...register('salary')}
           id="vacancy-create-form__salary"
@@ -46,19 +46,20 @@ const VacancyCreateForm = () => {
         />
       </div>
       <div className="vacancy-create-form__salary">
-        <label htmlFor='vacancy-create-form__select-companies'>Ваша компания:</label>
-        {errors.companyId?.message ? <FormInputFieldErrorMessage text={errors.companyId.message} /> : null}
-        <select
-          {...register('companyId')}
-          id="vacancy-create-form__select-companies"
-        >
+        <label htmlFor="vacancy-create-form__select-companies">Ваша компания:</label>
+        {errors.companyId?.message ? (
+          <FormInputFieldErrorMessage text={errors.companyId.message} />
+        ) : null}
+        <select {...register('companyId')} id="vacancy-create-form__select-companies">
           <option value="msk">google</option>
           <option value="spb">apple</option>
         </select>
       </div>
       <div className="vacancy-create-form__location">
         <label htmlFor="vacancy-create-form__location">Местонахождение:</label>
-        {errors.location?.message ? <FormInputFieldErrorMessage text={errors.location.message} /> : null}
+        {errors.location?.message ? (
+          <FormInputFieldErrorMessage text={errors.location.message} />
+        ) : null}
         <input
           {...register('location')}
           id="vacancy-create-form__location"
@@ -68,11 +69,13 @@ const VacancyCreateForm = () => {
       </div>
       <div className="vacancy-create-form__description">
         <label htmlFor="vacancy-create-form__description">Описание:</label>
-        {errors.description?.message ? <FormInputFieldErrorMessage text={errors.description.message} /> : null}
+        {errors.description?.message ? (
+          <FormInputFieldErrorMessage text={errors.description.message} />
+        ) : null}
         <textarea
           {...register('description')}
           id="vacancy-create-form__description"
-          aria-label="Ввод описания" 
+          aria-label="Ввод описания"
         />
       </div>
       <div>

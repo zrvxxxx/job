@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 
 import VacancyCreateFormSkeleton from '@/features/createVacancy/ui/VacancyCreateFormSkeleton';
 
-import './styles.scss'
+import './styles.scss';
 
 const VacancyCreateForm = lazy(() => import('@/features/createVacancy'));
 
@@ -14,7 +14,7 @@ const VacancyCreatePage = () => {
       document.documentElement.classList.remove('no-scroll');
     };
   }, []);
-  
+
   return (
     <main className="vacancy-create-page__main">
       <Suspense fallback={<VacancyCreateFormSkeleton />}>
@@ -22,6 +22,6 @@ const VacancyCreatePage = () => {
       </Suspense>
     </main>
   );
-}
+};
 
-export default VacancyCreatePage
+export default VacancyCreatePage;

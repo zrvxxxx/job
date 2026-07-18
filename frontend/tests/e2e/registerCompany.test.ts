@@ -17,15 +17,11 @@ test.describe('CompanyRegisterForm', () => {
       .click();
 
     await expect(
-      page.getByText(
-        'Название компании должно состоять не менее чем из 2-х букв',
-      ),
+      page.getByText('Название компании должно состоять не менее чем из 2-х букв'),
     ).toBeVisible();
   });
 
-  test('Проверка валидации слишком короткого названия компании', async ({
-    page,
-  }) => {
+  test('Проверка валидации слишком короткого названия компании', async ({ page }) => {
     await page.getByLabel('Ввод названия компании').fill('A');
 
     await page
@@ -35,15 +31,11 @@ test.describe('CompanyRegisterForm', () => {
       .click();
 
     await expect(
-      page.getByText(
-        'Название компании должно состоять не менее чем из 2-х букв',
-      ),
+      page.getByText('Название компании должно состоять не менее чем из 2-х букв'),
     ).toBeVisible();
   });
 
-  test('Проверка что название компании не может содержать цифры', async ({
-    page,
-  }) => {
+  test('Проверка что название компании не может содержать цифры', async ({ page }) => {
     await page.getByLabel('Ввод названия компании').fill('oleg123');
 
     await page
@@ -52,16 +44,10 @@ test.describe('CompanyRegisterForm', () => {
       })
       .click();
 
-    await expect(
-      page.getByText(
-        'Имя не должно состоять из цифр или спецсимволов',
-      ),
-    ).toBeVisible();
+    await expect(page.getByText('Имя не должно состоять из цифр или спецсимволов')).toBeVisible();
   });
 
-  test('Проверка что название компании не может содержать спецсимволы', async ({
-    page,
-  }) => {
+  test('Проверка что название компании не может содержать спецсимволы', async ({ page }) => {
     await page.getByLabel('Ввод названия компании').fill('oleg@');
 
     await page
@@ -70,16 +56,10 @@ test.describe('CompanyRegisterForm', () => {
       })
       .click();
 
-    await expect(
-      page.getByText(
-        'Имя не должно состоять из цифр или спецсимволов',
-      ),
-    ).toBeVisible();
+    await expect(page.getByText('Имя не должно состоять из цифр или спецсимволов')).toBeVisible();
   });
 
-  test('Проверка что во время отправки меняется текст кнопки', async ({
-    page,
-  }) => {
+  test('Проверка что во время отправки меняется текст кнопки', async ({ page }) => {
     await page.getByLabel('Ввод названия компании').fill('oleg');
 
     await page

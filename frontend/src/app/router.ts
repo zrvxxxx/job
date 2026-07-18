@@ -42,7 +42,7 @@ const router = createBrowserRouter([
         ],
       },
       {
-        path: 'vacancy', 
+        path: 'vacancy',
         children: [
           {
             path: 'create',
@@ -50,8 +50,8 @@ const router = createBrowserRouter([
               const { default: VacancyCreatePage } = await import('@/pages/vacancyCreatePage');
               return { Component: VacancyCreatePage };
             },
-          }
-        ]
+          },
+        ],
       },
       {
         path: 'employer',

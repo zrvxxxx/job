@@ -11,20 +11,13 @@ export const VacancyCreateFormSchema = z.object({
     .trim()
     .min(1, 'Введите оклад')
     .max(255, 'Оклад не должен превышать 255 символов'),
-  companyId: z
-    .string()
-    .trim()
-    .min(1, 'Выберите компанию'),
+  companyId: z.string().trim().min(1, 'Выберите компанию'),
   location: z
     .string()
     .trim()
     .min(1, 'Введите местонахождение')
     .max(255, 'Местонахождение не должно превышать 255 символов'),
-  description: z
-    .string()
-    .trim()
-    .min(1, 'Введите описание')
-    .max(5000, 'Описание слишком длинное'),
+  description: z.string().trim().min(1, 'Введите описание').max(5000, 'Описание слишком длинное'),
 });
 
 export type VacancyCreateForm = z.infer<typeof VacancyCreateFormSchema>;

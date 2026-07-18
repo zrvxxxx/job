@@ -12,7 +12,9 @@
   & > div {
     @include m.flex-column($gap: 15px);
 
-    & input, & textarea, & select {
+    & input,
+    & textarea,
+    & select {
       height: 40px;
       border: v.$input-border;
       border-radius: 6px;

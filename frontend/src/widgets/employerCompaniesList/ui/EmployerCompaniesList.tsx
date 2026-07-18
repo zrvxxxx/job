@@ -12,8 +12,8 @@ import './styles.scss';
 const CompanyCard = lazy(() => import('@/entities/company'));
 
 const EmployerCompaniesList = () => {
-  const navigate = useNavigate()
-  
+  const navigate = useNavigate();
+
   const token = tokenStorage.get();
 
   const companiesQuery = useMyCompanyQuery(token as string);
@@ -29,8 +29,8 @@ const EmployerCompaniesList = () => {
   };
 
   const onClick = () => {
-    navigate('/company/register')
-  }
+    navigate('/company/register');
+  };
 
   return (
     <section className="employer-dashboard__companies">

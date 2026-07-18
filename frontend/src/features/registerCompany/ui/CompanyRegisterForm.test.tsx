@@ -35,9 +35,7 @@ describe('CompanyRegisterForm', () => {
     await user.click(button);
 
     expect(
-      screen.getByText(
-        'Название компании должно состоять не менее чем из 2-х букв',
-      ),
+      screen.getByText('Название компании должно состоять не менее чем из 2-х букв'),
     ).toBeVisible();
   });
 
@@ -57,21 +55,15 @@ describe('CompanyRegisterForm', () => {
     await user.click(button);
 
     expect(
-      screen.queryByText(
-        'Название компании должно состоять не менее чем из 2-х букв',
-      ),
+      screen.queryByText('Название компании должно состоять не менее чем из 2-х букв'),
     ).not.toBeInTheDocument();
 
     expect(
-      screen.queryByText(
-        'Название компании не должно быть длиннее 120-ти символов',
-      ),
+      screen.queryByText('Название компании не должно быть длиннее 120-ти символов'),
     ).not.toBeInTheDocument();
 
     expect(
-      screen.queryByText(
-        'Имя не должно состоять из цифр или спецсимволов',
-      ),
+      screen.queryByText('Имя не должно состоять из цифр или спецсимволов'),
     ).not.toBeInTheDocument();
   });
 
@@ -91,9 +83,7 @@ describe('CompanyRegisterForm', () => {
     await user.click(button);
 
     expect(
-      screen.getByText(
-        'Название компании должно состоять не менее чем из 2-х букв',
-      ),
+      screen.getByText('Название компании должно состоять не менее чем из 2-х букв'),
     ).toBeVisible();
   });
 
@@ -113,9 +103,7 @@ describe('CompanyRegisterForm', () => {
     await user.click(button);
 
     expect(
-      screen.getByText(
-        'Название компании не должно быть длиннее 120-ти символов',
-      ),
+      screen.getByText('Название компании не должно быть длиннее 120-ти символов'),
     ).toBeVisible();
   });
 
@@ -134,11 +122,7 @@ describe('CompanyRegisterForm', () => {
 
     await user.click(button);
 
-    expect(
-      screen.getByText(
-        'Имя не должно состоять из цифр или спецсимволов',
-      ),
-    ).toBeVisible();
+    expect(screen.getByText('Имя не должно состоять из цифр или спецсимволов')).toBeVisible();
   });
 
   it('Проверка что название со спецсимволами вызывает ошибку', async () => {
@@ -156,11 +140,7 @@ describe('CompanyRegisterForm', () => {
 
     await user.click(button);
 
-    expect(
-      screen.getByText(
-        'Имя не должно состоять из цифр или спецсимволов',
-      ),
-    ).toBeVisible();
+    expect(screen.getByText('Имя не должно состоять из цифр или спецсимволов')).toBeVisible();
   });
 
   it('Проверка что русское название компании проходит валидацию', async () => {
@@ -179,21 +159,15 @@ describe('CompanyRegisterForm', () => {
     await user.click(button);
 
     expect(
-      screen.queryByText(
-        'Название компании должно состоять не менее чем из 2-х букв',
-      ),
+      screen.queryByText('Название компании должно состоять не менее чем из 2-х букв'),
     ).not.toBeInTheDocument();
 
     expect(
-      screen.queryByText(
-        'Название компании не должно быть длиннее 120-ти символов',
-      ),
+      screen.queryByText('Название компании не должно быть длиннее 120-ти символов'),
     ).not.toBeInTheDocument();
 
     expect(
-      screen.queryByText(
-        'Имя не должно состоять из цифр или спецсимволов',
-      ),
+      screen.queryByText('Имя не должно состоять из цифр или спецсимволов'),
     ).not.toBeInTheDocument();
   });
 });
