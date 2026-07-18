@@ -1,8 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+import db from '../helpers/db';
+
 test.describe('Header', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
+    await db.reset()
     await page.evaluate(() => localStorage.removeItem('job_token'));
   });
 
@@ -37,4 +40,32 @@ test.describe('Header', () => {
     await expect(page.getByRole('link', { name: 'register' })).not.toBeVisible();
     await expect(page.getByRole('link', { name: 'login' })).not.toBeVisible();
   });
+
+  test('Проверка что кнопка "Ищу работу" корректно перенаправляет пользователя на нужную страницу', async ({ page }) => {
+    await page.goto('/user/login')
+
+    await page.getByRole('link', { name: 'Ищу работу' }).click()
+
+    await expect(page).toHaveURL('/')
+  })
+  
+  test('Проверка что кнопка "Ищу сотрудника" корректно перенаправляет пользователя на нужную страницу', async ({ page }) => {
+    await page.getByRole('link', { name: 'Ищу сотрудника' }).click()
+    
+    await expect(page).toHaveURL('/employer/get-started')
+  })
+  
+  test('Проверка что кнопка "Ищу сотрудника" корректно перенаправляет пользователя на нужную страницу при условии что пользователь зарегестрирован', async ({ page }) => {
+    await page.goto('/user/register')
+    
+    await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`);
+    await page.getByLabel('Ввод имени').fill('olegasf');
+    await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234');
+    await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A234');
+    await page.getByRole('button', { name: 'зарегестрироваться' }).click();
+    
+    await page.getByRole('link', { name: 'Ищу сотрудника' }).click()
+    
+    await expect(page).toHaveURL('/employer/get-started')
+  })
 });
