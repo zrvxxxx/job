@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
-import { VacancyCreateFormSchema, type VacancyCreateForm } from '../model/VacancyCreateFormSchema';
+import { VacancyCreateFormSchema, type VacancyCreateForm as VacancyCreateFormType } from '../model/VacancyCreateFormSchema';
 
 import './styles.scss';
 
@@ -12,7 +12,7 @@ const VacancyCreateForm = () => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting }
-  } = useForm<VacancyCreateForm>({
+  } = useForm<VacancyCreateFormType>({
     resolver: zodResolver(VacancyCreateFormSchema)
   })
 
