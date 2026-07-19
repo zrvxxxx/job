@@ -4,8 +4,7 @@ import type VacancyRepository from './vacancy.repository.js';
 class VacancyService {
   constructor(private readonly vacancyRepository: VacancyRepository) {}
 
-  async create() {
-  }
+  async create() {}
 
   async get(options: VacancyGet) {
     return await this.vacancyRepository.get(options);

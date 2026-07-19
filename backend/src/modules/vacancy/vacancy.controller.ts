@@ -17,18 +17,18 @@ class VacancyController {
   private initRoutes() {
     this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)));
     this.router.get('/', asyncHandler(this.get.bind(this)));
-    this.router.post('/', authenticate, asyncHandler(this.create.bind(this)))
+    this.router.post('/', authenticate, asyncHandler(this.create.bind(this)));
   }
 
   async create(req: Request, res: Response) {
-    const vacancy = await this.vacancyService.create()
-    
+    const vacancy = await this.vacancyService.create();
+
     res.status(201).json({
       success: true,
       data: {
-        vacancy
-      }
-    })
+        vacancy,
+      },
+    });
   }
 
   async get(req: Request, res: Response) {
