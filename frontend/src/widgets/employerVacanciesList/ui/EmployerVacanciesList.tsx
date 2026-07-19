@@ -29,7 +29,7 @@ const EmployerVacanciesList = () => {
   };
 
   const onClick = () => {
-    navigate('/')
+    navigate('/vacancy/create')
   }
 
   return (
