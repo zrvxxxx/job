@@ -1,6 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 
+import type { Company } from '@/entities/company/model/types';
+import useMyCompanyQuery from '@/entities/company/model/useMyCompaniesQuery';
+import tokenStorage from '@/shared/lib/tokenStorage';
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 import useCreateVacancy from '../model/useCreateVacancy';
@@ -12,6 +15,10 @@ import {
 import './styles.scss';
 
 const VacancyCreateForm = () => {
+  const token = tokenStorage.get()
+  
+  const myCompaniesQuery = useMyCompanyQuery(token)
+  
   const {
     register,
     handleSubmit,
@@ -22,6 +29,12 @@ const VacancyCreateForm = () => {
   });
 
   const { onSubmit } = useCreateVacancy(setError);
+
+  const renderMyCompanies = () => {
+    return myCompaniesQuery.data?.map((company: Company) => {
+      return <option value={company.id}>{company.name}</option>
+    });
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} action="" className="vacancy-create-form">
@@ -53,8 +66,7 @@ const VacancyCreateForm = () => {
           <FormInputFieldErrorMessage text={errors.companyId.message} />
         ) : null}
         <select {...register('companyId')} id="vacancy-create-form__select-companies">
-          <option value="msk">google</option>
-          <option value="spb">apple</option>
+          {renderMyCompanies()}
         </select>
       </div>
       <div className="vacancy-create-form__location">
