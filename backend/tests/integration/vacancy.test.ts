@@ -205,16 +205,16 @@ describe('Vacancy', () => {
         companyId: registerCompanyResponse.body.data.company.id,
       });
 
-    const getMineResponse = await request(app)
+    const getMyVacanciesResponse = await request(app)
       .get('/vacancies/my')
       .set('Authorization', `Bearer ${token}`)
 
-    expect(getMineResponse.status).toBe(200)
-    expect(getMineResponse.body.success).toBe(true)
-    expect(getMineResponse.body.data.vacancies.length).toBe(1)
+    expect(getMyVacanciesResponse.status).toBe(200)
+    expect(getMyVacanciesResponse.body.success).toBe(true)
+    expect(getMyVacanciesResponse.body.data.vacancies.length).toBe(1)
   })
   
-  it('Проверка что при корректных данных пользователь получает все созданные им вакансии', async () => {
+  it('Проверка что при неккоректных данных возвращается ошибка', async () => {
     const { rows } = await pool.query(
       `
       INSERT INTO users (name, email, password)
@@ -249,10 +249,10 @@ describe('Vacancy', () => {
         companyId: registerCompanyResponse.body.data.company.id,
       });
 
-    const getMineResponse = await request(app)
+    const getMyVacanciesResponse = await request(app)
       .get('/vacancies/my')
 
-    expect(getMineResponse.status).toBe(401)
-    expect(getMineResponse.body.success).toBe(false)
+    expect(getMyVacanciesResponse.status).toBe(401)
+    expect(getMyVacanciesResponse.body.success).toBe(false)
   })
 });
