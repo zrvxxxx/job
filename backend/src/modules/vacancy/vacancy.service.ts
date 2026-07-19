@@ -16,11 +16,11 @@ class VacancyService {
       location,
       description,
       companyId,
-    }
+    };
 
     const isVacancyExists = await this.vacancyRepository.existsByOptions(options);
     if (isVacancyExists) {
-      throw new ConflictError('у вас уже существует такая вакансия')
+      throw new ConflictError('у вас уже существует такая вакансия');
     }
 
     return await this.vacancyRepository.create(dataForCreationVacancy);

@@ -42,9 +42,9 @@ class VacancyRepository {
               AND description = $4
               AND company_id = $5
         )
-    `
-    const { rows } = await this.pool.query(query, [...Object.values(options)])
-    return rows[0].exists
+    `;
+    const { rows } = await this.pool.query(query, [...Object.values(options)]);
+    return rows[0].exists;
   }
 }
 

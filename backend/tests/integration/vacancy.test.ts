@@ -93,6 +93,59 @@ describe('Vacancy', () => {
     expect(createVacancyResponse.body.data.vacancy.creator_id).toBe(user.id)
   })
   
+  it('Проверка что при попытке создать существующую вакансию возвращается корректная ошибка', async () => {
+    const { rows } = await pool.query(
+      `
+      INSERT INTO users (name, email, password)
+      VALUES ($1, $2, $3)
+      RETURNING *
+      `,
+      ['oleg', 'oleg@gmail.com', 'hashedPassword'],
+    );
+
+    const user = rows[0];
+
+    const token = await generateAccessToken({
+      userId: user.id,
+      username: user.name,
+    });
+
+    const registerCompanyResponse = await request(app)
+      .post('/companies')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        name: 'bobik',
+      });
+
+    const createVacancyResponseFirst = await request(app)
+      .post('/vacancies')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        title: 'Frontend Developer',
+        salary: '3000',
+        location: 'Riga',
+        description: 'React developer',
+        companyId: registerCompanyResponse.body.data.company.id,
+      });
+
+    expect(createVacancyResponseFirst.status).toBe(201)
+    expect(createVacancyResponseFirst.body.success).toBe(true)
+    
+    const createVacancyResponseSecond = await request(app)
+      .post('/vacancies')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        title: 'Frontend Developer',
+        salary: '3000',
+        location: 'Riga',
+        description: 'React developer',
+        companyId: registerCompanyResponse.body.data.company.id,
+      });
+    
+    expect(createVacancyResponseSecond.status).toBe(409)
+    expect(createVacancyResponseSecond.body.success).toBe(false)
+  })
+  
   it('Проверка что при отсутствии токена вакансия не создаётся', async () => {
     const { rows } = await pool.query(
       `
