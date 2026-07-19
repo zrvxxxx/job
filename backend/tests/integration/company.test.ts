@@ -57,16 +57,11 @@ describe('Companies', () => {
       username: user.name,
     });
 
-    await request(app)
-      .post('/companies')
-      .set('Authorization', `Bearer ${token}`)
-      .send({
-        name: 'bobik',
-      });
+    await request(app).post('/companies').set('Authorization', `Bearer ${token}`).send({
+      name: 'bobik',
+    });
 
-    const companyResult = await pool.query(
-      'SELECT * FROM companies',
-    );
+    const companyResult = await pool.query('SELECT * FROM companies');
 
     expect(companyResult.rows).toHaveLength(1);
     expect(companyResult.rows[0].name).toBe('bobik');
@@ -74,11 +69,9 @@ describe('Companies', () => {
   });
 
   it('Проверка что при отсутствии токена сервер возвращает ошибку', async () => {
-    const response = await request(app)
-      .post('/companies')
-      .send({
-        name: 'bobik',
-      });
+    const response = await request(app).post('/companies').send({
+      name: 'bobik',
+    });
 
     expect(response.status).toBe(401);
     expect(response.body).toEqual({
