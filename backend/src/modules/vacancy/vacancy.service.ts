@@ -1,10 +1,13 @@
 import type { VacancyGet } from './dto/vacancy-get.dto.js';
 import type VacancyRepository from './vacancy.repository.js';
+import type { VacancyCreationPayload } from './vacancy.types.js';
 
 class VacancyService {
   constructor(private readonly vacancyRepository: VacancyRepository) {}
 
-  async create() {}
+  async create(dataForCreationVacancy: VacancyCreationPayload) {
+    return await this.vacancyRepository.create(dataForCreationVacancy);
+  }
 
   async get(options: VacancyGet) {
     return await this.vacancyRepository.get(options);

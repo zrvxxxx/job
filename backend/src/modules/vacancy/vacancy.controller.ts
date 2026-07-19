@@ -4,6 +4,7 @@ import { Router } from 'express';
 import authenticate from '@/middlewares/authenticate.js';
 import asyncHandler from '@/utills/asyncHandler.js';
 
+import { VacancyCreateDto } from './dto/vacancy-create.dto.js';
 import { vacancyGetDto } from './dto/vacancy-get.dto.js';
 import type VacancyService from './vacancy.service.js';
 
@@ -21,7 +22,12 @@ class VacancyController {
   }
 
   async create(req: Request, res: Response) {
-    const vacancy = await this.vacancyService.create();
+    const vacancyData = VacancyCreateDto(req.body);
+
+    const vacancy = await this.vacancyService.create({
+      ...vacancyData,
+      creatorId: req.user.userId,
+    });
 
     res.status(201).json({
       success: true,

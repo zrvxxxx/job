@@ -16,9 +16,10 @@ export interface Company {
 export type Vacancy = {
   id: string;
   title: string;
-  company: string;
+  company_id: string;
   salary: string;
   location: string;
   description: string;
+  creator_id: string;
   created_at: string;
 };
