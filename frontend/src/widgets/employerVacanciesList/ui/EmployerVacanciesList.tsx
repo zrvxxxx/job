@@ -1,16 +1,19 @@
 import { lazy, Suspense } from 'react';
+import { useNavigate } from 'react-router';
 
 import type { Vacancy } from '@/entities/vacancy/model/types';
 import useMyVacanciesQuery from '@/entities/vacancy/model/useMyVacanciesQuery';
 import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
+import CreateButton from '@/shared/ui/createButton/CreateButton';
 
 import './styles.scss';
-import CreateButton from '../../../shared/ui/createButton/CreateButton';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
 
 const EmployerVacanciesList = () => {
+  const navigate = useNavigate()
+  
   const token = tokenStorage.get();
 
   const vacanciesQuery = useMyVacanciesQuery(token as string);
@@ -25,11 +28,15 @@ const EmployerVacanciesList = () => {
     });
   };
 
+  const onClick = () => {
+    navigate('/')
+  }
+
   return (
     <section className="employer-dashboard__vacancies">
       <div className="employer-dashboard__vacancies-header">
         <h2>Мои вакансии:</h2>
-        <CreateButton />
+        <CreateButton onClick={onClick} />
       </div>
       <div className="employer-dashboard__my-vacancies">{renderVacancies()}</div>
     </section>
