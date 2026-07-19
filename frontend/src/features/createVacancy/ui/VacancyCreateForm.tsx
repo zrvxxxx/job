@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
+import useCreateVacancy from '../model/useCreateVacancy';
 import {
   VacancyCreateFormSchema,
   type VacancyCreateForm as VacancyCreateFormType,
@@ -14,12 +15,13 @@ const VacancyCreateForm = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<VacancyCreateFormType>({
     resolver: zodResolver(VacancyCreateFormSchema),
   });
 
-  const onSubmit = () => {};
+  const { onSubmit } = useCreateVacancy(setError);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} action="" className="vacancy-create-form">
@@ -79,6 +81,9 @@ const VacancyCreateForm = () => {
         />
       </div>
       <div>
+        {errors.root?.vacancyExist?.message ? (
+          <FormInputFieldErrorMessage text={errors.root?.vacancyExist.message} />
+        ) : null}
         <button className="primary-button vacancy-create-form__button">
           {isSubmitting ? '...вакансия создаётся' : 'создать вакансию'}
         </button>
