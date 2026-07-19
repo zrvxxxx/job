@@ -7,7 +7,7 @@ import pool from '@/config/postgres.js';
 
 describe('Vacancy', () => {
   beforeEach(async () => {
-    await pool.query('TRUNCATE TABLE users RESTART IDENTITY CASCADE');
+    await pool.query('TRUNCATE TABLE users, companies, vacancies RESTART IDENTITY CASCADE');
   });
 
   it('Проверка что сервер отдаёт корректные данные при корректном запросе', async () => {

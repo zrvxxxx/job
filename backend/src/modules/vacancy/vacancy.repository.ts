@@ -2,7 +2,7 @@ import type { Pool } from 'pg';
 
 import type { Vacancy } from '@/types/db.js';
 
-import type { VacancyCreationPayload } from './vacancy.types.js';
+import type { VacancyCreationPayload, VacancyOptions } from './vacancy.types.js';
 
 class VacancyRepository {
   constructor(private readonly pool: Pool) {}
@@ -29,6 +29,22 @@ class VacancyRepository {
     const query = 'SELECT * FROM vacancies WHERE creator_id = $1';
     const { rows } = await this.pool.query(query, [userId]);
     return rows;
+  }
+
+  async existsByOptions(options: VacancyOptions): Promise<boolean> {
+    const query = `
+        SELECT EXISTS (
+            SELECT 1 
+            FROM vacancies 
+            WHERE title = $1 
+              AND salary = $2 
+              AND location = $3 
+              AND description = $4
+              AND company_id = $5
+        )
+    `
+    const { rows } = await this.pool.query(query, [...Object.values(options)])
+    return rows[0].exists
   }
 }
 
