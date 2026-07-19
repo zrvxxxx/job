@@ -2,12 +2,12 @@ import type { Pool } from 'pg';
 
 import type { Vacancy } from '@/types/db.js';
 
-import type { VacancyCreationPayload, VacancyOptions } from './vacancy.types.js';
+import type { VacancyOptions } from './vacancy.types.js';
 
 class VacancyRepository {
   constructor(private readonly pool: Pool) {}
 
-  async create(dataForCreationVacancy: VacancyCreationPayload): Promise<Vacancy> {
+  async create(dataForCreationVacancy: VacancyOptions): Promise<Vacancy> {
     const query = `
       INSERT INTO vacancies 
         (title, salary, location, description, company_id, creator_id) 
@@ -41,6 +41,7 @@ class VacancyRepository {
               AND location = $3 
               AND description = $4
               AND company_id = $5
+              AND creator_id = $6
         )
     `;
     const { rows } = await this.pool.query(query, [...Object.values(options)]);
