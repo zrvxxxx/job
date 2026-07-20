@@ -23,6 +23,35 @@ class VacancyService {
   async getMine(userId: string) {
     return await this.vacancyRepository.getAllByUserId(userId);
   }
+
+  async getWithCompany(vacancyId: string) {
+    const {
+      id,
+      title,
+      salary,
+      location,
+      description,
+      created_at,
+      company_id,
+      company_name,
+      company_created_at,
+    } = await this.vacancyRepository.getById(vacancyId)
+
+    return {
+      id,
+      title,
+      salary,
+      location,
+      description,
+      created_at,
+      
+      company: {
+        company_id,
+        company_name,
+        company_created_at,
+      },
+    }
+  }
 }
 
 export default VacancyService;

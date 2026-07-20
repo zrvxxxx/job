@@ -5,8 +5,10 @@ import authenticate from '@/middlewares/authenticate.js';
 import asyncHandler from '@/utills/asyncHandler.js';
 
 import { VacancyCreateDto } from './dto/vacancy-create.dto.js';
+import { getVacancyByIdDto } from './dto/vacancy-get-with-company.dto.js';
 import { vacancyGetDto } from './dto/vacancy-get.dto.js';
 import type VacancyService from './vacancy.service.js';
+import type { GetWithCompanyRequest } from './vacancy.types.js';
 
 class VacancyController {
   public readonly router = Router();
@@ -16,8 +18,9 @@ class VacancyController {
   }
 
   private initRoutes() {
-    this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)));
     this.router.get('/', asyncHandler(this.get.bind(this)));
+    this.router.get('/:id', asyncHandler(this.getWithCompany.bind(this)))
+    this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)));
     this.router.post('/', authenticate, asyncHandler(this.create.bind(this)));
   }
 
@@ -59,6 +62,19 @@ class VacancyController {
       success: true,
       data: {
         vacancies,
+      },
+    });
+  }
+
+  async getWithCompany(req: Request<GetWithCompanyRequest>, res: Response) {
+    const id = getVacancyByIdDto(req.params).id
+    
+    const vacancyAndCompanyData = this.vacancyService.getWithCompany(id)
+    
+    res.status(200).json({
+      success: true,
+      data: {
+        ...vacancyAndCompanyData
       },
     });
   }

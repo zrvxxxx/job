@@ -35,6 +35,22 @@ class VacancyRepository {
     return rows;
   }
 
+  async getById(vacancyId: string) {
+    const query = `
+      SELECT
+        vacancies.*
+        companies.id AS company_id,
+        companies.name AS company_name,
+        companies.created_at AS company_created_at
+      FROM vacancies
+      JOIN companies
+        ON vacancies.company_id = companies.id
+      WHERE vacancies.id = $1
+    `
+    const { rows } = await this.pool.query(query, [vacancyId])
+    return rows[0]
+  }
+
   async getAllByUserId(userId: string): Promise<Vacancy[]> {
     const query = `
       SELECT
