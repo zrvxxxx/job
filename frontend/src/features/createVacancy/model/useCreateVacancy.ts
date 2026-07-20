@@ -20,7 +20,7 @@ const useCreateVacancy = (setError: UseFormSetError<VacancyCreateForm>) => {
     },
 
     onSuccess: () => {
-      navigate('/');
+      navigate('/employer');
     },
 
     onError: () =>

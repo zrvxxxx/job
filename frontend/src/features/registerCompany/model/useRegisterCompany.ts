@@ -20,7 +20,7 @@ const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
     },
 
     onSuccess: () => {
-      navigate('/');
+      navigate('/employer');
     },
 
     onError: () =>
