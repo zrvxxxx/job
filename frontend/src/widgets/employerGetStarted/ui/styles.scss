@@ -1,0 +1,55 @@
+.employer-get-started {
+  max-width: 900px;
+  margin: 0 auto;
+
+  @include m.flex-column(flex-start, stretch, m.rem(24));
+
+  &__title {
+    font-size: m.rem(36);
+    font-weight: 700;
+  }
+
+  &__description {
+    color: v.$primary-color;
+    font-size: m.rem(18);
+  }
+
+  &__steps {
+    @include m.flex-column(flex-start, stretch, m.rem(16));
+  }
+
+  &__step {
+    display: flex;
+    min-width: 242px;
+    padding: m.rem(20);
+    border: v.$main-block-border;
+    border-radius: m.rem(8);
+    
+    &>span {
+      margin-right: 5vw;
+    }
+  }
+
+  &__number {
+    min-width: m.rem(40);
+    width: m.rem(40);
+    height: m.rem(40);
+
+    border-radius: 50%;
+    border: v.$button-border;
+
+    font-weight: 700;
+
+    @include m.flex-center;
+  }
+
+  h2 {
+    margin-bottom: m.rem(8);
+    font-size: m.rem(20);
+  }
+
+  p {
+    color: v.$primary-color;
+    line-height: 1.5;
+  }
+}
