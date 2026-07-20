@@ -1,9 +1,9 @@
-import type { Vacancy } from '../model/types';
+import type { VacancyWithCompanyName } from '../model/types';
 
 import './styles.scss';
 
-const VacancyCard = ({ vacancy }: { vacancy: Vacancy }) => {
-  const { title, company, salary, location } = vacancy;
+const VacancyCard = ({ vacancy }: { vacancy: VacancyWithCompanyName }) => {
+  const { title, salary, location, company_name } = vacancy;
 
   const editedTitle = title[0].toUpperCase() + title.slice(1);
   const editedLocation = location[0].toUpperCase() + location.slice(1);
@@ -13,7 +13,7 @@ const VacancyCard = ({ vacancy }: { vacancy: Vacancy }) => {
       <div className="vacancy-card__header">
         <div className="vacancy-card__info">
           <h2 className="vacancy-card__title">{editedTitle}</h2>
-          <p className="vacancy-card__company">{company}</p>
+          <p className="vacancy-card__company">{company_name}</p>
         </div>
         <div className="vacancy-card__salary">{salary}</div>
       </div>
