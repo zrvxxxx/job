@@ -18,6 +18,7 @@
     "@hookform/resolvers": "^5.4.0",
     "@tanstack/react-query": "^5.101.0",
     "dotenv": "^17.4.2",
+    "nanoid": "^6.0.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-hook-form": "^7.78.0",
@@ -44,7 +45,7 @@
     "msw": "^2.14.6",
     "prettier": "^3.8.4",
     "sass-embedded": "^1.100.0",
-    "typescript": "~6.0.2",
+    "typescript": "6.0.3",
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12",
     "vitest": "^4.1.8"

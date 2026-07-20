@@ -18,10 +18,12 @@ class UserController {
 
   async register(req: Request, res: Response) {
     const userRegisterDto = UserRegisterDto.create(req.body);
-    const userData = await this.userService.register(userRegisterDto);
+
+    const userAndTokenData = await this.userService.register(userRegisterDto);
+
     res.status(201).json({
       success: true,
-      data: userData,
+      data: userAndTokenData,
     });
   }
 }

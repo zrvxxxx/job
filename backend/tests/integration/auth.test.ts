@@ -1,121 +1,108 @@
-import bcrypt from 'bcrypt'
+import bcrypt from 'bcrypt';
 import { jwtVerify } from 'jose';
-import request from 'supertest'
-import { describe, it } from "vitest";
+import request from 'supertest';
+import { describe, it } from 'vitest';
 
-import app from '@/app.js'
+import app from '@/app.js';
 import env from '@/config/env.js';
 import generateAccessToken from '@/config/jwt.js';
 import pool from '@/config/postgres.js';
 
 describe('Auth', () => {
-    beforeEach(async () => {
-        await pool.query('TRUNCATE TABLE users RESTART IDENTITY CASCADE');
+  beforeEach(async () => {
+    await pool.query('TRUNCATE TABLE users RESTART IDENTITY CASCADE');
+  });
+
+  it('Проверка что попытке входа сервер возвращает корректный ответ', async () => {
+    const hashedPassword = await bcrypt.hash('12345fasdfaA!sadf', 10);
+
+    const query = 'INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *';
+    await pool.query(query, ['oleg', 'oleg@gmail.com', hashedPassword]);
+
+    const response = await request(app).post('/auth').send({
+      identifier: 'oleg',
+      password: '12345fasdfaA!sadf',
     });
 
-    it('Проверка что попытке входа сервер возвращает корректный ответ', async () => {
-        const hashedPassword = await bcrypt.hash('12345fasdfaA!sadf', 10)
+    expect(response.status).toBe(201);
+    expect(response.body.success).toBe(true);
+    expect(typeof response.body.data.token).toBe('string');
+  });
 
-        const query = 'INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *'
-        await pool.query(query, ['oleg', 'oleg@gmail.com', hashedPassword])
+  it('Проверка что попытке входа сервер создаёт корректный токен', async () => {
+    const hashedPassword = await bcrypt.hash('12345fasdfaA!sadf', 10);
 
-        const response = await request(app)
-            .post('/auth')
-            .send({
-                identifier: 'oleg',
-                password: '12345fasdfaA!sadf'
-            })
+    const query = 'INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *';
+    const { rows } = await pool.query(query, ['oleg', 'oleg@gmail.com', hashedPassword]);
 
-        expect(response.status).toBe(201)
-        expect(response.body.success).toBe(true)
-        expect(typeof response.body.data.token).toBe('string')
-    })
+    const response = await request(app).post('/auth').send({
+      identifier: 'oleg',
+      password: '12345fasdfaA!sadf',
+    });
 
-    it('Проверка что попытке входа сервер создаёт корректный токен', async () => {
-        const hashedPassword = await bcrypt.hash('12345fasdfaA!sadf', 10)
+    const tokenData = await jwtVerify(response.body.data.token, env.JWT_SECRET);
 
-        const query = 'INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *'
-        const { rows } = await pool.query(query, ['oleg', 'oleg@gmail.com', hashedPassword])
+    expect(tokenData.payload['userId']).toBe(rows[0].id);
+    expect(tokenData.payload['username']).toBe('oleg');
+  });
 
-        const response = await request(app)
-            .post('/auth')
-            .send({
-                identifier: 'oleg',
-                password: '12345fasdfaA!sadf'
-            })
+  it('Проверка что попытке входа на несуществующий аккаунт сервер выдаёт ошибку', async () => {
+    const response = await request(app).post('/auth').send({
+      identifier: 'oleg',
+      password: '12345fasdfaA!sadf',
+    });
 
-        const tokenData = await jwtVerify(response.body.data.token, env.JWT_SECRET)
+    expect(response.error).not.toBe(false);
+  });
 
-        expect(tokenData.payload['userId']).toBe(rows[0].id)
-        expect(tokenData.payload['username']).toBe('oleg')
-    })
+  it('Проверка что путь /auth/me отадёт корректные данные', async () => {
+    const hashedPassword = await bcrypt.hash('12345fasdfaA!sadf', 10);
 
-    it('Проверка что попытке входа на несуществующий аккаунт сервер выдаёт ошибку', async () => {
-        const response = await request(app)
-            .post('/auth')
-            .send({
-                identifier: 'oleg',
-                password: '12345fasdfaA!sadf'
-            })
+    const query = 'INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *';
+    const { rows } = await pool.query(query, ['oleg', 'oleg@gmail.com', hashedPassword]);
+    const userData = rows[0];
 
-        expect(response.error).not.toBe(false)
-    })
+    const token = await generateAccessToken({ userId: userData.id, username: userData.name });
 
-    it('Проверка что путь /auth/me отадёт корректные данные', async () => { 
-        const hashedPassword = await bcrypt.hash('12345fasdfaA!sadf', 10)
+    const response = await request(app).get('/auth/me').set('Authorization', `Bearer ${token}`);
 
-        const query = 'INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *'
-        const { rows } = await pool.query(query, ['oleg', 'oleg@gmail.com', hashedPassword])
-        const userData = rows[0]
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual({
+      success: true,
+      data: {
+        id: userData.id,
+        name: userData.name,
+      },
+    });
+  });
 
-        const token = await generateAccessToken({ userId: userData.id, username: userData.name })
+  it('Проверка что путь /auth/me при пустом заголовке вернёт ошибку', async () => {
+    const response = await request(app).get('/auth/me').set('Authorization', ``);
 
-        const response = await request(app)
-            .get('/auth/me')
-            .set('Authorization', `Bearer ${token}`)
+    expect(response.status).toBe(401);
+    expect(response.body).toEqual({
+      success: false,
+      message: 'Токен отсутствует',
+    });
+  });
 
-        expect(response.status).toBe(201)
-        expect(response.body).toEqual({
-            success: true,
-            data: {
-                id: userData.id,
-                name: userData.name,
-            },
-        })
-    })
+  it('Проверка что путь /auth/me при отсутствии токена вернёт ошибку', async () => {
+    const response = await request(app).get('/auth/me').set('Authorization', `Bearer`);
 
-    it('Проверка что путь /auth/me при пустом заголовке вернёт ошибку', async () => {
-        const response = await request(app)
-            .get('/auth/me')
-            .set('Authorization', ``)
+    expect(response.status).toBe(401);
+    expect(response.body).toEqual({
+      success: false,
+      message: 'Некорректный токен',
+    });
+  });
 
-        expect(response.status).toBe(401)
-        expect(response.body).toEqual({
-            success: false,
-            message: 'Токен отсутствует'
-        })
-    })
+  it('Проверка что путь /auth/me при отсутствии токена вернёт ошибку', async () => {
+    const response = await request(app).get('/auth/me');
 
-    it('Проверка что путь /auth/me при отсутствии токена вернёт ошибку', async () => {
-        const response = await request(app)
-            .get('/auth/me')
-            .set('Authorization', `Bearer`)
-
-        expect(response.status).toBe(401)
-        expect(response.body).toEqual({
-            success: false,
-            message: 'Некорректный токен'
-        })
-    })
-    
-    it('Проверка что путь /auth/me при отсутствии токена вернёт ошибку', async () => {
-        const response = await request(app)
-            .get('/auth/me')
-
-        expect(response.status).toBe(401)
-        expect(response.body).toEqual({
-            success: false,
-            message: 'Токен отсутствует'
-        })
-    })
-})
+    expect(response.status).toBe(401);
+    expect(response.body).toEqual({
+      success: false,
+      message: 'Токен отсутствует',
+    });
+  });
+});

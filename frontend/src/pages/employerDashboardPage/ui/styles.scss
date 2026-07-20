@@ -1,0 +1,9 @@
+.employer-dashboard {
+  width: auto;
+  height: 100%;
+  overflow-x: none;
+  background-color: rgba(102, 102, 102, 0.2);
+  text-wrap: nowrap;
+
+  @include m.flex-between();
+}

@@ -41,6 +41,39 @@ const router = createBrowserRouter([
           },
         ],
       },
+      {
+        path: 'vacancy',
+        children: [
+          {
+            path: 'create',
+            async lazy() {
+              const { default: VacancyCreatePage } = await import('@/pages/vacancyCreatePage');
+              return { Component: VacancyCreatePage };
+            },
+          },
+        ],
+      },
+      {
+        path: 'employer',
+        children: [
+          {
+            index: true,
+            async lazy() {
+              const { default: EmployerDashboardPage } =
+                await import('@/pages/employerDashboardPage');
+              return { Component: EmployerDashboardPage };
+            },
+          },
+          {
+            path: 'get-started',
+            async lazy() {
+              const { default: EmployerGetStartedPage } =
+                await import('@/pages/employerGetStartedPage');
+              return { Component: EmployerGetStartedPage };
+            },
+          },
+        ],
+      },
     ],
   },
 ]);

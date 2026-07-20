@@ -29,8 +29,8 @@
     font-size: m.rem(18);
     gap: 10px;
 
-    &>a.header__register-link,
-    &>a.header__login-link {
+    & > a.header__register-link,
+    & > a.header__login-link {
       padding-block: 7px;
       padding-inline: 10px;
       border-radius: 6px;
@@ -57,7 +57,7 @@
   border-radius: 6px;
   background-color: rgba(102, 102, 102, 0.2);
 
-  &>a {
+  & > a {
     padding-block: 4px;
     padding-inline: 20px;
     border-radius: 6px;

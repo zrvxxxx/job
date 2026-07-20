@@ -6,7 +6,6 @@ import registerCompanyAPI from '../api/registerCompanyAPI';
 
 import type { CompanyRegisterForm } from './CompanyRegisterFormSchema';
 
-
 const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
   const navigate = useNavigate();
 
@@ -20,9 +19,8 @@ const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
       return response;
     },
 
-    onSuccess: ({ data }) => {
-      console.log(data);
-      navigate('/');
+    onSuccess: () => {
+      navigate('/employer');
     },
 
     onError: () =>
