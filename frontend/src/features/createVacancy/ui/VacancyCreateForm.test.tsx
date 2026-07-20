@@ -38,13 +38,8 @@ describe('VacancyCreateForm', () => {
     const user = userEvent.setup();
 
     await user.type(screen.getByRole('textbox', { name: 'Ввод должности' }), 'Frontend Developer');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод оклада' }), '5000');
-
-    await user.selectOptions(screen.getByRole('combobox'), 'msk');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод местонахождения' }), 'Berlin');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод описания' }), 'React developer');
 
     const button = screen.getByRole('button', {
@@ -63,11 +58,7 @@ describe('VacancyCreateForm', () => {
     const user = userEvent.setup();
 
     await user.type(screen.getByRole('textbox', { name: 'Ввод оклада' }), '5000');
-
-    await user.selectOptions(screen.getByRole('combobox'), 'msk');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод местонахождения' }), 'Berlin');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод описания' }), 'React developer');
 
     await user.click(
@@ -77,7 +68,6 @@ describe('VacancyCreateForm', () => {
     );
 
     expect(screen.getByText('Введите должность')).toBeVisible();
-
     expect(screen.queryByText('Введите оклад')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите местонахождение')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите описание')).not.toBeInTheDocument();
@@ -87,11 +77,7 @@ describe('VacancyCreateForm', () => {
     const user = userEvent.setup();
 
     await user.type(screen.getByRole('textbox', { name: 'Ввод должности' }), 'Frontend Developer');
-
-    await user.selectOptions(screen.getByRole('combobox'), 'msk');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод местонахождения' }), 'Berlin');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод описания' }), 'React developer');
 
     await user.click(
@@ -111,11 +97,7 @@ describe('VacancyCreateForm', () => {
     const user = userEvent.setup();
 
     await user.type(screen.getByRole('textbox', { name: 'Ввод должности' }), 'Frontend Developer');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод оклада' }), '5000');
-
-    await user.selectOptions(screen.getByRole('combobox'), 'msk');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод описания' }), 'React developer');
 
     await user.click(
@@ -135,11 +117,7 @@ describe('VacancyCreateForm', () => {
     const user = userEvent.setup();
 
     await user.type(screen.getByRole('textbox', { name: 'Ввод должности' }), 'Frontend Developer');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод оклада' }), '5000');
-
-    await user.selectOptions(screen.getByRole('combobox'), 'msk');
-
     await user.type(screen.getByRole('textbox', { name: 'Ввод местонахождения' }), 'Berlin');
 
     await user.click(
@@ -149,7 +127,6 @@ describe('VacancyCreateForm', () => {
     );
 
     expect(screen.getByText('Введите описание')).toBeVisible();
-
     expect(screen.queryByText('Введите должность')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите оклад')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите местонахождение')).not.toBeInTheDocument();

@@ -5,7 +5,6 @@ import db from '../helpers/db';
 test.describe('CompanyRegisterForm', () => {
   test.beforeEach(async ({ page }) => {
     await db.reset();
-
     await page.goto('/company/register');
   });
 
