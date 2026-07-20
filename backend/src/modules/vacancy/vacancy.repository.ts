@@ -32,7 +32,7 @@ class VacancyRepository {
         companies.name AS company_name
       FROM vacancies
       JOIN companies
-        ON vacancies.company_id = company.id
+        ON vacancies.company_id = companies.id
       WHERE vacancies.creator_id = $1
     `
     const { rows } = await this.pool.query(query, [userId]);
