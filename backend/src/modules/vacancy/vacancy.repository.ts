@@ -9,10 +9,10 @@ class VacancyRepository {
 
   async create(dataForCreationVacancy: VacancyOptions): Promise<Vacancy> {
     const query = `
-      INSERT INTO vacancies 
-        (title, salary, location, description, company_id, creator_id) 
-      VALUES 
-        ($1, $2, $3, $4, $5, $6) 
+      INSERT INTO vacancies
+        (title, salary, location, description, company_id, creator_id)
+      VALUES
+        ($1, $2, $3, $4, $5, $6)
       RETURNING *;
     `;
     const { rows } = await this.pool.query(query, [...Object.values(dataForCreationVacancy)]);
@@ -20,7 +20,17 @@ class VacancyRepository {
   }
 
   async get({ limit = 20, offset = 0 } = {}): Promise<Vacancy[]> {
-    const query = 'SELECT * FROM vacancies ORDER BY created_at DESC LIMIT $1 OFFSET $2';
+    const query = `
+      SELECT
+        vacancies.*,
+        companies.name AS company_name
+      FROM vacancies
+      JOIN companies
+        ON vacancies.company_id = companies.id
+      ORDER BY vacancies.created_at DESC
+      LIMIT $1
+      OFFSET $2
+    `;
     const { rows } = await this.pool.query(query, [limit, offset]);
     return rows;
   }
@@ -34,7 +44,7 @@ class VacancyRepository {
       JOIN companies
         ON vacancies.company_id = companies.id
       WHERE vacancies.creator_id = $1
-    `
+    `;
     const { rows } = await this.pool.query(query, [userId]);
     return rows;
   }
@@ -42,11 +52,11 @@ class VacancyRepository {
   async existsByOptions(options: VacancyOptions): Promise<boolean> {
     const query = `
         SELECT EXISTS (
-            SELECT 1 
-            FROM vacancies 
-            WHERE title = $1 
-              AND salary = $2 
-              AND location = $3 
+            SELECT 1
+            FROM vacancies
+            WHERE title = $1
+              AND salary = $2
+              AND location = $3
               AND description = $4
               AND company_id = $5
               AND creator_id = $6
