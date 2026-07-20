@@ -45,6 +45,13 @@ const router = createBrowserRouter([
         path: 'vacancy',
         children: [
           {
+            path: ':id',
+            async lazy() {
+              const { default: VacancyPage } = await import('@/pages/vacancyPage');
+              return { Component: VacancyPage };
+            },
+          },
+          {
             path: 'create',
             async lazy() {
               const { default: VacancyCreatePage } = await import('@/pages/vacancyCreatePage');
