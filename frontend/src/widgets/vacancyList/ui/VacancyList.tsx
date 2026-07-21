@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 
-import type { Vacancy } from '@/entities/vacancy/model/types';
+import type { VacancyWithCompanyName } from '@/entities/vacancy/model/types';
 import useVacanciesQuery from '@/entities/vacancy/model/useVacanciesQuery';
 import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 
@@ -16,7 +16,7 @@ const VacancyList = () => {
   const renderVacancies = () => {
     const vacancies: React.ReactNode[] = [];
 
-    data?.pages.forEach((page: Vacancy[]) => {
+    data?.pages.forEach((page: VacancyWithCompanyName[]) => {
       page.forEach((vacancy) =>
         vacancies.push(
           <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
