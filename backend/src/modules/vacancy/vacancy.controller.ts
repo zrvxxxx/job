@@ -19,8 +19,8 @@ class VacancyController {
 
   private initRoutes() {
     this.router.get('/', asyncHandler(this.get.bind(this)));
-    this.router.get('/:id', asyncHandler(this.getWithCompany.bind(this)))
     this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)));
+    this.router.get('/:id', asyncHandler(this.getWithCompany.bind(this)))
     this.router.post('/', authenticate, asyncHandler(this.create.bind(this)));
   }
 
