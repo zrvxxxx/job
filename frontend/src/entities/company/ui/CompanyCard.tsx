@@ -3,10 +3,6 @@ import type { Company } from '../model/types';
 import './styles.scss';
 
 const CompanyCard = ({ company }: { company: Company }) => {
-  if (!company) {
-    return null
-  }
-  
   const { name, created_at } = company;
 
   return (
