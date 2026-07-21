@@ -15,9 +15,9 @@ const VacancyPage = (_props: VacancyPageProps) => {
   const { data } = useVacancyQuery(id)
 
   const company = {
-    id: data.company.company_id,
-    name: data.company.company_name,
-    created_at: data.company.company_created_at,
+    id: data?.company?.company_id,
+    name: data?.company?.company_name,
+    created_at: data?.company?.company_created_at,
   }
   
   useEffect(() => {
