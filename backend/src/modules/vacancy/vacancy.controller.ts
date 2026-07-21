@@ -69,7 +69,7 @@ class VacancyController {
   async getWithCompany(req: Request<GetWithCompanyRequest>, res: Response) {
     const id = getVacancyByIdDto(req.params).id
     
-    const vacancyAndCompanyData = this.vacancyService.getWithCompany(id)
+    const vacancyAndCompanyData = await this.vacancyService.getWithCompany(id)
     
     res.status(200).json({
       success: true,
