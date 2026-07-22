@@ -11,9 +11,9 @@ describe('VacancyCard', () => {
   const vacancy = {
     id: '12345',
     title: 'frontend',
-    company: 'google',
     salary: '5 рублей',
     location: 'германия',
+    company_name: 'google',
   };
 
   beforeEach(() => {
