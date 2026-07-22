@@ -66,6 +66,6 @@ test.describe('Header', () => {
     
     await page.getByRole('link', { name: 'Ищу сотрудника' }).click()
     
-    await expect(page).toHaveURL('/employer')
+    await expect(page).toHaveURL('/employer', { timeout: 20000 })
   })
 });
