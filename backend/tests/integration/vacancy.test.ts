@@ -18,7 +18,7 @@ describe('Vacancy', () => {
 
     expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
-    expect(response.body.data.vacancies.length).toBe(40);
+    expect(response.body.data.length).toBe(40);
   });
 
   it('Проверка что сервер отдаёт корректные результаты при пустом запросе', async () => {
@@ -26,7 +26,7 @@ describe('Vacancy', () => {
 
     expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
-    expect(response.body.data.vacancies.length).toBe(20);
+    expect(response.body.data.length).toBe(20);
   });
 
   it('Проверка что сервер отдаёт корректные результаты при запросе только с одним параметром', async () => {
@@ -34,7 +34,7 @@ describe('Vacancy', () => {
 
     expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
-    expect(response.body.data.vacancies.length).toBe(30);
+    expect(response.body.data.length).toBe(30);
   });
 
   it('Проверка что сервер отдаёт ошибку при буквах в параметрах', async () => {
