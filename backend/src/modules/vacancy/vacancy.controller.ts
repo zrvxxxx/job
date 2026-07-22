@@ -2,6 +2,7 @@ import { type Request, type Response } from 'express';
 import { Router } from 'express';
 
 import authenticate from '@/middlewares/authenticate.js';
+import type { AuthenticatedRequest } from '@/types/express.js';
 import asyncHandler from '@/utills/asyncHandler.js';
 
 import { VacancyCreateDto } from './dto/vacancy-create.dto.js';
@@ -24,7 +25,7 @@ class VacancyController {
     this.router.post('/', authenticate, asyncHandler(this.create.bind(this)));
   }
 
-  async create(req: Request, res: Response) {
+  async create(req: AuthenticatedRequest, res: Response) {
     const vacancyData = VacancyCreateDto(req.body);
 
     const vacancy = await this.vacancyService.create({
@@ -49,7 +50,7 @@ class VacancyController {
     });
   }
 
-  async getMine(req: Request, res: Response) {
+  async getMine(req: AuthenticatedRequest, res: Response) {
     const userId = req.user.userId;
 
     const vacancies = await this.vacancyService.getMine(userId);

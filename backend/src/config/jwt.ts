@@ -2,7 +2,7 @@ import { SignJWT } from 'jose';
 
 import env from './env.js';
 
-type AccessTokenPayload = {
+export type AccessTokenPayload = {
   userId: string;
   username: string;
 };
