@@ -13,7 +13,7 @@ describe('Vacancy', () => {
   it('Проверка что сервер отдаёт корректные данные при корректном запросе', async () => {
     const response = await request(app).get('/vacancies').query({ limit: 40, offset: 20 });
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
     expect(response.body.data.vacancies.length).toBe(40);
   });
@@ -21,7 +21,7 @@ describe('Vacancy', () => {
   it('Проверка что сервер отдаёт корректные результаты при пустом запросе', async () => {
     const response = await request(app).get('/vacancies').query({});
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
     expect(response.body.data.vacancies.length).toBe(20);
   });
@@ -29,7 +29,7 @@ describe('Vacancy', () => {
   it('Проверка что сервер отдаёт корректные результаты при запросе только с одним параметром', async () => {
     const response = await request(app).get('/vacancies').query({ limit: 30 });
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
     expect(response.body.data.vacancies.length).toBe(30);
   });

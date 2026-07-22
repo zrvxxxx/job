@@ -24,7 +24,7 @@ describe('Auth', () => {
       password: '12345fasdfaA!sadf',
     });
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
     expect(typeof response.body.data.token).toBe('string');
   });
@@ -66,7 +66,7 @@ describe('Auth', () => {
 
     const response = await request(app).get('/auth/me').set('Authorization', `Bearer ${token}`);
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(200);
     expect(response.body).toEqual({
       success: true,
       data: {

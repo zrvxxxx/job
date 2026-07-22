@@ -45,7 +45,7 @@ class VacancyController {
 
     const vacancies = await this.vacancyService.get(options);
 
-    res.status(201).json({
+    res.status(200).json({
       success: true,
       data: {
         vacancies,
