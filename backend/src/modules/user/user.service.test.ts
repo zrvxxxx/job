@@ -21,10 +21,7 @@ describe('UserService', () => {
       password: '12341241a!A',
     });
 
-    expect(userRepositoryMock.existsByEmailOrUsername).toHaveBeenCalledWith({
-      name: 'oleg',
-      email: 'asdf@gmail.com',
-    });
+    expect(userRepositoryMock.existsByEmailOrUsername).toHaveBeenCalledWith('oleg', 'asdf@gmail.com');
     expect(userRepositoryMock.create).toHaveBeenCalledTimes(1);
   });
 

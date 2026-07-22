@@ -19,13 +19,7 @@ class UserRepository {
     return rows[0];
   }
 
-  async existsByEmailOrUsername({
-    name,
-    email,
-  }: {
-    name: string;
-    email: string;
-  }): Promise<boolean> {
+  async existsByEmailOrUsername(name = '', email = ''): Promise<boolean> {
     const query = 'SELECT EXISTS (SELECT 1 FROM users WHERE name = $1 OR email = $2)';
     const { rows } = await this.pool.query(query, [name, email]);
     return rows[0].exists;
