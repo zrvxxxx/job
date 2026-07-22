@@ -51,7 +51,7 @@ class VacancyRepository {
     return rows[0]
   }
 
-  async getAllByUserId(userId: string): Promise<Vacancy[]> {
+  async getAllByUserId(userId: string) {
     const query = `
       SELECT
         vacancies.*,
