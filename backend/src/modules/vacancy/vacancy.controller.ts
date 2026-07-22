@@ -34,9 +34,7 @@ class VacancyController {
 
     res.status(201).json({
       success: true,
-      data: {
-        vacancy,
-      },
+      data: vacancy,
     });
   }
 

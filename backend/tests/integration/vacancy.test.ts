@@ -88,12 +88,12 @@ describe('Vacancy', () => {
 
     expect(createVacancyResponse.status).toBe(201)
     expect(createVacancyResponse.body.success).toBe(true)
-    expect(createVacancyResponse.body.data.vacancy.title).toBe('Frontend Developer')
-    expect(createVacancyResponse.body.data.vacancy.salary).toBe('3000')
-    expect(createVacancyResponse.body.data.vacancy.location).toBe('Riga')
-    expect(createVacancyResponse.body.data.vacancy.description).toBe('React developer')
-    expect(createVacancyResponse.body.data.vacancy.company_id).toBe(registerCompanyResponse.body.data.id)
-    expect(createVacancyResponse.body.data.vacancy.creator_id).toBe(user.id)
+    expect(createVacancyResponse.body.data.title).toBe('Frontend Developer')
+    expect(createVacancyResponse.body.data.salary).toBe('3000')
+    expect(createVacancyResponse.body.data.location).toBe('Riga')
+    expect(createVacancyResponse.body.data.description).toBe('React developer')
+    expect(createVacancyResponse.body.data.company_id).toBe(registerCompanyResponse.body.data.id)
+    expect(createVacancyResponse.body.data.creator_id).toBe(user.id)
   })
   
   it('Проверка что при попытке создать существующую вакансию возвращается корректная ошибка', async () => {
