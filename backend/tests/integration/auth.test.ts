@@ -8,9 +8,11 @@ import env from '@/config/env.js';
 import generateAccessToken from '@/config/jwt.js';
 import pool from '@/config/postgres.js';
 
+import db from '../helpers/db.js';
+
 describe('Auth', () => {
   beforeEach(async () => {
-    await pool.query('TRUNCATE TABLE users RESTART IDENTITY CASCADE');
+    await db.reset()
   });
 
   it('Проверка что попытке входа сервер возвращает корректный ответ', async () => {

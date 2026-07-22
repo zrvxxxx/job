@@ -9,7 +9,7 @@ import db from '../helpers/db.js';
 
 describe('Vacancy', () => {
   beforeEach(async () => {
-    await pool.query('TRUNCATE TABLE users, companies, vacancies RESTART IDENTITY CASCADE');
+    await db.reset()
     await db.createOneHundredVacancies()
   });
 

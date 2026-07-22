@@ -5,9 +5,11 @@ import app from '@/app.js';
 import generateAccessToken from '@/config/jwt.js';
 import pool from '@/config/postgres.js';
 
+import db from '../helpers/db.js';
+
 describe('Companies', () => {
   beforeEach(async () => {
-    await pool.query('TRUNCATE TABLE companies, users RESTART IDENTITY CASCADE');
+    await db.reset()
   });
 
   it('Проверка что создание компании возвращает корректный ответ', async () => {
