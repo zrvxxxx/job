@@ -1,10 +1,25 @@
 import type { Response, Request, NextFunction } from 'express';
+import { JWTExpired, JWTInvalid } from 'jose/errors';
 import { ZodError } from 'zod';
 
 import AppError from '@/errors/AppError.js';
 
 const error = (error: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(`[ERROR] ${error}`);
+  
+  if (error instanceof JWTExpired) {
+    return res.status(401).json({
+      success: false,
+      message: 'Срок действия токена истек',
+    });
+  }
+
+  if (error instanceof JWTInvalid) {
+    return res.status(401).json({
+      success: false,
+      message: 'Неверный токен авторизации',
+    });
+  }
 
   if (error instanceof ZodError) {
     return res.status(400).json({
