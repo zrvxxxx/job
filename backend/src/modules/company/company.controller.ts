@@ -41,9 +41,7 @@ class CompanyController {
 
     res.status(200).json({
       success: true,
-      data: {
-        companies,
-      },
+      data: companies,
     });
   }
 }

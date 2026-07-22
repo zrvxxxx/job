@@ -149,7 +149,7 @@ describe('Companies', () => {
 
     expect(getMyCompaniesResponse.status).toBe(200)
     expect(getMyCompaniesResponse.body.success).toBe(true)
-    expect(getMyCompaniesResponse.body.data.companies.length).toBe(1)
+    expect(getMyCompaniesResponse.body.data.length).toBe(1)
   })
   
   it('Проверка что при некорректных данных пользователь получает ошибку', async () => {
