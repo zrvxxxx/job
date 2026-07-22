@@ -36,8 +36,8 @@ describe('Companies', () => {
 
     expect(response.status).toBe(201);
     expect(response.body.success).toBe(true);
-    expect(response.body.data.company.name).toBe('bobik');
-    expect(response.body.data.company.owner_user_id).toBe(user.id);
+    expect(response.body.data.name).toBe('bobik');
+    expect(response.body.data.owner_user_id).toBe(user.id);
   });
 
   it('Проверка что компания сохраняется в базе данных', async () => {

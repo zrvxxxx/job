@@ -83,7 +83,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
 
     expect(createVacancyResponse.status).toBe(201)
@@ -92,7 +92,7 @@ describe('Vacancy', () => {
     expect(createVacancyResponse.body.data.vacancy.salary).toBe('3000')
     expect(createVacancyResponse.body.data.vacancy.location).toBe('Riga')
     expect(createVacancyResponse.body.data.vacancy.description).toBe('React developer')
-    expect(createVacancyResponse.body.data.vacancy.company_id).toBe(registerCompanyResponse.body.data.company.id)
+    expect(createVacancyResponse.body.data.vacancy.company_id).toBe(registerCompanyResponse.body.data.id)
     expect(createVacancyResponse.body.data.vacancy.creator_id).toBe(user.id)
   })
   
@@ -128,7 +128,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
 
     expect(createVacancyResponseFirst.status).toBe(201)
@@ -142,7 +142,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
     
     expect(createVacancyResponseSecond.status).toBe(409)
@@ -180,7 +180,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
 
     expect(createVacancyResponse.status).toBe(401)
@@ -258,7 +258,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
 
     const getMyVacanciesResponse = await request(app)
@@ -302,7 +302,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
 
     const getMyVacanciesResponse = await request(app)
