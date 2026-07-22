@@ -267,7 +267,7 @@ describe('Vacancy', () => {
 
     expect(getMyVacanciesResponse.status).toBe(200)
     expect(getMyVacanciesResponse.body.success).toBe(true)
-    expect(getMyVacanciesResponse.body.data.vacancies.length).toBe(1)
+    expect(getMyVacanciesResponse.body.data.length).toBe(1)
   })
   
   it('Проверка что при неккоректных данных возвращается ошибка', async () => {
