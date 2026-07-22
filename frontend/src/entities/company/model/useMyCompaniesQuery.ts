@@ -4,7 +4,7 @@ import companyAPI from '../api/companyAPI';
 
 const getMyCompanies = async (token: string) => {
   const response = await companyAPI.getMy(token);
-  return response.data?.companies ?? null;
+  return response.data ?? null;
 };
 
 const useMyCompanyQuery = (token: string) => {
