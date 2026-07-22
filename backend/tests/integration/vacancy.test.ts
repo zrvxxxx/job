@@ -5,9 +5,12 @@ import app from '@/app.js';
 import generateAccessToken from '@/config/jwt.js';
 import pool from '@/config/postgres.js';
 
+import db from '../helpers/db.js';
+
 describe('Vacancy', () => {
   beforeEach(async () => {
     await pool.query('TRUNCATE TABLE users, companies, vacancies RESTART IDENTITY CASCADE');
+    await db.createOneHundredVacancies()
   });
 
   it('Проверка что сервер отдаёт корректные данные при корректном запросе', async () => {
