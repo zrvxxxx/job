@@ -1,16 +1,18 @@
-import type { Request, Response, NextFunction } from 'express';
+import type { Response, NextFunction, RequestHandler, } from 'express';
 import { jwtVerify } from 'jose';
 
 import env from '@/config/env.js';
+import type { AccessTokenPayload } from '@/config/jwt.js';
 import { extractToken } from '@/modules/auth/auth.utils.js';
+import type { AuthenticatedRequest } from '@/types/express.js';
 
-const authenticate = async (req: Request, _res: Response, next: NextFunction) => {
+const authenticate = async (req: AuthenticatedRequest, _res: Response, next: NextFunction) => {
   try {
     const token = extractToken(req);
 
     const { payload } = await jwtVerify(token, env.JWT_SECRET);
 
-    req.user = payload;
+    req.user = payload as AccessTokenPayload;
 
     next();
   } catch (error) {
@@ -18,4 +20,4 @@ const authenticate = async (req: Request, _res: Response, next: NextFunction) =>
   }
 };
 
-export default authenticate;
+export default authenticate as RequestHandler;

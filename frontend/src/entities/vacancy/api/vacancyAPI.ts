@@ -13,6 +13,11 @@ const vacancyAPI = {
     const response = await fetch(`/api/vacancies?limit=${limit}&offset=${offset}`);
     return await response.json();
   },
+
+  async getWithCompany(vacancyId: string) {
+    const response = await fetch(`/api/vacancies/${vacancyId}`);
+    return await response.json();
+  }
 };
 
 export default vacancyAPI;

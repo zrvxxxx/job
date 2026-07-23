@@ -17,6 +17,10 @@ const EmployerVacanciesList = () => {
   const token = tokenStorage.get();
 
   const vacanciesQuery = useMyVacanciesQuery(token as string);
+  
+  const onClick = () => {
+    navigate('/vacancy/create')
+  }
 
   const renderVacancies = () => {
     return vacanciesQuery.data?.map((vacancy: VacancyWithCompanyName) => {
@@ -27,10 +31,6 @@ const EmployerVacanciesList = () => {
       );
     });
   };
-
-  const onClick = () => {
-    navigate('/vacancy/create')
-  }
 
   return (
     <section className="employer-dashboard__vacancies">

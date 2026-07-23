@@ -1,6 +1,7 @@
-import { Router, type Request, type Response } from 'express';
+import { Router, type Response } from 'express';
 
 import authenticate from '@/middlewares/authenticate.js';
+import type { AuthenticatedRequest } from '@/types/express.js';
 import asyncHandler from '@/utills/asyncHandler.js';
 
 import type CompanyService from './company.service.js';
@@ -18,7 +19,7 @@ class CompanyController {
     this.router.post('/', authenticate, asyncHandler(this.register.bind(this)));
   }
 
-  async register(req: Request, res: Response) {
+  async register(req: AuthenticatedRequest, res: Response) {
     const registerCompanyData = companyRegisterDto(req.body);
 
     const userId = req.user.userId;
@@ -30,22 +31,18 @@ class CompanyController {
 
     res.status(201).json({
       success: true,
-      data: {
-        company,
-      },
+      data: company,
     });
   }
 
-  async getMine(req: Request, res: Response) {
+  async getMine(req: AuthenticatedRequest, res: Response) {
     const userId = req.user.userId;
 
     const companies = await this.companyService.getMine(userId);
 
     res.status(200).json({
       success: true,
-      data: {
-        companies,
-      },
+      data: companies,
     });
   }
 }

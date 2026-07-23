@@ -6,9 +6,11 @@ import app from '@/app.js';
 import env from '@/config/env.js';
 import pool from '@/config/postgres.js';
 
+import db from '../helpers/db.js';
+
 describe('Users', () => {
   beforeEach(async () => {
-    await pool.query('TRUNCATE TABLE users RESTART IDENTITY CASCADE');
+    await db.reset()
   });
 
   it('Проверка что при создании пользователя сервер отдаёт корректный ответ и статус', async () => {

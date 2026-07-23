@@ -12,7 +12,7 @@ class UserService {
   async register(registerData: UserRegister) {
     const { name, email, password } = registerData;
 
-    const isUserExists = await this.userRepository.existsByEmailOrUsername({ name, email });
+    const isUserExists = await this.userRepository.existsByEmailOrUsername(name, email);
     if (isUserExists) {
       throw new ConflictError('Такой пользователь уже существует');
     }

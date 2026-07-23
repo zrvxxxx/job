@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 import db from '../helpers/db';
 
-test.describe('LoginForm', () => {
+test.describe('LoginUserForm', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/user/login');
     await page.evaluate(() => localStorage.removeItem('job_token'));

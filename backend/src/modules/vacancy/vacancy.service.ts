@@ -46,9 +46,9 @@ class VacancyService {
       created_at,
       
       company: {
-        company_id,
-        company_name,
-        company_created_at,
+        id: company_id,
+        name: company_name,
+        created_at: company_created_at,
       },
     }
   }

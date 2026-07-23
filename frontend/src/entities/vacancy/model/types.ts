@@ -11,7 +11,6 @@ export type Vacancy = {
 export type VacancyWithCompanyName = {
   id: string;
   title: string;
-  company: string;
   salary: string;
   location: string;
   description?: string;

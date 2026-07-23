@@ -23,7 +23,7 @@ class AuthController {
 
     const userData = await this.authService.login(authLoginDto);
 
-    res.status(201).json({
+    res.status(200).json({
       success: true,
       data: userData,
     });
@@ -32,7 +32,7 @@ class AuthController {
   async getMe(req: Request, res: Response) {
     const userData = await this.authService.getMe(extractToken(req));
 
-    res.status(201).json({
+    res.status(200).json({
       success: true,
       data: userData,
     });

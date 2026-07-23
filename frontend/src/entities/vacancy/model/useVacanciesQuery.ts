@@ -12,7 +12,7 @@ const getVacancies = async ({ pageParam = 0 }) => {
     throw new Error();
   }
 
-  return response.data.vacancies;
+  return response.data;
 };
 
 const useVacanciesQuery = () =>

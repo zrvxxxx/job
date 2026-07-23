@@ -2,7 +2,8 @@ import { useMutation } from '@tanstack/react-query';
 import type { UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
-import registerCompanyAPI from '../api/registerCompanyAPI';
+import companyAPI from '@/entities/company/api/companyAPI';
+import tokenStorage from '@/shared/lib/tokenStorage';
 
 import type { CompanyRegisterForm } from './CompanyRegisterFormSchema';
 
@@ -11,7 +12,12 @@ const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
 
   const mutation = useMutation({
     mutationFn: async (companyName: string) => {
-      const response = await registerCompanyAPI.register({ name: companyName });
+      const token = tokenStorage.get()
+      
+      const response = await companyAPI.register(
+        { name: companyName },
+        token,
+      );
       if (!response.success) {
         throw new Error();
       }

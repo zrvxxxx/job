@@ -5,9 +5,11 @@ import app from '@/app.js';
 import generateAccessToken from '@/config/jwt.js';
 import pool from '@/config/postgres.js';
 
+import db from '../helpers/db.js';
+
 describe('Companies', () => {
   beforeEach(async () => {
-    await pool.query('TRUNCATE TABLE companies, users RESTART IDENTITY CASCADE');
+    await db.reset()
   });
 
   it('Проверка что создание компании возвращает корректный ответ', async () => {
@@ -36,8 +38,8 @@ describe('Companies', () => {
 
     expect(response.status).toBe(201);
     expect(response.body.success).toBe(true);
-    expect(response.body.data.company.name).toBe('bobik');
-    expect(response.body.data.company.owner_user_id).toBe(user.id);
+    expect(response.body.data.name).toBe('bobik');
+    expect(response.body.data.owner_user_id).toBe(user.id);
   });
 
   it('Проверка что компания сохраняется в базе данных', async () => {
@@ -149,7 +151,7 @@ describe('Companies', () => {
 
     expect(getMyCompaniesResponse.status).toBe(200)
     expect(getMyCompaniesResponse.body.success).toBe(true)
-    expect(getMyCompaniesResponse.body.data.companies.length).toBe(1)
+    expect(getMyCompaniesResponse.body.data.length).toBe(1)
   })
   
   it('Проверка что при некорректных данных пользователь получает ошибку', async () => {

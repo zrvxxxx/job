@@ -1,18 +1,17 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { useParams } from 'react-router';
 
-import CompanyCard from '@/entities/company/ui/CompanyCard';
-
-import type { VacancyPageProps } from '../model/types';
+import useVacancyQuery from '@/entities/vacancy/model/useVacancyQuery';
+import VacancyInfoSkeleton from '@/widgets/vacancyInfo/ui/VacancyInfoSkeleton';
 
 import './styles.scss';
 
-const VacancyPage = (_props: VacancyPageProps) => {
-  const company = {
-    id: 'ajskdfasjdf',
-    name: 'ksjflksd',
-    created_at: 'sjdfalsdf',
-    owner_user_id: 'asjflkasjflkjs'
-  }
+const VacancyInfo = lazy(() => import('@/widgets/vacancyInfo/ui/VacancyInfo'))
+
+const VacancyPage = () => {
+  const { id } = useParams()
+  
+  const { data } = useVacancyQuery(id)
   
   useEffect(() => {
     document.documentElement.classList.add('no-scroll');
@@ -21,36 +20,16 @@ const VacancyPage = (_props: VacancyPageProps) => {
       document.documentElement.classList.remove('no-scroll');
     };
   }, []);
+  
+  if (!data || !data?.company) {
+    return null
+  }
 
   return (
     <main className='vacancy-page__main'>
-      <section className="vacancy-page">
-        <header className="vacancy-page__header">
-          <h1>jsfajdsflk</h1>
-        </header>
-        <div className="vacancy-page__info">
-          <div className="vacancy-page__field">
-            <span className="vacancy-page__label">Зарплата</span>
-            <p>asdfasdfasdf</p>
-          </div>
-          <div className="vacancy-page__field">
-            <span className="vacancy-page__label">Локация</span>
-            <p>asdfasdfasdfa</p>
-          </div>
-          <div className="vacancy-page__field">
-            <span className="vacancy-page__label">Дата публикации</span>
-            <p>dfadsfasdf</p>
-          </div>
-        </div>
-        <section className="vacancy-page__description">
-          <h2>Описание вакансии</h2>
-          <p>asdfasdfasdfa</p>
-        </section>
-        <section className="vacancy-page__company">
-          <h2>Компания</h2>
-          <CompanyCard company={company} />
-        </section>
-      </section>
+      <Suspense fallback={<VacancyInfoSkeleton />}>
+        <VacancyInfo {...data} />
+      </Suspense>
     </main>
   );
 };

@@ -8,9 +8,11 @@ import env from '@/config/env.js';
 import generateAccessToken from '@/config/jwt.js';
 import pool from '@/config/postgres.js';
 
+import db from '../helpers/db.js';
+
 describe('Auth', () => {
   beforeEach(async () => {
-    await pool.query('TRUNCATE TABLE users RESTART IDENTITY CASCADE');
+    await db.reset()
   });
 
   it('Проверка что попытке входа сервер возвращает корректный ответ', async () => {
@@ -24,7 +26,7 @@ describe('Auth', () => {
       password: '12345fasdfaA!sadf',
     });
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
     expect(typeof response.body.data.token).toBe('string');
   });
@@ -66,7 +68,7 @@ describe('Auth', () => {
 
     const response = await request(app).get('/auth/me').set('Authorization', `Bearer ${token}`);
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(200);
     expect(response.body).toEqual({
       success: true,
       data: {

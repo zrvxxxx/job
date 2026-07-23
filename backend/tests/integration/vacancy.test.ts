@@ -5,33 +5,36 @@ import app from '@/app.js';
 import generateAccessToken from '@/config/jwt.js';
 import pool from '@/config/postgres.js';
 
+import db from '../helpers/db.js';
+
 describe('Vacancy', () => {
   beforeEach(async () => {
-    await pool.query('TRUNCATE TABLE users, companies, vacancies RESTART IDENTITY CASCADE');
+    await db.reset()
+    await db.createOneHundredVacancies()
   });
 
   it('Проверка что сервер отдаёт корректные данные при корректном запросе', async () => {
     const response = await request(app).get('/vacancies').query({ limit: 40, offset: 20 });
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
-    expect(response.body.data.vacancies.length).toBe(40);
+    expect(response.body.data.length).toBe(40);
   });
 
   it('Проверка что сервер отдаёт корректные результаты при пустом запросе', async () => {
     const response = await request(app).get('/vacancies').query({});
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
-    expect(response.body.data.vacancies.length).toBe(20);
+    expect(response.body.data.length).toBe(20);
   });
 
   it('Проверка что сервер отдаёт корректные результаты при запросе только с одним параметром', async () => {
     const response = await request(app).get('/vacancies').query({ limit: 30 });
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
-    expect(response.body.data.vacancies.length).toBe(30);
+    expect(response.body.data.length).toBe(30);
   });
 
   it('Проверка что сервер отдаёт ошибку при буквах в параметрах', async () => {
@@ -80,17 +83,17 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
 
     expect(createVacancyResponse.status).toBe(201)
     expect(createVacancyResponse.body.success).toBe(true)
-    expect(createVacancyResponse.body.data.vacancy.title).toBe('Frontend Developer')
-    expect(createVacancyResponse.body.data.vacancy.salary).toBe('3000')
-    expect(createVacancyResponse.body.data.vacancy.location).toBe('Riga')
-    expect(createVacancyResponse.body.data.vacancy.description).toBe('React developer')
-    expect(createVacancyResponse.body.data.vacancy.company_id).toBe(registerCompanyResponse.body.data.company.id)
-    expect(createVacancyResponse.body.data.vacancy.creator_id).toBe(user.id)
+    expect(createVacancyResponse.body.data.title).toBe('Frontend Developer')
+    expect(createVacancyResponse.body.data.salary).toBe('3000')
+    expect(createVacancyResponse.body.data.location).toBe('Riga')
+    expect(createVacancyResponse.body.data.description).toBe('React developer')
+    expect(createVacancyResponse.body.data.company_id).toBe(registerCompanyResponse.body.data.id)
+    expect(createVacancyResponse.body.data.creator_id).toBe(user.id)
   })
   
   it('Проверка что при попытке создать существующую вакансию возвращается корректная ошибка', async () => {
@@ -125,7 +128,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
 
     expect(createVacancyResponseFirst.status).toBe(201)
@@ -139,7 +142,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
     
     expect(createVacancyResponseSecond.status).toBe(409)
@@ -177,7 +180,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
 
     expect(createVacancyResponse.status).toBe(401)
@@ -255,7 +258,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
 
     const getMyVacanciesResponse = await request(app)
@@ -264,7 +267,7 @@ describe('Vacancy', () => {
 
     expect(getMyVacanciesResponse.status).toBe(200)
     expect(getMyVacanciesResponse.body.success).toBe(true)
-    expect(getMyVacanciesResponse.body.data.vacancies.length).toBe(1)
+    expect(getMyVacanciesResponse.body.data.length).toBe(1)
   })
   
   it('Проверка что при неккоректных данных возвращается ошибка', async () => {
@@ -299,7 +302,7 @@ describe('Vacancy', () => {
         salary: '3000',
         location: 'Riga',
         description: 'React developer',
-        companyId: registerCompanyResponse.body.data.company.id,
+        companyId: registerCompanyResponse.body.data.id,
       });
 
     const getMyVacanciesResponse = await request(app)
