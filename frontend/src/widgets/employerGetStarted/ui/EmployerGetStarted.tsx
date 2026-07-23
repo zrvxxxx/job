@@ -1,4 +1,4 @@
-import './styles.scss'
+import './styles.scss';
 
 const EmployerGetStarted = () => {
   return (
@@ -22,8 +22,7 @@ const EmployerGetStarted = () => {
           <div>
             <h2>Создайте компанию</h2>
             <p>
-              Добавьте информацию о своей компании. Она будет отображаться на страницах
-              вакансий.
+              Добавьте информацию о своей компании. Она будет отображаться на страницах вакансий.
             </p>
           </div>
         </div>
@@ -39,7 +38,7 @@ const EmployerGetStarted = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default EmployerGetStarted
+export default EmployerGetStarted;

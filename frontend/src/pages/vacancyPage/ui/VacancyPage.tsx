@@ -6,13 +6,13 @@ import VacancyInfoSkeleton from '@/widgets/vacancyInfo/ui/VacancyInfoSkeleton';
 
 import './styles.scss';
 
-const VacancyInfo = lazy(() => import('@/widgets/vacancyInfo/ui/VacancyInfo'))
+const VacancyInfo = lazy(() => import('@/widgets/vacancyInfo/ui/VacancyInfo'));
 
 const VacancyPage = () => {
-  const { id } = useParams()
-  
-  const { data } = useVacancyQuery(id)
-  
+  const { id } = useParams();
+
+  const { data } = useVacancyQuery(id);
+
   useEffect(() => {
     document.documentElement.classList.add('no-scroll');
 
@@ -20,13 +20,13 @@ const VacancyPage = () => {
       document.documentElement.classList.remove('no-scroll');
     };
   }, []);
-  
+
   if (!data || !data?.company) {
-    return null
+    return null;
   }
 
   return (
-    <main className='vacancy-page__main'>
+    <main className="vacancy-page__main">
       <Suspense fallback={<VacancyInfoSkeleton />}>
         <VacancyInfo {...data} />
       </Suspense>

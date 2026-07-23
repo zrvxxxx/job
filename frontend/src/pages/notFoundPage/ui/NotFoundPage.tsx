@@ -1,6 +1,6 @@
 import NotFound from '@/widgets/notFound';
 
-import './styles.scss'
+import './styles.scss';
 
 const NotFoundPage = () => {
   return (

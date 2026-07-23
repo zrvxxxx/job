@@ -12,15 +12,15 @@ import './styles.scss';
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
 
 const EmployerVacanciesList = () => {
-  const navigate = useNavigate()
-  
+  const navigate = useNavigate();
+
   const token = tokenStorage.get();
 
   const vacanciesQuery = useMyVacanciesQuery(token as string);
-  
+
   const onClick = () => {
-    navigate('/vacancy/create')
-  }
+    navigate('/vacancy/create');
+  };
 
   const renderVacancies = () => {
     return vacanciesQuery.data?.map((vacancy: VacancyWithCompanyName) => {

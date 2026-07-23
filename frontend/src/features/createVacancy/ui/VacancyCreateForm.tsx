@@ -15,10 +15,10 @@ import {
 import './styles.scss';
 
 const VacancyCreateForm = () => {
-  const token = tokenStorage.get()
-  
-  const myCompaniesQuery = useMyCompanyQuery(token)
-  
+  const token = tokenStorage.get();
+
+  const myCompaniesQuery = useMyCompanyQuery(token);
+
   const {
     register,
     handleSubmit,
@@ -32,9 +32,9 @@ const VacancyCreateForm = () => {
 
   const renderMyCompanies = () => {
     return myCompaniesQuery.data?.map((company: Company) => {
-      return <option value={company.id}>{company.name}</option>
+      return <option value={company.id}>{company.name}</option>;
     });
-  }
+  };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} action="" className="vacancy-create-form">
