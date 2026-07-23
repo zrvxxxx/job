@@ -17,7 +17,7 @@ const vacancyAPI = {
   async getWithCompany(vacancyId: string) {
     const response = await fetch(`/api/vacancies/${vacancyId}`);
     return await response.json();
-  }
+  },
 };
 
 export default vacancyAPI;

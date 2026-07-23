@@ -1,19 +1,12 @@
-import CompanyCard from '@/entities/company'
+import CompanyCard from '@/entities/company';
 
-import type { VacancyInfoProps } from '../model/types'
+import type { VacancyInfoProps } from '../model/types';
 
-import './styles.scss'
+import './styles.scss';
 
 const VacancyInfo = (props: VacancyInfoProps) => {
-  const {
-    title,
-    salary,
-    location,
-    description,
-    created_at,
-    company,
-  } = props
-  
+  const { title, salary, location, description, created_at, company } = props;
+
   return (
     <section className="vacancy-info">
       <header className="vacancy-info__header">
@@ -42,7 +35,7 @@ const VacancyInfo = (props: VacancyInfoProps) => {
         <CompanyCard company={company} />
       </section>
     </section>
-  )
-}
+  );
+};
 
-export default VacancyInfo
+export default VacancyInfo;

@@ -17,7 +17,7 @@ const EmployerCompaniesList = () => {
   const token = tokenStorage.get();
 
   const companiesQuery = useMyCompanyQuery(token as string);
-  
+
   const onClick = () => {
     navigate('/company/register');
   };

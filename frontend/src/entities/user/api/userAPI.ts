@@ -1,5 +1,5 @@
-import type { LoginCredentials } from "@/features/loginUser/model/types";
-import type { UserRegister } from "@/features/registerUser/model/types";
+import type { LoginCredentials } from '@/features/loginUser/model/types';
+import type { UserRegister } from '@/features/registerUser/model/types';
 
 const userAPI = {
   async register(registerData: UserRegister) {
@@ -12,7 +12,7 @@ const userAPI = {
     });
     return await response.json();
   },
-  
+
   async login(loginCredentials: LoginCredentials) {
     const response = await fetch('/api/auth', {
       method: 'POST',
@@ -23,7 +23,7 @@ const userAPI = {
     });
     return await response.json();
   },
-  
+
   async getMe(token: string) {
     const response = await fetch('/api/auth/me', {
       method: 'GET',

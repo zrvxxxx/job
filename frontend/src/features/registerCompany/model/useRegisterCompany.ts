@@ -12,12 +12,9 @@ const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
 
   const mutation = useMutation({
     mutationFn: async (companyName: string) => {
-      const token = tokenStorage.get()
-      
-      const response = await companyAPI.register(
-        { name: companyName },
-        token,
-      );
+      const token = tokenStorage.get();
+
+      const response = await companyAPI.register({ name: companyName }, token);
       if (!response.success) {
         throw new Error();
       }

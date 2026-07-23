@@ -1,17 +1,17 @@
-import { QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
-import { describe, expect, it, vi } from 'vitest'
+import { QueryClientProvider } from '@tanstack/react-query';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it, vi } from 'vitest';
 
-import { queryClient } from '@/app/queryClient'
+import { queryClient } from '@/app/queryClient';
 
-import VacancyInfo from "./VacancyInfo"
+import VacancyInfo from './VacancyInfo';
 
 vi.mock('@/entities/company', () => ({
   default: ({ company }: { company: { name: string } }) => (
     <div data-testid="company-card">{company.name}</div>
   ),
-}))
+}));
 
 describe('VacancyInfo', () => {
   const props = {
@@ -25,9 +25,9 @@ describe('VacancyInfo', () => {
       id: '12345',
       name: 'OpenAI',
       created_at: '18:00',
-      owner_user_id: '123'
+      owner_user_id: '123',
     },
-  }
+  };
 
   beforeEach(() => {
     render(
@@ -36,29 +36,27 @@ describe('VacancyInfo', () => {
           <VacancyInfo {...props} />
         </QueryClientProvider>
       </MemoryRouter>,
-    )
-  })
-  
+    );
+  });
+
   it('Проверка отображения названия вакансии', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
         name: 'Frontend Developer',
       }),
-    ).toBeInTheDocument()
-  })
+    ).toBeInTheDocument();
+  });
 
   it('Проверка отображения информации о вакансии', () => {
-    expect(screen.getByText('$5000')).toBeInTheDocument()
-    expect(screen.getByText('Vilnius')).toBeInTheDocument()
-    expect(screen.getByText('2026-07-22')).toBeInTheDocument()
-  })
+    expect(screen.getByText('$5000')).toBeInTheDocument();
+    expect(screen.getByText('Vilnius')).toBeInTheDocument();
+    expect(screen.getByText('2026-07-22')).toBeInTheDocument();
+  });
 
   it('Проверка отображения описания вакансии', () => {
-    expect(
-      screen.getByText('React and TypeScript development'),
-    ).toBeInTheDocument()
-  })
+    expect(screen.getByText('React and TypeScript development')).toBeInTheDocument();
+  });
 
   it('Проверка отображения заголовков секций', () => {
     expect(
@@ -66,18 +64,18 @@ describe('VacancyInfo', () => {
         level: 2,
         name: 'Описание вакансии',
       }),
-    ).toBeInTheDocument()
+    ).toBeInTheDocument();
 
     expect(
       screen.getByRole('heading', {
         level: 2,
         name: 'Компания',
       }),
-    ).toBeInTheDocument()
-  })
+    ).toBeInTheDocument();
+  });
 
   it('Проверка отображения карточки компании', () => {
-    expect(screen.getByTestId('company-card')).toBeInTheDocument()
-    expect(screen.getByText('OpenAI')).toBeInTheDocument()
-  })
-})
+    expect(screen.getByTestId('company-card')).toBeInTheDocument();
+    expect(screen.getByText('OpenAI')).toBeInTheDocument();
+  });
+});

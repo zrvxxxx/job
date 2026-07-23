@@ -7,7 +7,7 @@ import './styles.scss';
 const VacancyCard = ({ vacancy }: { vacancy: VacancyWithCompanyName }) => {
   const { id, title, salary, location, company_name } = vacancy;
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const editedTitle = title[0].toUpperCase() + title.slice(1);
   const editedLocation = location[0].toUpperCase() + location.slice(1);
@@ -22,10 +22,9 @@ const VacancyCard = ({ vacancy }: { vacancy: VacancyWithCompanyName }) => {
         <div className="vacancy-card__salary">{salary}</div>
       </div>
       <div className="vacancy-card__location">{editedLocation}</div>
-      <button
-        onClick={() => navigate(`/vacancy/${id}`)}
-        className="vacancy-card__button"
-      >Подробнее</button>
+      <button onClick={() => navigate(`/vacancy/${id}`)} className="vacancy-card__button">
+        Подробнее
+      </button>
     </article>
   );
 };
