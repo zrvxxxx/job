@@ -81,6 +81,13 @@ const router = createBrowserRouter([
           },
         ],
       },
+      {
+        path: '*', 
+        async lazy() {
+          const { default: NotFoundPage } = await import('@/pages/notFoundPage');
+          return { Component: NotFoundPage };
+        },
+      }
     ],
   },
 ]);
