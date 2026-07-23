@@ -2,10 +2,9 @@ import { useMutation } from '@tanstack/react-query';
 import type { UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
+import userAPI from '@/entities/user/api/userAPI';
 import useUserStore from '@/entities/user/model/useUserStore';
 import tokenStorage from '@/shared/lib/tokenStorage';
-
-import loginUserAPI from '../api/loginUserAPI';
 
 import type { LoginCredentials } from './types';
 import type { UserLoginForm } from './UserLoginFormSchema';
@@ -15,7 +14,7 @@ const useUserLogin = (setError: UseFormSetError<UserLoginForm>) => {
 
   const mutation = useMutation({
     mutationFn: async (loginCredentials: LoginCredentials) => {
-      const response = await loginUserAPI.login(loginCredentials);
+      const response = await userAPI.login(loginCredentials);
       if (!response.success) {
         throw new Error();
       }
