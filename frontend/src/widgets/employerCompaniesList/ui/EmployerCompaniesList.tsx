@@ -17,6 +17,10 @@ const EmployerCompaniesList = () => {
   const token = tokenStorage.get();
 
   const companiesQuery = useMyCompanyQuery(token as string);
+  
+  const onClick = () => {
+    navigate('/company/register');
+  };
 
   const renderCompanies = () => {
     return companiesQuery.data?.map((company: Company) => {
@@ -26,10 +30,6 @@ const EmployerCompaniesList = () => {
         </Suspense>
       );
     });
-  };
-
-  const onClick = () => {
-    navigate('/company/register');
   };
 
   return (
