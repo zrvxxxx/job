@@ -1,5 +1,15 @@
-const NotFoundPage = () => {
-  return <>not found</>
-}
+import './styles.scss'
 
-export default NotFoundPage
+const NotFoundPage = () => {
+  return (
+    <main className="not-found-page__main">
+      <section className="not-found">
+        <span>4</span>
+        <span>0</span>
+        <span>4</span>
+      </section>
+    </main>
+  );
+};
+
+export default NotFoundPage;
