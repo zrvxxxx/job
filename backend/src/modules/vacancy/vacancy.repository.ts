@@ -2,17 +2,17 @@ import type { Pool } from 'pg';
 
 import type { Vacancy } from '@/types/db.js';
 
-import type { VacancyOptions } from './vacancy.types.js';
+import type { CreateVacancy } from './dto/vacancy-create.dto.js';
 
 class VacancyRepository {
   constructor(private readonly pool: Pool) {}
 
-  async create(dataForCreationVacancy: VacancyOptions): Promise<Vacancy> {
+  async create(dataForCreationVacancy: CreateVacancy): Promise<Vacancy> {
     const query = `
       INSERT INTO vacancies
-        (title, salary, location, description, company_id, creator_id)
+        (title, salary, location, description, company_id)
       VALUES
-        ($1, $2, $3, $4, $5, $6)
+        ($1, $2, $3, $4, $5)
       RETURNING *;
     `;
     const { rows } = await this.pool.query(query, [...Object.values(dataForCreationVacancy)]);
@@ -59,13 +59,13 @@ class VacancyRepository {
       FROM vacancies
       JOIN companies
         ON vacancies.company_id = companies.id
-      WHERE vacancies.creator_id = $1
+      WHERE companies.owner_user_id = $1
     `;
     const { rows } = await this.pool.query(query, [userId]);
     return rows;
   }
 
-  async existsByOptions(options: VacancyOptions): Promise<boolean> {
+  async existsByOptions(options: CreateVacancy): Promise<boolean> {
     const query = `
         SELECT EXISTS (
             SELECT 1
@@ -75,7 +75,6 @@ class VacancyRepository {
               AND location = $3
               AND description = $4
               AND company_id = $5
-              AND creator_id = $6
         )
     `;
     const { rows } = await this.pool.query(query, [...Object.values(options)]);

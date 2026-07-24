@@ -28,10 +28,7 @@ class VacancyController {
   async create(req: AuthenticatedRequest, res: Response) {
     const vacancyData = VacancyCreateDto(req.body);
 
-    const vacancy = await this.vacancyService.create({
-      ...vacancyData,
-      creatorId: req.user.userId,
-    });
+    const vacancy = await this.vacancyService.create(vacancyData);
 
     res.status(201).json({
       success: true,

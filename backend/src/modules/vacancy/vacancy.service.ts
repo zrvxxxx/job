@@ -1,13 +1,13 @@
 import ConflictError from '@/errors/ConflictError.js';
 
+import type { CreateVacancy } from './dto/vacancy-create.dto.js';
 import type { VacancyGet } from './dto/vacancy-get.dto.js';
 import type VacancyRepository from './vacancy.repository.js';
-import type { VacancyOptions } from './vacancy.types.js';
 
 class VacancyService {
   constructor(private readonly vacancyRepository: VacancyRepository) {}
 
-  async create(vacancyOptions: VacancyOptions) {
+  async create(vacancyOptions: CreateVacancy) {
     const isVacancyExists = await this.vacancyRepository.existsByOptions(vacancyOptions);
     if (isVacancyExists) {
       throw new ConflictError('у вас уже существует такая вакансия');

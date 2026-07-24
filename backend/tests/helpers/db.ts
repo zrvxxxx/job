@@ -48,7 +48,7 @@ const db = {
   },
 
   async createOneHundredVacancies() {
-    const { user, company } = await this.createCompany()
+    const { company } = await this.createCompany()
     
     await pool.query(`
       INSERT INTO vacancies (
@@ -56,18 +56,16 @@ const db = {
         salary,
         location,
         description,
-        company_id,
-        creator_id
+        company_id
       )
       SELECT
         'Frontend Developer #' || gs,
         (3000 + gs * 10)::text || '$',
         'Stockholm',
         'Описание вакансии №' || gs,
-        $1,
-        $2
+        $1
       FROM generate_series(1, 100) AS gs;
-    `, [company.id, user.id],
+    `, [company.id],
     );
   },
 };

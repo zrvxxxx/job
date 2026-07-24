@@ -93,7 +93,6 @@ describe('Vacancy', () => {
     expect(createVacancyResponse.body.data.location).toBe('Riga')
     expect(createVacancyResponse.body.data.description).toBe('React developer')
     expect(createVacancyResponse.body.data.company_id).toBe(registerCompanyResponse.body.data.id)
-    expect(createVacancyResponse.body.data.creator_id).toBe(user.id)
   })
   
   it('Проверка что при попытке создать существующую вакансию возвращается корректная ошибка', async () => {
