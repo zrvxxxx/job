@@ -39,23 +39,30 @@ const router = createBrowserRouter([
               return { Component: CompanyRegisterPage };
             },
           },
+          {
+            path: ':id',
+            async lazy() {
+              const { default: companyPage } = await import('@/pages/companyPage');
+              return { Component: companyPage };
+            },
+          }
         ],
       },
       {
         path: 'vacancy',
         children: [
           {
-            path: ':id',
-            async lazy() {
-              const { default: VacancyPage } = await import('@/pages/vacancyPage');
-              return { Component: VacancyPage };
-            },
-          },
-          {
             path: 'create',
             async lazy() {
               const { default: VacancyCreatePage } = await import('@/pages/vacancyCreatePage');
               return { Component: VacancyCreatePage };
+            },
+          },
+          {
+            path: ':id',
+            async lazy() {
+              const { default: VacancyPage } = await import('@/pages/vacancyPage');
+              return { Component: VacancyPage };
             },
           },
         ],
