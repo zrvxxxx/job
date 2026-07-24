@@ -9,6 +9,7 @@ export interface User {
 export interface Company {
   id: string;
   name: string;
+  description: string;
   owner_user_id: string;
   created_at: string;
 }

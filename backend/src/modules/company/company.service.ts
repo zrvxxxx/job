@@ -8,6 +8,18 @@ class CompanyService {
     return await this.companyRepository.create(registerData);
   }
 
+  async get(companyId: string) {
+    const company = await this.companyRepository.get(companyId);
+
+    return {
+      id: company.id,
+      name: company.name,
+      description: company.description,
+      ownerUserId: company.owner_user_id,
+      createdAt: company.created_at,
+    };
+  }
+
   async getMine(userId: string) {
     return await this.companyRepository.getAllByUserId(userId);
   }

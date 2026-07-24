@@ -3,3 +3,7 @@ export interface CreateCompanyData {
   description: string;
   ownerUserId: string;
 }
+
+export interface GetRequest {
+  id?: string
+}

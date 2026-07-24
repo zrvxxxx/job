@@ -13,6 +13,11 @@ const companyAPI = {
     return await response.json();
   },
 
+  async get(companyId: string) {
+    const response = await fetch(`/api/companies/${companyId}`)
+    return await response.json()
+  }, 
+
   async getMy(token: string) {
     const response = await fetch('/api/companies/my', {
       method: 'GET',

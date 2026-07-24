@@ -1,10 +1,12 @@
-import { Router, type Response } from 'express';
+import { Router, type Response, type Request } from 'express';
 
 import authenticate from '@/middlewares/authenticate.js';
 import type { AuthenticatedRequest } from '@/types/express.js';
 import asyncHandler from '@/utills/asyncHandler.js';
 
 import type CompanyService from './company.service.js';
+import type { GetRequest } from './company.types.js';
+import { getCompanyDto } from './dto/company-get.dto.js';
 import { companyRegisterDto } from './dto/company-register.dto.js';
 
 class CompanyController {
@@ -16,6 +18,7 @@ class CompanyController {
 
   private initRoutes() {
     this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)));
+    this.router.get('/:id', asyncHandler(this.get.bind(this)))
     this.router.post('/', authenticate, asyncHandler(this.register.bind(this)));
   }
 
@@ -30,6 +33,17 @@ class CompanyController {
     });
 
     res.status(201).json({
+      success: true,
+      data: company,
+    });
+  }
+
+  async get(req: Request<GetRequest>, res: Response) {
+    const id = getCompanyDto(req.params).id
+
+    const company = await this.companyService.get(id)
+    
+    res.status(200).json({
       success: true,
       data: company,
     });

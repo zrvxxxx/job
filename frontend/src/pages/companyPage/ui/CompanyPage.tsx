@@ -1,15 +1,35 @@
+import { useEffect } from "react";
+import { useParams } from "react-router";
+
+import useCompany from "@/entities/company/model/useCompany";
 import Container from "@/shared/ui/container";
 
 import './styles.scss'
 
 const CompanyPage = () => {
+  const { id } = useParams()
+
+  const { data } = useCompany(id)
+  
+  useEffect(() => {
+    document.documentElement.classList.add('no-scroll');
+
+    return () => {
+      document.documentElement.classList.remove('no-scroll');
+    };
+  }, []);
+  
+  if (!data) {
+    return null;
+  }
+  
   return (
     <Container>
       <div className="company-page">
         <section className="company-page__header">
           <div className="company-page__info">
             <h1 className="company-page__title">
-              Google
+              {data.name}
             </h1>
           </div>
         </section>
@@ -26,9 +46,7 @@ const CompanyPage = () => {
             О компании
           </h2>
           <p className="company-page__description">
-            Google — международная технологическая компания,
-            специализирующаяся на интернет-сервисах, облачных
-            вычислениях и разработке программного обеспечения.
+            {data.description}
           </p>
         </section>
       </div>
