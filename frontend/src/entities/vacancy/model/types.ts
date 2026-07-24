@@ -5,7 +5,7 @@ export type Vacancy = {
   salary: string;
   location: string;
   description?: string;
-  created_at?: string;
+  createdAt?: string;
 };
 
 export type VacancyWithCompanyName = {
@@ -14,6 +14,6 @@ export type VacancyWithCompanyName = {
   salary: string;
   location: string;
   description?: string;
-  created_at?: string;
-  company_name: string;
+  createdAt?: string;
+  companyName: string;
 };

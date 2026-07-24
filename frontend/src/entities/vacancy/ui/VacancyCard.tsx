@@ -5,7 +5,7 @@ import type { VacancyWithCompanyName } from '../model/types';
 import './styles.scss';
 
 const VacancyCard = ({ vacancy }: { vacancy: VacancyWithCompanyName }) => {
-  const { id, title, salary, location, company_name } = vacancy;
+  const { id, title, salary, location, companyName } = vacancy;
 
   const navigate = useNavigate();
 
@@ -17,7 +17,7 @@ const VacancyCard = ({ vacancy }: { vacancy: VacancyWithCompanyName }) => {
       <div className="vacancy-card__header">
         <div className="vacancy-card__info">
           <h2 className="vacancy-card__title">{editedTitle}</h2>
-          <p className="vacancy-card__company">{company_name}</p>
+          <p className="vacancy-card__company">{companyName}</p>
         </div>
         <div className="vacancy-card__salary">{salary}</div>
       </div>

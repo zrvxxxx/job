@@ -17,11 +17,35 @@ class VacancyService {
   }
 
   async get(options: VacancyGet) {
-    return await this.vacancyRepository.get(options);
+    const vacanciesAndCompanyNames = await this.vacancyRepository.get(options);
+
+    return vacanciesAndCompanyNames.map(object => {
+      return {
+        id: object.id,
+        title: object.title,
+        salary: object.salary,
+        location: object.location,
+        description: object.description,
+        createdAt: object.created_at,
+        companyName: object.company_name,
+      }
+    })
   }
 
   async getMine(userId: string) {
-    return await this.vacancyRepository.getAllByUserId(userId);
+    const vacanciesAndCompanyNames = await this.vacancyRepository.getAllByUserId(userId);
+    
+    return vacanciesAndCompanyNames.map(object => {
+      return {
+        id: object.id,
+        title: object.title,
+        salary: object.salary,
+        location: object.location,
+        description: object.description,
+        createdAt: object.created_at,
+        companyName: object.company_name,
+      }
+    })
   }
 
   async getWithCompany(vacancyId: string) {

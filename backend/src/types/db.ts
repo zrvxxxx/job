@@ -20,6 +20,5 @@ export type Vacancy = {
   salary: string;
   location: string;
   description: string;
-  creator_id: string;
   created_at: string;
 };

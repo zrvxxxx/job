@@ -19,7 +19,7 @@ class VacancyRepository {
     return rows[0];
   }
 
-  async get({ limit = 20, offset = 0 } = {}): Promise<Vacancy[]> {
+  async get({ limit = 20, offset = 0 } = {}): Promise<(Vacancy & { company_name: string })[]> {
     const query = `
       SELECT
         vacancies.*,
