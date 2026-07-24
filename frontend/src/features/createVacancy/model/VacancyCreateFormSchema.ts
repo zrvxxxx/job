@@ -9,7 +9,7 @@ export const VacancyCreateFormSchema = z.object({
   salary: z
     .string()
     .trim()
-    .min(1, 'Введите оклад')
+    .min(3, 'Введите оклад, не менее трёх символов')
     .max(255, 'Оклад не должен превышать 255 символов'),
   companyId: z.string().trim().min(1, 'Выберите компанию'),
   location: z
