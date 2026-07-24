@@ -1,0 +1,59 @@
+.company-page {
+  @include m.flex-column($gap: m.rem(20));
+
+  &__header {
+    padding: m.rem(24);
+    border: v.$main-block-border;
+    border-radius: m.rem(12);
+    
+    @include m.flex-between($gap: m.rem(24));
+  }
+
+  &__title {
+    font-size: m.rem(36);
+    overflow-wrap: anywhere;
+  }
+
+  &__navigation {
+    display: flex;
+    gap: m.rem(12);
+  }
+
+  &__button {
+    padding: m.rem(10) m.rem(18);
+  
+    border: v.$button-border;
+    border-radius: m.rem(8);
+  
+    background-color: transparent;
+  
+    cursor: pointer;
+  
+    @include m.transition(background-color);
+
+    &:hover {
+      background-color: v.$button-color;
+    }
+
+    &_active {
+      background-color: v.$button-color;
+    }
+  }
+  
+  &__content {
+    @include m.flex-column($gap: m.rem(16));
+  
+    padding: m.rem(24);
+  
+    border: v.$main-block-border;
+    border-radius: m.rem(12);
+  }
+  
+  &__content-title {
+    font-size: m.rem(24);
+  }
+  
+  &__description {
+    line-height: 1.6;
+  }
+}
