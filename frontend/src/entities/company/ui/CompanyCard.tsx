@@ -1,9 +1,11 @@
+import { Link } from 'react-router';
+
 import type { Company } from '../model/types';
 
 import './styles.scss';
 
 const CompanyCard = ({ company }: { company: Company }) => {
-  const { name, created_at } = company;
+  const { id, name, created_at } = company;
 
   return (
     <article className="company-card">
@@ -14,7 +16,7 @@ const CompanyCard = ({ company }: { company: Company }) => {
         </p>
       </div>
       <div className="company-card__actions">
-        <button className="secondary-button">Подробнее</button>
+        <Link to={`/company/${id}`} className="secondary-button">Подробнее</Link>
       </div>
     </article>
   );
