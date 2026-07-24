@@ -1,7 +1,7 @@
-import type { CompanyRegister } from '@/features/registerCompany/model/types';
+import type { CompanyRegisterForm } from '@/features/registerCompany/model/CompanyRegisterFormSchema';
 
 const companyAPI = {
-  async register(registerData: CompanyRegister, token: string) {
+  async register(registerData: CompanyRegisterForm, token: string) {
     const response = await fetch('/api/companies', {
       method: 'POST',
       headers: {

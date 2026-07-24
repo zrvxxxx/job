@@ -7,9 +7,9 @@ import type { CreateCompanyData } from './company.types.js';
 class CompanyRepository {
   constructor(private readonly pool: Pool) {}
 
-  async create({ name, ownerUserId }: CreateCompanyData): Promise<Company> {
-    const query = 'INSERT INTO companies (name, owner_user_id) VALUES ($1, $2) RETURNING *';
-    const { rows } = await this.pool.query(query, [name, ownerUserId]);
+  async create({ name, description, ownerUserId }: CreateCompanyData): Promise<Company> {
+    const query = 'INSERT INTO companies (name, description, owner_user_id) VALUES ($1, $2, $3) RETURNING *';
+    const { rows } = await this.pool.query(query, [name, description, ownerUserId]);
     return rows[0];
   }
 

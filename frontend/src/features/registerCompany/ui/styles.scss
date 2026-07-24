@@ -16,6 +16,13 @@
       border: v.$input-border;
       border-radius: 6px;
     }
+
+    & textarea {
+      max-height: 420px;
+      min-height: 140px;
+      border: v.$input-border;
+      border-radius: 6px;
+    }
   }
 
   &__button {
