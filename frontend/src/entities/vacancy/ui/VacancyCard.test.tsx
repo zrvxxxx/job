@@ -13,7 +13,7 @@ describe('VacancyCard', () => {
     title: 'frontend',
     salary: '5 рублей',
     location: 'германия',
-    company_name: 'google',
+    companyName: 'google',
   };
 
   beforeEach(() => {

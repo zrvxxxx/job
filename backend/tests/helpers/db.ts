@@ -30,10 +30,12 @@ const db = {
       `
       INSERT INTO companies (
         name,
+        description,
         owner_user_id
       )
       VALUES (
         'Test Company',
+        'description',
         $1
       )
       RETURNING *;

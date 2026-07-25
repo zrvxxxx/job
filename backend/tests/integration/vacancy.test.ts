@@ -73,6 +73,7 @@ describe('Vacancy', () => {
       .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'bobik',
+        description: 'asdfsdfdf'
       });
 
     const createVacancyResponse = await request(app)
@@ -117,6 +118,7 @@ describe('Vacancy', () => {
       .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'bobik',
+        description: 'asdfsdfdf'
       });
 
     const createVacancyResponseFirst = await request(app)
@@ -170,6 +172,7 @@ describe('Vacancy', () => {
       .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'bobik',
+        description: 'asdfsdfdf'
       });
 
     const createVacancyResponse = await request(app)
@@ -208,6 +211,7 @@ describe('Vacancy', () => {
       .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'bobik',
+        description: 'asdfsdfdf'
       });
 
     const createVacancyResponse = await request(app)
@@ -247,6 +251,7 @@ describe('Vacancy', () => {
       .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'bobik',
+        description: 'asdfsdfdf'
       });
 
     await request(app)
@@ -291,6 +296,7 @@ describe('Vacancy', () => {
       .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'bobik',
+        description: 'asdfsdfdf'
       });
 
     await request(app)
