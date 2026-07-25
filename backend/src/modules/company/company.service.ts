@@ -21,7 +21,17 @@ class CompanyService {
   }
 
   async getMine(userId: string) {
-    return await this.companyRepository.getAllByUserId(userId);
+    const companies = await this.companyRepository.getAllByUserId(userId);
+
+    return companies.map(company => {
+      return {
+        id: company.id,
+        name: company.name,
+        description: company.description,
+        ownerUserId: company.owner_user_id,
+        createdAt: company.created_at,
+      }
+    })
   }
 }
 
