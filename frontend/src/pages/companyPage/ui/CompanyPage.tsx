@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 
 import useCompany from "@/entities/company/model/useCompany";
+import VacancyCard from "@/entities/vacancy";
 import Container from "@/shared/ui/container";
 
 import './styles.scss'
@@ -10,6 +11,8 @@ const CompanyPage = () => {
   const { id } = useParams()
 
   const { data } = useCompany(id)
+
+  const [mode, setMode] = useState<'about' | 'vacancies'>('about')
   
   useEffect(() => {
     document.documentElement.classList.add('no-scroll');
@@ -18,6 +21,24 @@ const CompanyPage = () => {
       document.documentElement.classList.remove('no-scroll');
     };
   }, []);
+
+  const renderContent = () => {
+    if (mode === 'about') {
+      return (
+        <p className="company-page__description">{data.description}</p>
+      )
+    }
+
+    return renderVacancies()
+  }
+
+  const renderVacancies = () => {
+    return data.vacancies.map(vacancy => {
+      return (
+        <VacancyCard vacancy={vacancy} />
+      )
+    })
+  }
   
   if (!data) {
     return null;
@@ -34,20 +55,24 @@ const CompanyPage = () => {
           </div>
         </section>
         <section className="company-page__navigation">
-          <button className="company-page__button company-page__button_active">
+          <button
+            onClick={() => setMode('about')}
+            className={`company-page__button ${mode === 'about' ? 'company-page__button_active' : ''}`}
+          >
             О компании
           </button>
-          <button className="company-page__button">
+          <button
+            onClick={() => setMode('vacancies')}
+            className={`company-page__button ${mode !== 'about' ? 'company-page__button_active' : ''}`}
+          >
             Вакансии
           </button>
         </section>
         <section className="company-page__content">
           <h2 className="company-page__content-title">
-            О компании
+            {mode === 'about' ? 'О компании' : 'Вакансии'}
           </h2>
-          <p className="company-page__description">
-            {data.description}
-          </p>
+          {renderContent()}
         </section>
       </div>
     </Container>
