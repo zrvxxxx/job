@@ -27,7 +27,7 @@ describe('VacancyCard', () => {
   });
 
   it('Проверка что карточка отображает все требуемые от неё данные корректно', () => {
-    expect(screen.getByText('Frontend')).toBeVisible();
+    expect(screen.getByText('frontend')).toBeVisible();
     expect(screen.getByText('google')).toBeVisible();
     expect(screen.getByText('5 рублей')).toBeVisible();
     expect(screen.getByText('Германия')).toBeVisible();

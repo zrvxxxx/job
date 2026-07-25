@@ -20,12 +20,13 @@ describe('VacancyInfo', () => {
     salary: '$5000',
     location: 'Vilnius',
     description: 'React and TypeScript development',
-    created_at: '2026-07-22',
+    createdAt: '2026-07-22',
     company: {
       id: '12345',
       name: 'OpenAI',
-      created_at: '18:00',
-      owner_user_id: '123',
+      description: 'asjdfasf',
+      createdAt: '18:00',
+      ownerUserId: '123',
     },
   };
 
@@ -51,7 +52,7 @@ describe('VacancyInfo', () => {
   it('Проверка отображения информации о вакансии', () => {
     expect(screen.getByText('$5000')).toBeInTheDocument();
     expect(screen.getByText('Vilnius')).toBeInTheDocument();
-    expect(screen.getByText('2026-07-22')).toBeInTheDocument();
+    expect(screen.getByText('22.07.2026')).toBeInTheDocument();
   });
 
   it('Проверка отображения описания вакансии', () => {
