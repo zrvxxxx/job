@@ -23,7 +23,7 @@ const VacancyInfo = (props: VacancyInfoProps) => {
         </div>
         <div className="vacancy-info__field">
           <span className="vacancy-info__label">Дата публикации</span>
-          <p>{createdAt}</p>
+          <p>{new Date(createdAt).toLocaleDateString('ru-RU')}</p>
         </div>
       </div>
       <section className="vacancy-info__description">
