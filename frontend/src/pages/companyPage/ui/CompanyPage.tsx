@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useParams } from "react-router";
 
 import useCompany from "@/entities/company/model/useCompany";
-import VacancyCard from "@/entities/vacancy";
+import VacancyCardSkeleton from "@/entities/vacancy/ui/VacancyCardSkeleton";
 import Container from "@/shared/ui/container";
 
 import './styles.scss'
+
+const VacancyCard = lazy(() => import('@/entities/vacancy'))
 
 const CompanyPage = () => {
   const { id } = useParams()
@@ -35,7 +37,9 @@ const CompanyPage = () => {
   const renderVacancies = () => {
     return data.vacancies.map(vacancy => {
       return (
-        <VacancyCard vacancy={vacancy} />
+        <Suspense fallback={<VacancyCardSkeleton />}>
+          <VacancyCard vacancy={vacancy} />
+        </Suspense>
       )
     })
   }
