@@ -21,6 +21,7 @@ const CompanyRegisterForm = () => {
     resolver: zodResolver(CompanyRegisterFormSchema),
     defaultValues: {
       name: '',
+      description: '',
     },
   });
 
@@ -36,6 +37,15 @@ const CompanyRegisterForm = () => {
           id="company-register-form__name"
           type="text"
           aria-label="Ввод названия компании"
+        />
+      </div>
+      <div className="company-register-form__description">
+        <label htmlFor="company-register-form__description">Описание:</label>
+        {errors.description?.message ? <FormInputFieldErrorMessage text={errors.description.message} /> : null}
+        <textarea
+          {...register('description')}
+          id="company-register-form__description"
+          aria-label="Ввод описания компании"
         />
       </div>
       <div>

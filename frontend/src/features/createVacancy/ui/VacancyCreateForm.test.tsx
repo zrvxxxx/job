@@ -29,7 +29,7 @@ describe('VacancyCreateForm', () => {
     await user.click(button);
 
     expect(screen.getByText('Введите должность')).toBeVisible();
-    expect(screen.getByText('Введите оклад')).toBeVisible();
+    expect(screen.getByText('Введите оклад, не менее трёх символов')).toBeVisible();
     expect(screen.getByText('Введите местонахождение')).toBeVisible();
     expect(screen.getByText('Введите описание')).toBeVisible();
   });
@@ -49,7 +49,7 @@ describe('VacancyCreateForm', () => {
     await user.click(button);
 
     expect(screen.queryByText('Введите должность')).not.toBeInTheDocument();
-    expect(screen.queryByText('Введите оклад')).not.toBeInTheDocument();
+    expect(screen.queryByText('Введите оклад, не менее трёх символов')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите местонахождение')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите описание')).not.toBeInTheDocument();
   });
@@ -68,7 +68,7 @@ describe('VacancyCreateForm', () => {
     );
 
     expect(screen.getByText('Введите должность')).toBeVisible();
-    expect(screen.queryByText('Введите оклад')).not.toBeInTheDocument();
+    expect(screen.queryByText('Введите оклад, не менее трёх символов')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите местонахождение')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите описание')).not.toBeInTheDocument();
   });
@@ -86,7 +86,7 @@ describe('VacancyCreateForm', () => {
       }),
     );
 
-    expect(screen.getByText('Введите оклад')).toBeVisible();
+    expect(screen.getByText('Введите оклад, не менее трёх символов')).toBeVisible();
 
     expect(screen.queryByText('Введите должность')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите местонахождение')).not.toBeInTheDocument();
@@ -109,7 +109,7 @@ describe('VacancyCreateForm', () => {
     expect(screen.getByText('Введите местонахождение')).toBeVisible();
 
     expect(screen.queryByText('Введите должность')).not.toBeInTheDocument();
-    expect(screen.queryByText('Введите оклад')).not.toBeInTheDocument();
+    expect(screen.queryByText('Введите оклад, не менее трёх символов')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите описание')).not.toBeInTheDocument();
   });
 
@@ -128,7 +128,7 @@ describe('VacancyCreateForm', () => {
 
     expect(screen.getByText('Введите описание')).toBeVisible();
     expect(screen.queryByText('Введите должность')).not.toBeInTheDocument();
-    expect(screen.queryByText('Введите оклад')).not.toBeInTheDocument();
+    expect(screen.queryByText('Введите оклад, не менее трёх символов')).not.toBeInTheDocument();
     expect(screen.queryByText('Введите местонахождение')).not.toBeInTheDocument();
   });
 });

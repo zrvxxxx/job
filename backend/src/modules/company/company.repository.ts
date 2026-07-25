@@ -2,15 +2,35 @@ import type { Pool } from 'pg';
 
 import type { Company } from '@/types/db.js';
 
-import type { CreateCompanyData } from './company.types.js';
+import type { CreateCompanyData, GetWithVacancies } from './company.types.js';
 
 class CompanyRepository {
   constructor(private readonly pool: Pool) {}
 
-  async create({ name, ownerUserId }: CreateCompanyData): Promise<Company> {
-    const query = 'INSERT INTO companies (name, owner_user_id) VALUES ($1, $2) RETURNING *';
-    const { rows } = await this.pool.query(query, [name, ownerUserId]);
+  async create({ name, description, ownerUserId }: CreateCompanyData): Promise<Company> {
+    const query = 'INSERT INTO companies (name, description, owner_user_id) VALUES ($1, $2, $3) RETURNING *';
+    const { rows } = await this.pool.query(query, [name, description, ownerUserId]);
     return rows[0];
+  }
+
+  async getWithVacancies(companyId: string): Promise<GetWithVacancies> {
+    const query = `
+      SELECT
+        c.id AS company_id,
+        c.name AS company_name,
+        c.description AS company_description,
+        c.created_at AS company_created_at,
+        v.id AS vacancy_id,
+        v.title AS vacancy_title,
+        v.salary AS vacancy_salary,
+        v.location AS vacancy_location
+      FROM companies c
+      LEFT JOIN vacancies v
+        ON c.id = v.company_id
+      WHERE c.id = $1
+    `
+    const { rows } = await this.pool.query(query, [companyId])
+    return rows
   }
 
   async getAllByUserId(userId: string): Promise<Company[]> {

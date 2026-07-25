@@ -67,12 +67,12 @@ class VacancyService {
       salary,
       location,
       description,
-      created_at,
+      createdAt: created_at,
       
       company: {
         id: company_id,
         name: company_name,
-        created_at: company_created_at,
+        createdAt: company_created_at,
       },
     }
   }

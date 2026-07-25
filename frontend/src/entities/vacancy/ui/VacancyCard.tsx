@@ -9,14 +9,13 @@ const VacancyCard = ({ vacancy }: { vacancy: VacancyWithCompanyName }) => {
 
   const navigate = useNavigate();
 
-  const editedTitle = title[0].toUpperCase() + title.slice(1);
   const editedLocation = location[0].toUpperCase() + location.slice(1);
 
   return (
     <article className="vacancy-card" data-testid="vacancy-card">
       <div className="vacancy-card__header">
         <div className="vacancy-card__info">
-          <h2 className="vacancy-card__title">{editedTitle}</h2>
+          <h2 className="vacancy-card__title">{title}</h2>
           <p className="vacancy-card__company">{companyName}</p>
         </div>
         <div className="vacancy-card__salary">{salary}</div>

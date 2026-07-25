@@ -30,10 +30,12 @@ const db = {
       `
       INSERT INTO companies (
         name,
+        description,
         owner_user_id
       )
       VALUES (
         'Test Company',
+        'description',
         $1
       )
       RETURNING *;
@@ -48,7 +50,7 @@ const db = {
   },
 
   async createOneHundredVacancies() {
-    const { company } = await this.createCompany()
+    const { user, company } = await this.createCompany()
     
     await pool.query(`
       INSERT INTO vacancies (
@@ -67,6 +69,11 @@ const db = {
       FROM generate_series(1, 100) AS gs;
     `, [company.id],
     );
+
+    return {
+      user,
+      company
+    }
   },
 };
 

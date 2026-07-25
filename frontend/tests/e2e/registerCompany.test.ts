@@ -18,10 +18,14 @@ test.describe('CompanyRegisterForm', () => {
     await expect(
       page.getByText('Название компании должно состоять не менее чем из 2-х букв'),
     ).toBeVisible();
+    await expect(
+      page.getByText('Введите описание'),
+    ).toBeVisible();
   });
 
   test('Проверка валидации слишком короткого названия компании', async ({ page }) => {
     await page.getByLabel('Ввод названия компании').fill('A');
+    await page.getByLabel('Ввод описания').fill('Aфыафыа');
 
     await page
       .getByRole('button', {
@@ -32,10 +36,14 @@ test.describe('CompanyRegisterForm', () => {
     await expect(
       page.getByText('Название компании должно состоять не менее чем из 2-х букв'),
     ).toBeVisible();
+    await expect(
+      page.getByText('Введите описание'),
+    ).not.toBeVisible();
   });
 
   test('Проверка что название компании не может содержать цифры', async ({ page }) => {
     await page.getByLabel('Ввод названия компании').fill('oleg123');
+    await page.getByLabel('Ввод описания').fill('Aфыафыа');
 
     await page
       .getByRole('button', {
@@ -48,6 +56,7 @@ test.describe('CompanyRegisterForm', () => {
 
   test('Проверка что название компании не может содержать спецсимволы', async ({ page }) => {
     await page.getByLabel('Ввод названия компании').fill('oleg@');
+    await page.getByLabel('Ввод описания').fill('Aфыафыа');
 
     await page
       .getByRole('button', {
@@ -60,6 +69,7 @@ test.describe('CompanyRegisterForm', () => {
 
   test('Проверка что во время отправки меняется текст кнопки', async ({ page }) => {
     await page.getByLabel('Ввод названия компании').fill('oleg');
+    await page.getByLabel('Ввод описания').fill('Aфыафыа');
 
     await page
       .getByRole('button', {

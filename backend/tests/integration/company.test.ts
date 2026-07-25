@@ -34,6 +34,7 @@ describe('Companies', () => {
       .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'bobik',
+        description: 'asdfsdfdf'
       });
 
     expect(response.status).toBe(201);
@@ -61,6 +62,7 @@ describe('Companies', () => {
 
     await request(app).post('/companies').set('Authorization', `Bearer ${token}`).send({
       name: 'bobik',
+      description: 'asdfsdfdf'
     });
 
     const companyResult = await pool.query('SELECT * FROM companies');
@@ -88,6 +90,7 @@ describe('Companies', () => {
       .set('Authorization', 'Bearer invalid-token')
       .send({
         name: 'bobik',
+        description: 'asdfsdfdf'
       });
 
     expect(response.status).toBe(500);
@@ -116,6 +119,7 @@ describe('Companies', () => {
       .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'A',
+        description: 'asdfsdfdf'
       });
 
     expect(response.status).toBe(400);
@@ -143,6 +147,7 @@ describe('Companies', () => {
       .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'bobik',
+        description: 'asdfsdfdf'
       });
 
     const getMyCompaniesResponse = await request(app)
