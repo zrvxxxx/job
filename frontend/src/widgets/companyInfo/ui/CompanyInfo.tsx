@@ -24,8 +24,8 @@ const CompanyInfo = ({ name, description, vacancies }: CompanyInfoProps) => {
   const renderVacancies = () => {
     return vacancies.map(vacancy => {
       return (
-        <Suspense fallback={<VacancyCardSkeleton />}>
-          <VacancyCard vacancy={vacancy} />
+        <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
+          <VacancyCard key={vacancy.id} vacancy={vacancy} />
         </Suspense>
       )
     })
