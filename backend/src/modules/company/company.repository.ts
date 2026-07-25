@@ -2,7 +2,7 @@ import type { Pool } from 'pg';
 
 import type { Company } from '@/types/db.js';
 
-import type { CreateCompanyData } from './company.types.js';
+import type { CreateCompanyData, GetWithVacancies } from './company.types.js';
 
 class CompanyRepository {
   constructor(private readonly pool: Pool) {}
@@ -13,10 +13,24 @@ class CompanyRepository {
     return rows[0];
   }
 
-  async get(companyId: string): Promise<Company> {
-    const query = 'SELECT * FROM companies WHERE id = $1'
+  async getWithVacancies(companyId: string): Promise<GetWithVacancies> {
+    const query = `
+      SELECT
+        c.id AS company_id,
+        c.name AS company_name,
+        c.description AS company_description,
+        c.created_at AS company_created_at,
+        v.id AS vacancy_id,
+        v.title AS vacancy_title,
+        v.salary AS vacancy_salary,
+        v.location AS vacancy_location
+      FROM companies c
+      LEFT JOIN vacancies v
+        ON c.id = v.company_id
+      WHERE c.id = $1
+    `
     const { rows } = await this.pool.query(query, [companyId])
-    return rows[0]
+    return rows
   }
 
   async getAllByUserId(userId: string): Promise<Company[]> {

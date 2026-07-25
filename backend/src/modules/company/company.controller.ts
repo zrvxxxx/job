@@ -18,7 +18,7 @@ class CompanyController {
 
   private initRoutes() {
     this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)));
-    this.router.get('/:id', asyncHandler(this.get.bind(this)))
+    this.router.get('/:id', asyncHandler(this.getWithVacancies.bind(this)))
     this.router.post('/', authenticate, asyncHandler(this.register.bind(this)));
   }
 
@@ -38,14 +38,14 @@ class CompanyController {
     });
   }
 
-  async get(req: Request<GetRequest>, res: Response) {
+  async getWithVacancies(req: Request<GetRequest>, res: Response) {
     const id = getCompanyDto(req.params).id
 
-    const company = await this.companyService.get(id)
-    
+    const companyWithVacancies = await this.companyService.getWithVacancies(id)
+
     res.status(200).json({
       success: true,
-      data: company,
+      data: companyWithVacancies,
     });
   }
 
