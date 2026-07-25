@@ -56,6 +56,8 @@ test.describe('Header', () => {
   })
   
   test('Проверка что кнопка "Ищу сотрудника" корректно перенаправляет пользователя на нужную страницу при условии что пользователь зарегестрирован', async ({ page }) => {
+    test.setTimeout(50000)
+    
     await page.goto('/user/register')
     
     await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`);

@@ -50,7 +50,7 @@ const db = {
   },
 
   async createOneHundredVacancies() {
-    const { company } = await this.createCompany()
+    const { user, company } = await this.createCompany()
     
     await pool.query(`
       INSERT INTO vacancies (
@@ -69,6 +69,11 @@ const db = {
       FROM generate_series(1, 100) AS gs;
     `, [company.id],
     );
+
+    return {
+      user,
+      company
+    }
   },
 };
 
