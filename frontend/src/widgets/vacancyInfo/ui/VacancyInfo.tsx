@@ -5,7 +5,7 @@ import type { VacancyInfoProps } from '../model/types';
 import './styles.scss';
 
 const VacancyInfo = (props: VacancyInfoProps) => {
-  const { title, salary, location, description, created_at, company } = props;
+  const { title, salary, location, description, createdAt, company } = props;
 
   return (
     <section className="vacancy-info">
@@ -23,7 +23,7 @@ const VacancyInfo = (props: VacancyInfoProps) => {
         </div>
         <div className="vacancy-info__field">
           <span className="vacancy-info__label">Дата публикации</span>
-          <p>{created_at}</p>
+          <p>{createdAt}</p>
         </div>
       </div>
       <section className="vacancy-info__description">

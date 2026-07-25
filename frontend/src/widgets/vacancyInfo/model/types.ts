@@ -6,6 +6,6 @@ export interface VacancyInfoProps {
   salary: string;
   location: string;
   description: string;
-  created_at: string;
+  createdAt: string;
   company: Company;
 }
