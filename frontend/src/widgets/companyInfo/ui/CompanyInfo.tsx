@@ -5,6 +5,8 @@ import VacancyCardSkeleton from "@/entities/vacancy/ui/VacancyCardSkeleton"
 
 import type { CompanyInfoProps } from "../model/types"
 
+import './styles.scss'
+
 const CompanyInfo = ({ name, description, vacancies }: CompanyInfoProps) => {
   const [mode, setMode] = useState<'about' | 'vacancies'>('about')
   
