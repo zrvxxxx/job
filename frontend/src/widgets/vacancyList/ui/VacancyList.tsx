@@ -22,7 +22,7 @@ const VacancyList = () => {
         vacancies.push(
           <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
             <VacancyCard key={vacancy.id} vacancy={vacancy}>
-              <RespondButton />
+              <RespondButton vacancyId={vacancy.id} />
             </VacancyCard>
           </Suspense>,
         ),
