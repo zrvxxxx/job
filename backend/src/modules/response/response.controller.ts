@@ -1,5 +1,10 @@
-import { Router } from 'express'
+import { Router, type Response } from 'express'
 
+import authenticate from '@/middlewares/authenticate.js';
+import type { AuthenticatedRequest } from '@/types/express.js';
+import asyncHandler from '@/utills/asyncHandler.js';
+
+import { responseCreateDto } from './dto/response-create.dto.js'
 import type ResponseService from "./response.service.js";
 
 class ResponseController {
@@ -10,6 +15,20 @@ class ResponseController {
   }
 
   private initRoutes() {
+    this.router.post('/', authenticate, asyncHandler(this.create.bind(this)))
+  }
+
+  async create(req: AuthenticatedRequest, res: Response) {
+    const userId = req.user.userId
+
+    const vacancy = responseCreateDto(req.body)
+
+    const response = await this.responseService.create(userId, vacancy.id)
+    
+    res.status(201).json({
+      success: true,
+      data: response,
+    })
   }
 }
 
