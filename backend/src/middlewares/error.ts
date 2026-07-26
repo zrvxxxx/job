@@ -1,5 +1,5 @@
 import type { Response, Request, NextFunction } from 'express';
-import { JWTExpired, JWTInvalid } from 'jose/errors';
+import { JWSInvalid, JWTExpired, JWTInvalid } from 'jose/errors';
 import { ZodError } from 'zod';
 
 import AppError from '@/errors/AppError.js';
@@ -14,7 +14,7 @@ const error = (error: Error, _req: Request, res: Response, _next: NextFunction) 
     });
   }
 
-  if (error instanceof JWTInvalid) {
+  if (error instanceof JWTInvalid || error instanceof JWSInvalid) {
     return res.status(401).json({
       success: false,
       message: 'Неверный токен авторизации',
