@@ -3,11 +3,11 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import type { VacancyWithCompanyName } from '@/entities/vacancy/model/types';
 import useVacanciesQuery from '@/entities/vacancy/model/useVacanciesQuery';
 import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
-import RespondButton from '@/features/respond';
 
 import './styles.scss';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
+const RespondButton = lazy(() => import('@/features/respond')) 
 
 const VacancyList = () => {
   const loaderRef = useRef(null);
