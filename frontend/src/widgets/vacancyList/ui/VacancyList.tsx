@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import type { VacancyWithCompanyName } from '@/entities/vacancy/model/types';
 import useVacanciesQuery from '@/entities/vacancy/model/useVacanciesQuery';
 import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
+import RespondButton from '@/features/respond';
 
 import './styles.scss';
 
@@ -20,7 +21,9 @@ const VacancyList = () => {
       page.forEach((vacancy) =>
         vacancies.push(
           <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
-            <VacancyCard key={vacancy.id} vacancy={vacancy} />
+            <VacancyCard key={vacancy.id} vacancy={vacancy}>
+              <RespondButton />
+            </VacancyCard>
           </Suspense>,
         ),
       );

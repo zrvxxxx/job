@@ -1,10 +1,10 @@
 import { useNavigate } from 'react-router';
 
-import type { VacancyWithCompanyName } from '../model/types';
+import type { VacancyCardProps } from '../model/types';
 
 import './styles.scss';
 
-const VacancyCard = ({ vacancy }: { vacancy: VacancyWithCompanyName }) => {
+const VacancyCard = ({ vacancy, children }: VacancyCardProps) => {
   const { id, title, salary, location, companyName } = vacancy;
 
   const navigate = useNavigate();
@@ -21,9 +21,12 @@ const VacancyCard = ({ vacancy }: { vacancy: VacancyWithCompanyName }) => {
         <div className="vacancy-card__salary">{salary}</div>
       </div>
       <div className="vacancy-card__location">{editedLocation}</div>
-      <button onClick={() => navigate(`/vacancy/${id}`)} className="vacancy-card__button">
-        Подробнее
-      </button>
+      <div className='vacancy-card__controllers'>
+        {children}
+        <button onClick={() => navigate(`/vacancy/${id}`)} className="vacancy-card__button">
+          Подробнее
+        </button>
+      </div>
     </article>
   );
 };

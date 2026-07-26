@@ -54,6 +54,11 @@
   color: v.$primary-color;
 }
 
+.vacancy-card__controllers {
+  display: flex;
+  gap: 5px;
+}
+
 .vacancy-card__button {
   margin-top: 4px;
   padding: 10px 14px;
