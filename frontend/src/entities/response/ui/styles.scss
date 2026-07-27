@@ -1,0 +1,105 @@
+.response-card {
+  background-color: v.$bg-color;
+  color: v.$text-color;
+  border: v.$vacancy-border;
+  padding: m.rem(24);
+  border-radius: m.rem(8);
+  font-family: sans-serif;
+  
+  @include m.flex-column(flex-start, stretch, m.rem(20));
+  @include m.transition(box-shadow, border-color);
+
+  &:hover {
+    box-shadow: 0 m.rem(4) m.rem(12) rgba(0, 0, 0, 0.08);
+    border-color: v.$primary-color;
+  }
+
+  &__header {
+    border-bottom: 1px solid rgba(102, 102, 102, 0.2);
+    padding-bottom: m.rem(16);
+    
+    @include m.flex-between(flex-start, nowrap, m.rem(16));
+  }
+
+  &__job-info {
+    @include m.flex-column(flex-start, flex-start, m.rem(4));
+  }
+
+  &__title {
+    font-size: m.rem(20);
+    font-weight: 600;
+    margin: 0;
+  }
+
+  &__company, &__location {
+    font-size: m.rem(14);
+    color: v.$primary-color;
+    font-weight: 500;
+  }
+
+  &__time {
+    font-size: m.rem(12);
+    color: rgba(102, 102, 102, 0.8);
+    white-space: nowrap;
+  }
+
+  &__body {
+    @include m.flex-column(flex-start, stretch, m.rem(12));
+  }
+
+  &__user-info {
+    justify-content: flex-start;
+    
+    @include m.flex-between(center, nowrap, m.rem(8));
+  }
+
+  &__user-label {
+    font-size: m.rem(14);
+    color: v.$primary-color;
+    width: m.rem(80); 
+  }
+
+  &__user-name {
+    font-size: m.rem(16);
+    font-weight: 500;
+  }
+
+  &__user-email {
+    font-size: m.rem(14);
+    color: v.$text-color;
+    text-decoration: none;
+    
+    @include m.transition(color);
+
+    &:hover {
+      color: v.$primary-color;
+    }
+  }
+
+  &__footer {
+    padding-top: m.rem(8);
+  }
+
+  &__button {
+    width: 100%;
+    padding: m.rem(10) m.rem(16);
+    background-color: v.$button-color;
+    border: v.$button-border;
+    color: v.$text-color;
+    border-radius: m.rem(4);
+    font-size: m.rem(14);
+    cursor: pointer;
+    
+    @include m.flex-center();
+    @include m.transition(background-color, border-color);
+
+    &:hover {
+      background-color: rgba(102, 102, 102, 0.25);
+      border-color: v.$main-block-border;
+    }
+    
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+}

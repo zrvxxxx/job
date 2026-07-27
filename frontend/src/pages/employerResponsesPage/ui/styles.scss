@@ -1,0 +1,42 @@
+.responses-page {
+  background-color: v.$bg-color;
+  min-height: 100vh;
+
+  &__header {
+    margin-bottom: m.rem(32);
+    border-bottom: 2px solid rgba(102, 102, 102, 0.2);
+    padding-bottom: m.rem(16);
+    
+    @include m.flex-column(flex-start, flex-start, m.rem(8));
+  }
+
+  &__title {
+    font-size: m.rem(32);
+    color: v.$text-color;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  &__subtitle {
+    font-size: m.rem(16);
+    color: v.$primary-color;
+    margin: 0;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(m.rem(320), 1fr));
+    gap: m.rem(24);
+  }
+
+  &__empty {
+    padding: m.rem(60) 0;
+    color: v.$primary-color;
+    font-size: m.rem(18);
+    border: v.$main-block-border;
+    border-radius: m.rem(8);
+    background-color: rgba(102, 102, 102, 0.05);
+    
+    @include m.flex-center(column);
+  }
+}
