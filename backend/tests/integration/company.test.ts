@@ -93,7 +93,7 @@ describe('Companies', () => {
         description: 'asdfsdfdf'
       });
 
-    expect(response.status).toBe(500);
+    expect(response.status).toBe(401);
     expect(response.body.success).toBe(false);
   });
 
