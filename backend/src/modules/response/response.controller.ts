@@ -5,6 +5,7 @@ import type { AuthenticatedRequest } from '@/types/express.js';
 import asyncHandler from '@/utills/asyncHandler.js';
 
 import { responseCreateDto } from './dto/response-create.dto.js'
+import { responseGetMineDto } from './dto/response-get-mine.dto.test.js';
 import type ResponseService from "./response.service.js";
 
 class ResponseController {
@@ -15,6 +16,7 @@ class ResponseController {
   }
 
   private initRoutes() {
+    this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)))
     this.router.post('/', authenticate, asyncHandler(this.create.bind(this)))
   }
 
@@ -28,6 +30,19 @@ class ResponseController {
     res.status(201).json({
       success: true,
       data: response,
+    })
+  }
+
+  async getMine(req: AuthenticatedRequest, res: Response) {
+    const userId = req.user.userId
+
+    const options = responseGetMineDto(req.query)
+
+    const data = await this.responseService.getMine(options, userId)
+    
+    res.status(200).json({
+      success: true,
+      data,
     })
   }
 }
