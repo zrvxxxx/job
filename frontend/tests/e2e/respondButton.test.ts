@@ -87,3 +87,18 @@ test.describe('RespondButton', () => {
     expect(responseRows).toHaveLength(1);
   });
 });
+
+test.describe('RespondButton', () => {
+  test.beforeEach(async ({ page }) => {
+    await db.reset();
+    await db.createOneHundredVacancies();
+
+    await page.goto('/');
+  });
+
+  test('Проверка что без токена при клике уводит на /user/login', async ({ page }) => {
+    await page.getByRole('button', { name: 'Откликнуться' }).first().click();
+
+    await expect(page).toHaveURL(/\/user\/login$/);
+  });
+});
