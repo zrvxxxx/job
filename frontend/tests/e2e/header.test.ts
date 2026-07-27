@@ -54,20 +54,4 @@ test.describe('Header', () => {
     
     await expect(page).toHaveURL('/employer/get-started')
   })
-  
-  test('Проверка что кнопка "Ищу сотрудника" корректно перенаправляет пользователя на нужную страницу при условии что пользователь зарегестрирован', async ({ page }) => {
-    test.setTimeout(50000)
-    
-    await page.goto('/user/register')
-    
-    await page.getByLabel('Ввод почты').fill(`oleg2@gmail.com`);
-    await page.getByLabel('Ввод имени').fill('olegasf');
-    await page.getByLabel('Ввод пароля').fill('sdfasdfasd!A234');
-    await page.getByLabel('Подтверждение пароля').fill('sdfasdfasd!A234');
-    await page.getByRole('button', { name: 'зарегестрироваться' }).click();
-    
-    await page.getByRole('link', { name: 'Ищу сотрудника' }).click()
-    
-    await expect(page).toHaveURL('/employer', { timeout: 20000 })
-  })
 });

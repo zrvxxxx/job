@@ -2,7 +2,7 @@ import pool from '@/config/postgres.js';
 
 const db = {
   async reset() {
-      await pool.query(`TRUNCATE TABLE users, vacancies, companies RESTART IDENTITY CASCADE`);
+      await pool.query(`TRUNCATE TABLE users, vacancies, companies, responses RESTART IDENTITY CASCADE`);
   },
   
   async createUser() {
