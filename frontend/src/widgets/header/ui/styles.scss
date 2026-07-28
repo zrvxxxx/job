@@ -31,7 +31,7 @@
       &:hover {
         & path {
           @include m.transition(stroke);
-          
+
           stroke: v.$primary-color;
         }
       }
@@ -63,7 +63,7 @@
 
       &:hover {
         @include m.transition(transform);
-        
+
         transform: scale(99%);
       }
     }
@@ -89,10 +89,9 @@
     border-radius: 6px;
     text-wrap: nowrap;
 
-
     &:hover {
       background-color: rgba(102, 102, 102, 0.25);
-      
+
       @include m.transition(background-color);
     }
 

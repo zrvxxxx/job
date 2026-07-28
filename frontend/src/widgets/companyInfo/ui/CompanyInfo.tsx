@@ -1,43 +1,39 @@
-import { lazy, Suspense, useState } from "react"
+import { lazy, Suspense, useState } from 'react';
 
-import VacancyCardSkeleton from "@/entities/vacancy/ui/VacancyCardSkeleton"
+import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 
-import type { CompanyInfoProps } from "../model/types"
+import type { CompanyInfoProps } from '../model/types';
 
-import './styles.scss'
+import './styles.scss';
 
-const VacancyCard = lazy(() => import("@/entities/vacancy"))
+const VacancyCard = lazy(() => import('@/entities/vacancy'));
 
 const CompanyInfo = ({ name, description, vacancies }: CompanyInfoProps) => {
-  const [mode, setMode] = useState<'about' | 'vacancies'>('about')
-  
+  const [mode, setMode] = useState<'about' | 'vacancies'>('about');
+
   const renderContent = () => {
     if (mode === 'about') {
-      return (
-        <p className="company-info__description">{description}</p>
-      )
+      return <p className="company-info__description">{description}</p>;
     }
 
-    return renderVacancies()
-  }
+    return renderVacancies();
+  };
 
   const renderVacancies = () => {
-    return vacancies.map(vacancy => {
+    return vacancies.map((vacancy) => {
       return (
         <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
           <VacancyCard key={vacancy.id} vacancy={vacancy} />
         </Suspense>
-      )
-    })
-  }
-  
+      );
+    });
+  };
+
   return (
     <>
       <section className="company-info__header">
         <div className="company-info__info">
-          <h1 className="company-info__title">
-            {name}
-          </h1>
+          <h1 className="company-info__title">{name}</h1>
         </div>
       </section>
       <section className="company-info__navigation">
@@ -61,7 +57,7 @@ const CompanyInfo = ({ name, description, vacancies }: CompanyInfoProps) => {
         {renderContent()}
       </section>
     </>
-  )
-}
+  );
+};
 
-export default CompanyInfo
+export default CompanyInfo;

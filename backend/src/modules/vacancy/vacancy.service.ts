@@ -19,7 +19,7 @@ class VacancyService {
   async get(options: VacancyGet) {
     const vacanciesAndCompanyNames = await this.vacancyRepository.get(options);
 
-    return vacanciesAndCompanyNames.map(object => {
+    return vacanciesAndCompanyNames.map((object) => {
       return {
         id: object.id,
         title: object.title,
@@ -28,14 +28,14 @@ class VacancyService {
         description: object.description,
         createdAt: object.created_at,
         companyName: object.company_name,
-      }
-    })
+      };
+    });
   }
 
   async getMine(userId: string) {
     const vacanciesAndCompanyNames = await this.vacancyRepository.getAllByUserId(userId);
-    
-    return vacanciesAndCompanyNames.map(object => {
+
+    return vacanciesAndCompanyNames.map((object) => {
       return {
         id: object.id,
         title: object.title,
@@ -44,8 +44,8 @@ class VacancyService {
         description: object.description,
         createdAt: object.created_at,
         companyName: object.company_name,
-      }
-    })
+      };
+    });
   }
 
   async getWithCompany(vacancyId: string) {
@@ -59,7 +59,7 @@ class VacancyService {
       company_id,
       company_name,
       company_created_at,
-    } = await this.vacancyRepository.getById(vacancyId)
+    } = await this.vacancyRepository.getById(vacancyId);
 
     return {
       id,
@@ -68,13 +68,13 @@ class VacancyService {
       location,
       description,
       createdAt: created_at,
-      
+
       company: {
         id: company_id,
         name: company_name,
         createdAt: company_created_at,
       },
-    }
+    };
   }
 }
 

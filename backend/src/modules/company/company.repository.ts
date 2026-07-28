@@ -8,7 +8,8 @@ class CompanyRepository {
   constructor(private readonly pool: Pool) {}
 
   async create({ name, description, ownerUserId }: CreateCompanyData): Promise<Company> {
-    const query = 'INSERT INTO companies (name, description, owner_user_id) VALUES ($1, $2, $3) RETURNING *';
+    const query =
+      'INSERT INTO companies (name, description, owner_user_id) VALUES ($1, $2, $3) RETURNING *';
     const { rows } = await this.pool.query(query, [name, description, ownerUserId]);
     return rows[0];
   }
@@ -28,9 +29,9 @@ class CompanyRepository {
       LEFT JOIN vacancies v
         ON c.id = v.company_id
       WHERE c.id = $1
-    `
-    const { rows } = await this.pool.query(query, [companyId])
-    return rows
+    `;
+    const { rows } = await this.pool.query(query, [companyId]);
+    return rows;
   }
 
   async getAllByUserId(userId: string): Promise<Company[]> {

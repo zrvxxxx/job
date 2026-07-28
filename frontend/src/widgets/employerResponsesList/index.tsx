@@ -1,1 +1,1 @@
-export { default } from './ui/EmployerResponsesList'
+export { default } from './ui/EmployerResponsesList';

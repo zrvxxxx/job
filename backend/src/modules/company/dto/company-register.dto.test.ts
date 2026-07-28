@@ -7,7 +7,7 @@ describe('companyRegisterDto', () => {
   it('должен вернуть валидные данные', () => {
     const data = {
       name: 'oleg',
-      description: 'safasdfsadf'
+      description: 'safasdfsadf',
     };
 
     expect(companyRegisterDto(data)).toEqual(data);
@@ -18,7 +18,7 @@ describe('companyRegisterDto', () => {
       expect(() =>
         companyRegisterDto({
           name: 'A',
-          description: 'safasdfsadf'
+          description: 'safasdfsadf',
         }),
       ).toThrow(ZodError);
     });
@@ -27,7 +27,7 @@ describe('companyRegisterDto', () => {
       expect(() =>
         companyRegisterDto({
           name: 'A'.repeat(121),
-          description: 'safasdfsadf'
+          description: 'safasdfsadf',
         }),
       ).toThrow(ZodError);
     });
@@ -36,7 +36,7 @@ describe('companyRegisterDto', () => {
       expect(() =>
         companyRegisterDto({
           name: 'oleg123',
-          description: 'safasdfsadf'
+          description: 'safasdfsadf',
         }),
       ).toThrow(ZodError);
     });
@@ -45,7 +45,7 @@ describe('companyRegisterDto', () => {
       expect(() =>
         companyRegisterDto({
           name: 'oleg@',
-          description: 'safasdfsadf'
+          description: 'safasdfsadf',
         }),
       ).toThrow(ZodError);
     });
@@ -54,11 +54,11 @@ describe('companyRegisterDto', () => {
       expect(
         companyRegisterDto({
           name: '  oleg  ',
-          description: 'safasdfsadf'
+          description: 'safasdfsadf',
         }),
       ).toEqual({
         name: 'oleg',
-        description: 'safasdfsadf'
+        description: 'safasdfsadf',
       });
     });
 
@@ -66,16 +66,16 @@ describe('companyRegisterDto', () => {
       expect(() =>
         companyRegisterDto({
           name: '   ',
-          description: 'safasdfsadf'
+          description: 'safasdfsadf',
         }),
       ).toThrow(ZodError);
     });
-    
+
     it('должен выбросить ошибку если поле описания пустое', () => {
       expect(() =>
         companyRegisterDto({
           name: 'adfsad',
-          description: ''
+          description: '',
         }),
       ).toThrow(ZodError);
     });

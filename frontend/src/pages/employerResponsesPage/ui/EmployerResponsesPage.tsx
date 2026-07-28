@@ -2,7 +2,7 @@ import { lazy } from 'react';
 
 import Container from '@/shared/ui/container';
 
-import './styles.scss'
+import './styles.scss';
 
 const EmployerResponsesList = lazy(() => import('@/widgets/employerResponsesList'));
 

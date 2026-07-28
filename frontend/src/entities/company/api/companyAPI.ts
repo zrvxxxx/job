@@ -14,9 +14,9 @@ const companyAPI = {
   },
 
   async get(companyId: string) {
-    const response = await fetch(`/api/companies/${companyId}`)
-    return await response.json()
-  }, 
+    const response = await fetch(`/api/companies/${companyId}`);
+    return await response.json();
+  },
 
   async getMy(token: string) {
     const response = await fetch('/api/companies/my', {

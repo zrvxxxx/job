@@ -6,7 +6,7 @@ import AppError from '@/errors/AppError.js';
 
 const error = (error: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(`[ERROR] ${error}`);
-  
+
   if (error instanceof JWTExpired) {
     return res.status(401).json({
       success: false,

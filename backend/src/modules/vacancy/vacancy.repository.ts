@@ -46,9 +46,9 @@ class VacancyRepository {
       JOIN companies
         ON vacancies.company_id = companies.id
       WHERE vacancies.id = $1
-    `
-    const { rows } = await this.pool.query(query, [vacancyId])
-    return rows[0]
+    `;
+    const { rows } = await this.pool.query(query, [vacancyId]);
+    return rows[0];
   }
 
   async getAllByUserId(userId: string) {

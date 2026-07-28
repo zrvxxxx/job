@@ -1,17 +1,11 @@
 import type { ResponseCardProps } from '../model/types';
 
-import './styles.scss'
+import './styles.scss';
 
 const ResponseCard = (props: ResponseCardProps) => {
-  const {
-    responseCreatedAt,
-    vacancyTitle,
-    vacancyLocation,
-    companyName,
-    userName,
-    userEmail,
-  } = props
-  
+  const { responseCreatedAt, vacancyTitle, vacancyLocation, companyName, userName, userEmail } =
+    props;
+
   return (
     <article className="response-card">
       <header className="response-card__header">

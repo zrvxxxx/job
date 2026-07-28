@@ -11,11 +11,8 @@ const Header = () => {
   const renderHeaderInfo = () => {
     if (user) {
       return (
-        <div className='header-user'>
-          <NavLink
-            className='header-user__responses'
-            to={'/employer/responses'}
-          >
+        <div className="header-user">
+          <NavLink className="header-user__responses" to={'/employer/responses'}>
             <PeopleSvg />
           </NavLink>
           <div className="header-user__name">{user.name}</div>

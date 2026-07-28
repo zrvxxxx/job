@@ -16,7 +16,9 @@ const CompanyCard = ({ company }: { company: Company }) => {
         </p>
       </div>
       <div className="company-card__actions">
-        <Link to={`/company/${id}`} className="secondary-button">Подробнее</Link>
+        <Link to={`/company/${id}`} className="secondary-button">
+          Подробнее
+        </Link>
       </div>
     </article>
   );

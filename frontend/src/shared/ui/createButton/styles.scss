@@ -8,7 +8,7 @@
 
   &:hover {
     background-color: white;
-    
+
     @include m.transition(bg-color);
 
     & path {

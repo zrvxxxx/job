@@ -4,7 +4,7 @@ import useResponsesQuery from '@/entities/response/model/useResponsesQuery';
 import ResponseCardSkeleton from '@/entities/response/ui/ResponseCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
-import './styles.scss'
+import './styles.scss';
 
 const ResponseCard = lazy(() => import('@/entities/response'));
 
@@ -51,7 +51,7 @@ const EmployerResponsesList = () => {
         responses.push(
           <Suspense key={`${pageIndex}${index}`} fallback={<ResponseCardSkeleton />}>
             <ResponseCard key={`${pageIndex}${index}`} {...props} />
-          </Suspense>
+          </Suspense>,
         );
       });
     });

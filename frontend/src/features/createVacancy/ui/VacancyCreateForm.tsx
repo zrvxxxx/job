@@ -32,7 +32,11 @@ const VacancyCreateForm = () => {
 
   const renderMyCompanies = () => {
     return myCompaniesQuery.data?.map((company: Company) => {
-      return <option key={company.id} value={company.id}>{company.name}</option>;
+      return (
+        <option key={company.id} value={company.id}>
+          {company.name}
+        </option>
+      );
     });
   };
 

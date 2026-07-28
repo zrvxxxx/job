@@ -1,1 +1,1 @@
-export { default } from './ui/ResponseCard'
+export { default } from './ui/ResponseCard';

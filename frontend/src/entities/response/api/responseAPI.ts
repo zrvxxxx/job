@@ -4,13 +4,13 @@ const responseAPI = {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        id: vacancyId
-      })
-    })
-    return await response.json()
+        id: vacancyId,
+      }),
+    });
+    return await response.json();
   },
 
   async get({ limit = 20, offset = 0 }, token: string) {
@@ -18,11 +18,11 @@ const responseAPI = {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
       },
-    })
-    return await response.json()
-  }
-}
+    });
+    return await response.json();
+  },
+};
 
-export default responseAPI
+export default responseAPI;

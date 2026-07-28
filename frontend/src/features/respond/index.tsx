@@ -1,1 +1,1 @@
-export { default } from './ui/RespondButton'
+export { default } from './ui/RespondButton';

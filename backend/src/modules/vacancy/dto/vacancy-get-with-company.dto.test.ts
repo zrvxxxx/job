@@ -30,9 +30,7 @@ describe('getVacancyByIdDto', () => {
   });
 
   it('Проверка что dto выбрасывает ошибку если id отсутствует', () => {
-    expect(() =>
-      getVacancyByIdDto({} as never),
-    ).toThrow();
+    expect(() => getVacancyByIdDto({} as never)).toThrow();
   });
 
   it('Проверка что dto выбрасывает ошибку если id равен null', () => {

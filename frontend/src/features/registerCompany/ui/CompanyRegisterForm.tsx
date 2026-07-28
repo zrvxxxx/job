@@ -41,7 +41,9 @@ const CompanyRegisterForm = () => {
       </div>
       <div className="company-register-form__description">
         <label htmlFor="company-register-form__description">Описание:</label>
-        {errors.description?.message ? <FormInputFieldErrorMessage text={errors.description.message} /> : null}
+        {errors.description?.message ? (
+          <FormInputFieldErrorMessage text={errors.description.message} />
+        ) : null}
         <textarea
           {...register('description')}
           id="company-register-form__description"

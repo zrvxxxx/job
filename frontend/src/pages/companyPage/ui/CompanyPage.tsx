@@ -1,18 +1,18 @@
-import { lazy, Suspense, useEffect } from "react";
-import { useParams } from "react-router";
+import { lazy, Suspense, useEffect } from 'react';
+import { useParams } from 'react-router';
 
-import useCompany from "@/entities/company/model/useCompany";
-import Container from "@/shared/ui/container";
-import CompanyInfoSkeleton from "@/widgets/companyInfo/ui/CompanyInfoSkeleton";
+import useCompany from '@/entities/company/model/useCompany';
+import Container from '@/shared/ui/container';
+import CompanyInfoSkeleton from '@/widgets/companyInfo/ui/CompanyInfoSkeleton';
 
-import './styles.scss'
+import './styles.scss';
 
-const CompanyInfo = lazy(() => import("@/widgets/companyInfo"));
+const CompanyInfo = lazy(() => import('@/widgets/companyInfo'));
 
 const CompanyPage = () => {
-  const { id } = useParams()
+  const { id } = useParams();
 
-  const { data } = useCompany(id)
+  const { data } = useCompany(id);
 
   useEffect(() => {
     document.documentElement.classList.add('no-scroll');
@@ -25,7 +25,7 @@ const CompanyPage = () => {
   if (!data) {
     return null;
   }
-  
+
   return (
     <main className="company-page__main">
       <Container>
@@ -37,6 +37,6 @@ const CompanyPage = () => {
       </Container>
     </main>
   );
-}
+};
 
-export default CompanyPage
+export default CompanyPage;

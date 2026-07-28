@@ -1,4 +1,4 @@
-import type { Response, NextFunction, RequestHandler, } from 'express';
+import type { Response, NextFunction, RequestHandler } from 'express';
 import { jwtVerify } from 'jose';
 
 import env from '@/config/env.js';

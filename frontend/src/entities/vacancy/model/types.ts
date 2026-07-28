@@ -18,5 +18,4 @@ export type VacancyWithCompanyName = {
   companyName: string;
 };
 
-
-export type VacancyCardProps = { children?: React.ReactNode, vacancy: VacancyWithCompanyName }
+export type VacancyCardProps = { children?: React.ReactNode; vacancy: VacancyWithCompanyName };

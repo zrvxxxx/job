@@ -7,7 +7,7 @@ import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 import './styles.scss';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
-const RespondButton = lazy(() => import('@/features/respond')) 
+const RespondButton = lazy(() => import('@/features/respond'));
 
 const VacancyList = () => {
   const loaderRef = useRef(null);

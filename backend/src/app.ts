@@ -44,10 +44,10 @@ const vacancyService = new VacancyService(vacancyRepository);
 const vacancyController = new VacancyController(vacancyService);
 app.use('/vacancies', vacancyController.router);
 
-const responseRepository = new ResponseRepository(pool)
-const responseService = new ResponseService(responseRepository)
-const responseController = new ResponseController(responseService)
-app.use('/responses', responseController.router)
+const responseRepository = new ResponseRepository(pool);
+const responseService = new ResponseService(responseRepository);
+const responseController = new ResponseController(responseService);
+app.use('/responses', responseController.router);
 
 app.use(error);
 

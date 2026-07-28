@@ -1,8 +1,8 @@
-import type { Request } from "express"
+import type { Request } from 'express';
 
 export interface AuthenticatedRequest extends Request {
   user: {
-    userId: string
-    username: string
-  }
+    userId: string;
+    username: string;
+  };
 }

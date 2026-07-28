@@ -7,9 +7,9 @@
   color: v.$text-color;
   font-weight: 600;
   cursor: pointer;
-  
+
   @include m.transition(background, border);
-  
+
   &:hover {
     background: rgba(102, 102, 102, 0.25);
     border: 2px solid v.$primary-color;
