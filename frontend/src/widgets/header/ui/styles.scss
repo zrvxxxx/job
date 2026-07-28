@@ -33,7 +33,7 @@
         }
       }
 
-      & .active {
+      &.active {
         & path {
           stroke: v.$primary-color;
         }
