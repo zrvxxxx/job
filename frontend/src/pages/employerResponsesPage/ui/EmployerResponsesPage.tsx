@@ -1,7 +1,10 @@
+import { lazy } from 'react';
+
 import Container from '@/shared/ui/container';
-import EmployerResponsesList from '@/widgets/employerResponsesList';
 
 import './styles.scss'
+
+const EmployerResponsesList = lazy(() => import('@/widgets/employerResponsesList'));
 
 const EmployerResponsesPage = () => {
   return (

@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 
-import ResponseCard from '@/entities/response';
 import useResponsesQuery from '@/entities/response/model/useResponsesQuery';
+import ResponseCardSkeleton from '@/entities/response/ui/ResponseCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
 import './styles.scss'
+
+const ResponseCard = lazy(() => import('@/entities/response'));
 
 const EmployerResponsesList = () => {
   const loadRef = useRef(null);
@@ -35,8 +37,8 @@ const EmployerResponsesList = () => {
   const renderResponses = () => {
     const responses = [];
 
-    data?.pages.forEach((page) => {
-      page.forEach((response) => {
+    data?.pages.forEach((page, pageIndex) => {
+      page.forEach((response, index) => {
         const props = {
           responseCreatedAt: response.created_at,
           vacancyTitle: response.vacancy.title,
@@ -46,7 +48,11 @@ const EmployerResponsesList = () => {
           userEmail: response.user.email,
         };
 
-        responses.push(<ResponseCard {...props} />);
+        responses.push(
+          <Suspense key={`${pageIndex}${index}`} fallback={<ResponseCardSkeleton />}>
+            <ResponseCard key={`${pageIndex}${index}`} {...props} />
+          </Suspense>
+        );
       });
     });
 
