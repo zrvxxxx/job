@@ -14,7 +14,7 @@ const responseAPI = {
   },
 
   async get({ limit = 20, offset = 0 }, token: string) {
-    const response = await fetch(`/api/responses?limit=${limit}&offset=${offset}`, {
+    const response = await fetch(`/api/responses/my?limit=${limit}&offset=${offset}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,
