@@ -5,6 +5,7 @@
   padding: m.rem(24);
   border-radius: m.rem(8);
   font-family: sans-serif;
+  overflow-wrap: anywhere;
   
   @include m.flex-column(flex-start, stretch, m.rem(20));
   @include m.transition(box-shadow, border-color);
