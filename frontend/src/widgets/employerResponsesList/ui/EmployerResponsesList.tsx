@@ -57,13 +57,13 @@ const EmployerResponsesList = () => {
 
   return (
     <>
-      <header className="responses-page__header">
-        <h1 className="responses-page__title">Отклики кандидатов</h1>
-        <p className="responses-page__subtitle">
+      <header className="employer-responses-list__header">
+        <h1 className="employer-responses-list__title">Отклики кандидатов</h1>
+        <p className="employer-responses-list__subtitle">
           Здесь отображаются все кандидаты, откликнувшиеся на ваши вакансии.
         </p>
       </header>
-      <section className="responses-page__list">
+      <section className="employer-responses-list__list">
         {renderResponses()}
         <div ref={loadRef} />
       </section>

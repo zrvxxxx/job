@@ -21,7 +21,7 @@ const ResponseCard = (props: ResponseCardProps) => {
           <span className="response-card__location">Локация: {vacancyLocation}</span>
         </div>
         <time className="response-card__time" dateTime={responseCreatedAt}>
-          {responseCreatedAt} 
+          {new Date(responseCreatedAt).toLocaleDateString('ru-RU')}
         </time>
       </header>
       <div className="response-card__body">

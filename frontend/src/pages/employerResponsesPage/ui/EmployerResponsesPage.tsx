@@ -5,7 +5,7 @@ import './styles.scss'
 
 const EmployerResponsesPage = () => {
   return (
-    <main className="responses-page">
+    <main className="employer-responses-page">
       <Container paddingInline={10} paddingBlock={40}>
         <EmployerResponsesList />
       </Container>
