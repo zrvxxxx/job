@@ -7,6 +7,7 @@ import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 import './styles.scss';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
+const RespondButton = lazy(() => import('@/features/respond')) 
 
 const VacancyList = () => {
   const loaderRef = useRef(null);
@@ -20,7 +21,9 @@ const VacancyList = () => {
       page.forEach((vacancy) =>
         vacancies.push(
           <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
-            <VacancyCard key={vacancy.id} vacancy={vacancy} />
+            <VacancyCard key={vacancy.id} vacancy={vacancy}>
+              <RespondButton vacancyId={vacancy.id} />
+            </VacancyCard>
           </Suspense>,
         ),
       );

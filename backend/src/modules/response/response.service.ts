@@ -1,0 +1,41 @@
+import ConflictError from "@/errors/ConflictError.js";
+
+import type { ResponseGetMine } from "./dto/response-get-mine.dto.test.js";
+import type ResponseRepository from "./response.repository.js";
+
+class ResponseService {
+  constructor(private readonly responseRepository: ResponseRepository) {}
+
+  async create(userId: string, vacancyId: string) {
+    const isResponseExists =
+      await this.responseRepository.existsByUserIdAndVacancyId(userId, vacancyId)
+    if (isResponseExists) {
+      throw new ConflictError('такой отклик уже существует')
+    }
+
+    return await this.responseRepository.create(userId, vacancyId)
+  }
+
+  async getMine(options: ResponseGetMine, userId: string) {
+    const data = await this.responseRepository.getByOptionsAndUserId(options, userId)
+
+    return data.map(info => {
+      return {
+        created_at: info.response_created_at,
+        user: {
+          name: info.user_name,
+          email: info.user_email,
+        },
+        company: {
+          name: info.company_name,
+        },
+        vacancy: {
+          title: info.vacancy_title,
+          location: info.vacancy_location,
+        },
+      }
+    })
+  }
+}
+
+export default ResponseService

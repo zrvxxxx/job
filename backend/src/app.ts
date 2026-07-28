@@ -9,6 +9,9 @@ import AuthService from './modules/auth/auth.service.js';
 import CompanyController from './modules/company/company.controller.js';
 import CompanyRepository from './modules/company/company.repository.js';
 import CompanyService from './modules/company/company.service.js';
+import ResponseController from './modules/response/response.controller.js';
+import ResponseRepository from './modules/response/response.repository.js';
+import ResponseService from './modules/response/response.service.js';
 import UserController from './modules/user/user.controller.js';
 import UserRepository from './modules/user/user.repository.js';
 import UserService from './modules/user/user.service.js';
@@ -40,6 +43,11 @@ const vacancyRepository = new VacancyRepository(pool);
 const vacancyService = new VacancyService(vacancyRepository);
 const vacancyController = new VacancyController(vacancyService);
 app.use('/vacancies', vacancyController.router);
+
+const responseRepository = new ResponseRepository(pool)
+const responseService = new ResponseService(responseRepository)
+const responseController = new ResponseController(responseService)
+app.use('/responses', responseController.router)
 
 app.use(error);
 
