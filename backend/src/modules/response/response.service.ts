@@ -1,6 +1,6 @@
 import ConflictError from "@/errors/ConflictError.js";
 
-import type { ResponseGetMine } from "./dto/response-get-mine.dto.test.js";
+import type { ResponseGetMine } from "./dto/response-get-mine.dto.js";
 import type ResponseRepository from "./response.repository.js";
 
 class ResponseService {

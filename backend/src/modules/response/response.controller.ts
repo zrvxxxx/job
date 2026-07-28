@@ -5,7 +5,7 @@ import type { AuthenticatedRequest } from '@/types/express.js';
 import asyncHandler from '@/utills/asyncHandler.js';
 
 import { responseCreateDto } from './dto/response-create.dto.js'
-import { responseGetMineDto } from './dto/response-get-mine.dto.test.js';
+import { responseGetMineDto } from './dto/response-get-mine.dto.js';
 import type ResponseService from "./response.service.js";
 
 class ResponseController {

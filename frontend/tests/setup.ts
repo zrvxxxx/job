@@ -13,3 +13,11 @@ afterEach(() => {
 });
 
 afterAll(() => server.close());
+
+class MockIntersectionObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+global.IntersectionObserver = MockIntersectionObserver as any;
