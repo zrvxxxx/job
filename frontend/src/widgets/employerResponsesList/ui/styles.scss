@@ -25,16 +25,5 @@
     grid-template-columns: repeat(auto-fill, minmax(m.rem(320), 1fr));
     gap: m.rem(24);
   }
-  
-  &__empty {
-    padding: m.rem(60) 0;
-    color: v.$primary-color;
-    font-size: m.rem(18);
-    border: v.$main-block-border;
-    border-radius: m.rem(8);
-    background-color: rgba(102, 102, 102, 0.05);
-    
-    @include m.flex-center(column);
-  }
 }
 

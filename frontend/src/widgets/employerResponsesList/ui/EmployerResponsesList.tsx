@@ -4,6 +4,8 @@ import ResponseCard from '@/entities/response';
 import useResponsesQuery from '@/entities/response/model/useResponsesQuery';
 import tokenStorage from '@/shared/lib/tokenStorage';
 
+import './styles.scss'
+
 const EmployerResponsesList = () => {
   const loadRef = useRef(null);
 
