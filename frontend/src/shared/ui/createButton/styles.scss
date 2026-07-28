@@ -5,10 +5,11 @@
   background-color: black;
 
   @include m.flex-center();
-  @include m.transition(bg-color);
 
   &:hover {
     background-color: white;
+    
+    @include m.transition(bg-color);
 
     & path {
       stroke: black;

@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router';
 
 import useUserStore from '@/entities/user/model/useUserStore';
+import PeopleSvg from '@/shared/ui/peopleSvg/PeopleSvg';
 
 import './styles.scss';
 
@@ -8,8 +9,18 @@ const Header = () => {
   const user = useUserStore((state) => state.user);
 
   const renderHeaderInfo = () => {
-    if (user) {
-      return <div className="header-info">{user.name}</div>;
+    if (!user) {
+      return (
+        <div className='header-user'>
+          <NavLink
+            className='header-user__responses'
+            to={'/employer/responses'}
+          >
+            <PeopleSvg />
+          </NavLink>
+          <div className="header-user__name">asdfasdfasdf</div>
+        </div>
+      );
     }
 
     return (
