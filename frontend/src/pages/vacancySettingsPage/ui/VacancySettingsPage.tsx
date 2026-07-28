@@ -1,7 +1,37 @@
-import './styles.scss'
+import { lazy, Suspense, useEffect } from 'react';
+import { useParams } from 'react-router';
+
+import useVacancyQuery from '@/entities/vacancy/model/useVacancyQuery';
+import VacancyInfoSkeleton from '@/widgets/vacancyInfo/ui/VacancyInfoSkeleton';
+
+import './styles.scss';
+
+const VacancyInfo = lazy(() => import('@/widgets/vacancyInfo/ui/VacancyInfo'));
 
 const VacancySettingsPage = () => {
-  return <>vacancy settings page</>
-}
+  const { id } = useParams();
 
-export default VacancySettingsPage
+  const { data } = useVacancyQuery(id);
+
+  useEffect(() => {
+    document.documentElement.classList.add('no-scroll');
+
+    return () => {
+      document.documentElement.classList.remove('no-scroll');
+    };
+  }, []);
+
+  if (!data || !data?.company) {
+    return null;
+  }
+
+  return (
+    <main className="vacancy-settings-page__main">
+      <Suspense fallback={<VacancyInfoSkeleton />}>
+        <VacancyInfo {...data} />
+      </Suspense>
+    </main>
+  );
+};
+
+export default VacancySettingsPage;
