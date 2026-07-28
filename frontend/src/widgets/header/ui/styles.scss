@@ -25,6 +25,9 @@
     gap: m.rem(20);
 
     &__responses {
+      width: 30px;
+      height: 30px;
+
       &:hover {
         & path {
           @include m.transition(stroke);
