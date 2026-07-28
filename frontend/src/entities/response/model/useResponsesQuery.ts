@@ -2,7 +2,9 @@ import { useInfiniteQuery } from "@tanstack/react-query"
 
 import responseAPI from "../api/responseAPI"
 
-const getData = async (offset: number, token: string) => {
+import type { Response } from "./types"
+
+const getData = async (offset: number, token: string): Promise<Response[] | null> => {
   const response = await responseAPI.get({
     limit: 20,
     offset,
@@ -13,7 +15,7 @@ const getData = async (offset: number, token: string) => {
 const useResponsesQuery = (token: string) => {
   return useInfiniteQuery({
     queryKey: ['responses'],
-    queryFn: ({ pageParam }) => getData(pageParam, token),
+    queryFn: async ({ pageParam }) => await getData(pageParam, token),
     initialPageParam: 0,
 
     getNextPageParam: (lastPage, pages) => {
