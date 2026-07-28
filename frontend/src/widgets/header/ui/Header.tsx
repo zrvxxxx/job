@@ -9,7 +9,7 @@ const Header = () => {
   const user = useUserStore((state) => state.user);
 
   const renderHeaderInfo = () => {
-    if (!user) {
+    if (user) {
       return (
         <div className='header-user'>
           <NavLink
@@ -18,7 +18,7 @@ const Header = () => {
           >
             <PeopleSvg />
           </NavLink>
-          <div className="header-user__name">asdfasdfasdf</div>
+          <div className="header-user__name">{user.name}</div>
         </div>
       );
     }
