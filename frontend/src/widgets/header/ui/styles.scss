@@ -25,11 +25,16 @@
     gap: m.rem(20);
 
     &__responses {
-      &:hover,
-      &:active {
+      &:hover {
         & path {
           @include m.transition(stroke);
           
+          stroke: v.$primary-color;
+        }
+      }
+
+      & .active {
+        & path {
           stroke: v.$primary-color;
         }
       }
