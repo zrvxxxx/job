@@ -72,7 +72,6 @@ const EmployerResponsesList = () => {
         </p>
       </header>
       <section className="employer-responses-list__list">
-        <ResponseCardSkeleton />
         {renderResponses()}
         <div ref={loadRef} />
       </section>
