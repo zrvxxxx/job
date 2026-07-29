@@ -1,11 +1,11 @@
-import DeleteButton from "@/shared/ui/deleteButton"
+import DeleteButton from '@/shared/ui/deleteButton';
 
-import useDeleteVacancy from "../model/useDeleteVacancy"
+import useDeleteVacancy from '../model/useDeleteVacancy';
 
 const VacancyDeleteButton = () => {
-  const { onClick } = useDeleteVacancy()
-  
-  return <DeleteButton onClick={onClick} />
-}
+  const { onClick } = useDeleteVacancy();
 
-export default VacancyDeleteButton
+  return <DeleteButton onClick={onClick} />;
+};
+
+export default VacancyDeleteButton;

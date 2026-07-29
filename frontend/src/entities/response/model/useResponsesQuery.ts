@@ -18,8 +18,8 @@ const getData = async (offset: number, token: string): Promise<Response[] | null
 };
 
 const useResponsesQuery = () => {
-  const token = tokenStorage.get()
-  
+  const token = tokenStorage.get();
+
   return useInfiniteQuery({
     queryKey: ['responses'],
     queryFn: async ({ pageParam }) => await getData(pageParam, token),

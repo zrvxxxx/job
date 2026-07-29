@@ -1,39 +1,39 @@
-import { useMutation } from "@tanstack/react-query"
-import { useNavigate, useParams } from "react-router"
+import { useMutation } from '@tanstack/react-query';
+import { useNavigate, useParams } from 'react-router';
 
-import vacancyAPI from "@/entities/vacancy/api/vacancyAPI"
-import tokenStorage from "@/shared/lib/tokenStorage"
+import vacancyAPI from '@/entities/vacancy/api/vacancyAPI';
+import tokenStorage from '@/shared/lib/tokenStorage';
 
 const useDeleteVacancy = () => {
-  const { id: vacancyId } = useParams()
-  
-  const navigate = useNavigate()
-  
+  const { id: vacancyId } = useParams();
+
+  const navigate = useNavigate();
+
   const mutation = useMutation({
     mutationFn: async (token: string) => {
-      const response = await vacancyAPI.delete(vacancyId, token)
+      const response = await vacancyAPI.delete(vacancyId, token);
       if (!response.success) {
-        throw new Error()
+        throw new Error();
       }
 
-      return response
+      return response;
     },
 
-    onSuccess: () => navigate('/employer')
-  })
-  
+    onSuccess: () => navigate('/employer'),
+  });
+
   const onClick = async () => {
-    const token = tokenStorage.get()
+    const token = tokenStorage.get();
     if (!token) {
       navigate('/user/login');
     }
-    
-    await mutation.mutateAsync(token)
-  }
+
+    await mutation.mutateAsync(token);
+  };
 
   return {
-    onClick
-  }
-}
+    onClick,
+  };
+};
 
-export default useDeleteVacancy
+export default useDeleteVacancy;

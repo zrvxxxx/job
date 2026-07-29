@@ -79,12 +79,12 @@ class VacancyService {
   }
 
   async delete(vacancyId: string, userId: string) {
-    const isVacancyOwner = await this.vacancyRepository.existsByIdAndUserId(vacancyId, userId)
+    const isVacancyOwner = await this.vacancyRepository.existsByIdAndUserId(vacancyId, userId);
     if (!isVacancyOwner) {
-      throw new ForbiddenError('вы не имеете прав на удаление этой вакансии')
+      throw new ForbiddenError('вы не имеете прав на удаление этой вакансии');
     }
-    
-    return await this.vacancyRepository.delete(vacancyId)
+
+    return await this.vacancyRepository.delete(vacancyId);
   }
 }
 

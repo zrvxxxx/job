@@ -1,1 +1,1 @@
-export { default } from './ui/VacancyDeleteButton'
+export { default } from './ui/VacancyDeleteButton';

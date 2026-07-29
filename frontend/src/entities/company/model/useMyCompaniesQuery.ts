@@ -10,8 +10,8 @@ const getMyCompanies = async (token: string) => {
 };
 
 const useMyCompanyQuery = () => {
-  const token = tokenStorage.get()
-  
+  const token = tokenStorage.get();
+
   return useQuery({
     queryKey: ['my-companies'],
     queryFn: () => getMyCompanies(token),

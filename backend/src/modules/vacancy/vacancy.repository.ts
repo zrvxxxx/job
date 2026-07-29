@@ -90,15 +90,15 @@ class VacancyRepository {
           ON v.company_id = c.id
         WHERE v.id = $1 AND c.owner_user_id = $2
       )
-    `
-    const { rows } = await this.pool.query(query, [vacancyId, userId])
-    return rows[0].exists
+    `;
+    const { rows } = await this.pool.query(query, [vacancyId, userId]);
+    return rows[0].exists;
   }
-  
+
   async delete(vacancyId: string) {
-    const query = 'DELETE FROM vacancies WHERE id = $1 RETURNING *'
-    const { rows } = await this.pool.query(query, [vacancyId])
-    return rows[0]
+    const query = 'DELETE FROM vacancies WHERE id = $1 RETURNING *';
+    const { rows } = await this.pool.query(query, [vacancyId]);
+    return rows[0];
   }
 }
 

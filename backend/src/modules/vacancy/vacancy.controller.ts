@@ -24,7 +24,7 @@ class VacancyController {
     this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)));
     this.router.get('/:id', asyncHandler(this.getWithCompany.bind(this)));
     this.router.post('/', authenticate, asyncHandler(this.create.bind(this)));
-    this.router.delete('/:id', authenticate, asyncHandler(this.delete.bind(this)))
+    this.router.delete('/:id', authenticate, asyncHandler(this.delete.bind(this)));
   }
 
   async create(req: AuthenticatedRequest, res: Response) {
@@ -72,12 +72,12 @@ class VacancyController {
   }
 
   async delete(req: AuthenticatedRequest, res: Response) {
-    const userId = req.user.userId
+    const userId = req.user.userId;
 
-    const vacancyId = deleteVacancyDto(req.params).id
+    const vacancyId = deleteVacancyDto(req.params).id;
 
-    const deletedVacancy = await this.vacancyService.delete(vacancyId, userId)
-    
+    const deletedVacancy = await this.vacancyService.delete(vacancyId, userId);
+
     res.status(200).json({
       success: true,
       data: deletedVacancy,

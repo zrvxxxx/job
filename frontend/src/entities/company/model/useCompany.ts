@@ -9,8 +9,8 @@ const getCompany = async (companyId: string) => {
 };
 
 const useCompany = () => {
-  const { id: companyId } = useParams()
-  
+  const { id: companyId } = useParams();
+
   return useQuery({
     queryKey: ['company', companyId],
     queryFn: () => getCompany(companyId),

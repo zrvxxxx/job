@@ -10,8 +10,8 @@ const getVacancyAndCompanyData = async (vacancyId: string) => {
 };
 
 const useVacancyQuery = () => {
-  const { id: vacancyId } = useParams()
-  
+  const { id: vacancyId } = useParams();
+
   return useQuery({
     queryKey: ['vacancy', vacancyId],
     queryFn: async () => await getVacancyAndCompanyData(vacancyId),

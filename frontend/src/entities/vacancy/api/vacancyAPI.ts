@@ -26,8 +26,8 @@ const vacancyAPI = {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
-    })
-    return await response.json()
+    });
+    return await response.json();
   },
 };
 

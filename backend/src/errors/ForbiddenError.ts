@@ -1,9 +1,9 @@
-import AppError from "./AppError.js";
+import AppError from './AppError.js';
 
 class ForbiddenError extends AppError {
   constructor(message: string) {
-    super(403, message)
+    super(403, message);
   }
 }
 
-export default ForbiddenError
+export default ForbiddenError;

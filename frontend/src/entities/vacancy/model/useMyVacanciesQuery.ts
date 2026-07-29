@@ -10,8 +10,8 @@ const getMyVacancies = async (token: string) => {
 };
 
 const useMyVacanciesQuery = () => {
-  const token = tokenStorage.get()
-  
+  const token = tokenStorage.get();
+
   return useQuery({
     queryKey: ['my-vacancies'],
     queryFn: () => getMyVacancies(token),
