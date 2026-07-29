@@ -17,9 +17,7 @@ const VacancyCard = ({ vacancy, children }: VacancyCardProps) => {
         <div className="vacancy-card__salary">{salary}</div>
       </div>
       <div className="vacancy-card__location">{editedLocation}</div>
-      <div className="vacancy-card__controllers">
-        {children}
-      </div>
+      <div className="vacancy-card__controllers">{children}</div>
     </article>
   );
 };

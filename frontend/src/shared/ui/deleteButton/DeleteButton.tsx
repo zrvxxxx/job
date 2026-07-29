@@ -1,4 +1,4 @@
-import './styles.scss'
+import './styles.scss';
 
 const DeleteButton = ({ onClick }: { onClick: () => void }) => {
   return (

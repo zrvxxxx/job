@@ -4,7 +4,7 @@
 
   @include m.flex-center(column);
 
-  &>button {
+  & > button {
     position: fixed;
     right: 50px;
     bottom: 50px;

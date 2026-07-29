@@ -1,6 +1,6 @@
 import useCreateResponse from '../model/useCreateResponse';
 
-import './styles.scss'
+import './styles.scss';
 
 const RespondButton = ({ vacancyId }: { vacancyId: string }) => {
   const { onClick } = useCreateResponse(vacancyId);

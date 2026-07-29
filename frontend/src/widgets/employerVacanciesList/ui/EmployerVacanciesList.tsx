@@ -15,7 +15,7 @@ const EmployerVacanciesList = () => {
   const token = tokenStorage.get();
 
   const vacanciesQuery = useMyVacanciesQuery(token as string);
-  
+
   const renderVacancies = () => {
     return vacanciesQuery.data?.map((vacancy: VacancyWithCompanyName) => {
       return (
@@ -32,7 +32,7 @@ const EmployerVacanciesList = () => {
     <section className="employer-dashboard__vacancies">
       <div className="employer-dashboard__vacancies-header">
         <h2>Мои вакансии:</h2>
-        <CreateLink to='/vacancy/create' />
+        <CreateLink to="/vacancy/create" />
       </div>
       <div className="employer-dashboard__my-vacancies">{renderVacancies()}</div>
     </section>

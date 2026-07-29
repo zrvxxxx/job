@@ -1,19 +1,13 @@
-import { Link } from 'react-router'
+import { Link } from 'react-router';
 
-import './styles.scss'
+import './styles.scss';
 
-const MainLink = ({
-  to,
-  children
-}: {
-  to: string,
-  children?: React.ReactNode
-}) => {
+const MainLink = ({ to, children }: { to: string; children?: React.ReactNode }) => {
   return (
     <Link to={to} className="main-link">
       {children}
     </Link>
-  )
-}
+  );
+};
 
-export default MainLink
+export default MainLink;

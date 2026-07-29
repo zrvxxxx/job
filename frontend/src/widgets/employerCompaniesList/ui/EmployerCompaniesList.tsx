@@ -32,7 +32,7 @@ const EmployerCompaniesList = () => {
     <section className="employer-dashboard__companies">
       <div className="employer-dashboard__companies-header">
         <h2>Мои компании:</h2>
-        <CreateLink to='/company/register' />
+        <CreateLink to="/company/register" />
       </div>
       <div className="employer-dashboard__my-companies">{renderCompanies()}</div>
     </section>

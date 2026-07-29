@@ -71,11 +71,12 @@ const router = createBrowserRouter([
               {
                 path: 'settings',
                 async lazy() {
-                  const { default: VacancySettingsPage } = await import('@/pages/vacancySettingsPage');
+                  const { default: VacancySettingsPage } =
+                    await import('@/pages/vacancySettingsPage');
                   return { Component: VacancySettingsPage };
                 },
-              }
-            ]
+              },
+            ],
           },
         ],
       },
