@@ -5,10 +5,11 @@ import type { VacancyWithCompanyName } from '@/entities/vacancy/model/types';
 import useMyVacanciesQuery from '@/entities/vacancy/model/useMyVacanciesQuery';
 import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
-import CreateButton from '@/shared/ui/createButton/CreateButton';
 
 import './styles.scss';
 
+const Button = lazy(() => import('@/shared/ui/button'));
+const CreateButton = lazy(() => import('@/shared/ui/createButton/CreateButton'));
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
 
 const EmployerVacanciesList = () => {
@@ -26,7 +27,9 @@ const EmployerVacanciesList = () => {
     return vacanciesQuery.data?.map((vacancy: VacancyWithCompanyName) => {
       return (
         <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
-          <VacancyCard vacancy={vacancy} key={vacancy.id} />
+          <VacancyCard vacancy={vacancy} key={vacancy.id}>
+            <Button onClick={() => navigate(`/vacancy/${vacancy.id}/settings`)}>Настройки</Button>
+          </VacancyCard>
         </Suspense>
       );
     });
