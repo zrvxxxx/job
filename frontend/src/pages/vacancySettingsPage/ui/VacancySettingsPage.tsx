@@ -7,6 +7,7 @@ import VacancyInfoSkeleton from '@/widgets/vacancyInfo/ui/VacancyInfoSkeleton';
 import './styles.scss';
 
 const VacancyInfo = lazy(() => import('@/widgets/vacancyInfo/ui/VacancyInfo'));
+const DeleteButton = lazy(() => import('@/shared/ui/deleteButton'));
 
 const VacancySettingsPage = () => {
   const { id } = useParams();
@@ -30,6 +31,7 @@ const VacancySettingsPage = () => {
       <Suspense fallback={<VacancyInfoSkeleton />}>
         <VacancyInfo {...data} />
       </Suspense>
+      <DeleteButton onClick={() => console.log('delete')} />
     </main>
   );
 };

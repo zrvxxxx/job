@@ -5,8 +5,8 @@ const DeleteButton = ({ onClick }: { onClick: () => void }) => {
     <button onClick={onClick} className="delete-button" title="удаление">
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        width="30"
-        height="30"
+        width="45"
+        height="45"
         fill="none"
         viewBox="0 0 24 24"
       >
