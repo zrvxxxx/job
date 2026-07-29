@@ -18,6 +18,17 @@ const vacancyAPI = {
     const response = await fetch(`/api/vacancies/${vacancyId}`);
     return await response.json();
   },
+
+  async delete(vacancyId: string, token: string) {
+    const response = await fetch(`/api/vacancies/${vacancyId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+    })
+    return await response.json()
+  },
 };
 
 export default vacancyAPI;

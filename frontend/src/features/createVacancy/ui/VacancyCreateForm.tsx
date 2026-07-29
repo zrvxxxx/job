@@ -3,7 +3,6 @@ import { useForm } from 'react-hook-form';
 
 import type { Company } from '@/entities/company/model/types';
 import useMyCompanyQuery from '@/entities/company/model/useMyCompaniesQuery';
-import tokenStorage from '@/shared/lib/tokenStorage';
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 import useCreateVacancy from '../model/useCreateVacancy';
@@ -15,9 +14,7 @@ import {
 import './styles.scss';
 
 const VacancyCreateForm = () => {
-  const token = tokenStorage.get();
-
-  const myCompaniesQuery = useMyCompanyQuery(token);
+  const myCompaniesQuery = useMyCompanyQuery();
 
   const {
     register,

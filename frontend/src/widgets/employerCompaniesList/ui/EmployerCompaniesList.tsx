@@ -3,7 +3,6 @@ import { lazy, Suspense } from 'react';
 import type { Company } from '@/entities/company/model/types';
 import useMyCompanyQuery from '@/entities/company/model/useMyCompaniesQuery';
 import CompanyCardSkeleton from '@/entities/company/ui/CompanyCardSkeleton';
-import tokenStorage from '@/shared/lib/tokenStorage';
 
 import './styles.scss';
 
@@ -12,9 +11,7 @@ const CreateLink = lazy(() => import('@/shared/ui/createLink'));
 const MainLink = lazy(() => import('@/shared/ui/mainLink'));
 
 const EmployerCompaniesList = () => {
-  const token = tokenStorage.get();
-
-  const companiesQuery = useMyCompanyQuery(token as string);
+  const companiesQuery = useMyCompanyQuery();
 
   const renderCompanies = () => {
     return companiesQuery.data?.map((company: Company) => {

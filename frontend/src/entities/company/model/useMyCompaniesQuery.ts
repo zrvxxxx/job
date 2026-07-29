@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
+import tokenStorage from '@/shared/lib/tokenStorage';
+
 import companyAPI from '../api/companyAPI';
 
 const getMyCompanies = async (token: string) => {
@@ -7,7 +9,9 @@ const getMyCompanies = async (token: string) => {
   return response.data ?? null;
 };
 
-const useMyCompanyQuery = (token: string) => {
+const useMyCompanyQuery = () => {
+  const token = tokenStorage.get()
+  
   return useQuery({
     queryKey: ['my-companies'],
     queryFn: () => getMyCompanies(token),

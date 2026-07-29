@@ -6,10 +6,11 @@ import type { AuthenticatedRequest } from '@/types/express.js';
 import asyncHandler from '@/utills/asyncHandler.js';
 
 import { VacancyCreateDto } from './dto/vacancy-create.dto.js';
+import { deleteVacancyDto } from './dto/vacancy-delete.dto.js';
 import { getVacancyByIdDto } from './dto/vacancy-get-with-company.dto.js';
 import { vacancyGetDto } from './dto/vacancy-get.dto.js';
 import type VacancyService from './vacancy.service.js';
-import type { GetWithCompanyRequest } from './vacancy.types.js';
+import type { RequestWithId } from './vacancy.types.js';
 
 class VacancyController {
   public readonly router = Router();
@@ -23,6 +24,7 @@ class VacancyController {
     this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)));
     this.router.get('/:id', asyncHandler(this.getWithCompany.bind(this)));
     this.router.post('/', authenticate, asyncHandler(this.create.bind(this)));
+    this.router.delete('/:id', authenticate, asyncHandler(this.delete.bind(this)))
   }
 
   async create(req: AuthenticatedRequest, res: Response) {
@@ -58,7 +60,7 @@ class VacancyController {
     });
   }
 
-  async getWithCompany(req: Request<GetWithCompanyRequest>, res: Response) {
+  async getWithCompany(req: Request<RequestWithId>, res: Response) {
     const id = getVacancyByIdDto(req.params).id;
 
     const vacancyAndCompanyData = await this.vacancyService.getWithCompany(id);
@@ -66,6 +68,19 @@ class VacancyController {
     res.status(200).json({
       success: true,
       data: vacancyAndCompanyData,
+    });
+  }
+
+  async delete(req: AuthenticatedRequest, res: Response) {
+    const userId = req.user.userId
+
+    const vacancyId = deleteVacancyDto(req.params).id
+
+    const deletedVacancy = await this.vacancyService.delete(vacancyId, userId)
+    
+    res.status(200).json({
+      success: true,
+      data: deletedVacancy,
     });
   }
 }

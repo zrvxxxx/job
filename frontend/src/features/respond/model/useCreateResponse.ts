@@ -8,12 +8,7 @@ const useCreateResponse = (vacancyId: string) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: async () => {
-      const token = tokenStorage.get();
-      if (!token) {
-        navigate('/user/login');
-      }
-
+    mutationFn: async (token: string) => {
       const response = await responseAPI.create(vacancyId, token);
       if (!response.success) {
         throw new Error(response.message);
@@ -33,7 +28,12 @@ const useCreateResponse = (vacancyId: string) => {
   });
 
   const onClick = async () => {
-    mutation.mutateAsync();
+    const token = tokenStorage.get();
+    if (!token) {
+      navigate('/user/login');
+    }
+
+    mutation.mutateAsync(token);
   };
 
   return {

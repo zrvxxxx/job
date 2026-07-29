@@ -3,7 +3,6 @@ import { lazy, Suspense } from 'react';
 import type { VacancyWithCompanyName } from '@/entities/vacancy/model/types';
 import useMyVacanciesQuery from '@/entities/vacancy/model/useMyVacanciesQuery';
 import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
-import tokenStorage from '@/shared/lib/tokenStorage';
 
 import './styles.scss';
 
@@ -12,9 +11,7 @@ const CreateLink = lazy(() => import('@/shared/ui/createLink'));
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
 
 const EmployerVacanciesList = () => {
-  const token = tokenStorage.get();
-
-  const vacanciesQuery = useMyVacanciesQuery(token as string);
+  const vacanciesQuery = useMyVacanciesQuery();
 
   const renderVacancies = () => {
     return vacanciesQuery.data?.map((vacancy: VacancyWithCompanyName) => {
