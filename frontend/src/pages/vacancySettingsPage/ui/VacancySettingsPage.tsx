@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { useParams } from 'react-router';
 
 import useVacancyQuery from '@/entities/vacancy/model/useVacancyQuery';
 import VacancyInfoSkeleton from '@/widgets/vacancyInfo/ui/VacancyInfoSkeleton';
@@ -10,9 +9,7 @@ const VacancyInfo = lazy(() => import('@/widgets/vacancyInfo'));
 const VacancyDeleteButton = lazy(() => import('@/features/deleteVacancy'));
 
 const VacancySettingsPage = () => {
-  const { id } = useParams();
-
-  const { data } = useVacancyQuery(id);
+  const { data } = useVacancyQuery();
 
   useEffect(() => {
     document.documentElement.classList.add('no-scroll');
@@ -31,7 +28,7 @@ const VacancySettingsPage = () => {
       <Suspense fallback={<VacancyInfoSkeleton />}>
         <VacancyInfo {...data} />
       </Suspense>
-      <VacancyDeleteButton vacancyId={id} />
+      <VacancyDeleteButton />
     </main>
   );
 };

@@ -1,10 +1,12 @@
 import { useMutation } from "@tanstack/react-query"
-import { useNavigate } from "react-router"
+import { useNavigate, useParams } from "react-router"
 
 import vacancyAPI from "@/entities/vacancy/api/vacancyAPI"
 import tokenStorage from "@/shared/lib/tokenStorage"
 
-const useDeleteVacancy = (vacancyId: string) => {
+const useDeleteVacancy = () => {
+  const { id: vacancyId } = useParams()
+  
   const navigate = useNavigate()
   
   const mutation = useMutation({
