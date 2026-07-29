@@ -1,11 +1,9 @@
-import { Link } from 'react-router';
-
 import type { Company } from '../model/types';
 
 import './styles.scss';
 
-const CompanyCard = ({ company }: { company: Company }) => {
-  const { id, name, createdAt } = company;
+const CompanyCard = ({ company, children }: { company: Company; children?: React.ReactNode }) => {
+  const { name, createdAt } = company;
 
   return (
     <article className="company-card">
@@ -15,11 +13,7 @@ const CompanyCard = ({ company }: { company: Company }) => {
           Создана: {new Date(createdAt).toLocaleDateString('ru-RU')}
         </p>
       </div>
-      <div className="company-card__actions">
-        <Link to={`/company/${id}`} className="secondary-button">
-          Подробнее
-        </Link>
-      </div>
+      <div className="company-card__actions">{children}</div>
     </article>
   );
 };

@@ -9,6 +9,7 @@ import './styles.scss';
 
 const CompanyCard = lazy(() => import('@/entities/company'));
 const CreateLink = lazy(() => import('@/shared/ui/createLink'));
+const MainLink = lazy(() => import('@/shared/ui/mainLink'));
 
 const EmployerCompaniesList = () => {
   const token = tokenStorage.get();
@@ -19,7 +20,9 @@ const EmployerCompaniesList = () => {
     return companiesQuery.data?.map((company: Company) => {
       return (
         <Suspense key={company.id} fallback={<CompanyCardSkeleton />}>
-          <CompanyCard company={company} key={company.id} />
+          <CompanyCard company={company} key={company.id}>
+            <MainLink to={`/company/${company.id}`}>Подробнее</MainLink>
+          </CompanyCard>
         </Suspense>
       );
     });
