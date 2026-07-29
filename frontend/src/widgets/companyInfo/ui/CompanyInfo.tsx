@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
+import { useNavigate } from 'react-router';
 
 import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
 
@@ -7,8 +8,11 @@ import type { CompanyInfoProps } from '../model/types';
 import './styles.scss';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
+const Button = lazy(() => import('@/shared/ui/button'));
 
 const CompanyInfo = ({ name, description, vacancies }: CompanyInfoProps) => {
+  const navigate = useNavigate()
+  
   const [mode, setMode] = useState<'about' | 'vacancies'>('about');
 
   const renderContent = () => {
@@ -23,7 +27,9 @@ const CompanyInfo = ({ name, description, vacancies }: CompanyInfoProps) => {
     return vacancies.map((vacancy) => {
       return (
         <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
-          <VacancyCard key={vacancy.id} vacancy={vacancy} />
+          <VacancyCard key={vacancy.id} vacancy={vacancy}>
+            <Button onClick={() => navigate(`/vacancy/${vacancy.id}`)}>Подробнее</Button>
+          </VacancyCard>
         </Suspense>
       );
     });
