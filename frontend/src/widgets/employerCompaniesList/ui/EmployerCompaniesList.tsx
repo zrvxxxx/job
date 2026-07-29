@@ -5,7 +5,7 @@ import type { Company } from '@/entities/company/model/types';
 import useMyCompanyQuery from '@/entities/company/model/useMyCompaniesQuery';
 import CompanyCardSkeleton from '@/entities/company/ui/CompanyCardSkeleton';
 import tokenStorage from '@/shared/lib/tokenStorage';
-import CreateButton from '@/shared/ui/createButton';
+import CreateButton from '@/shared/ui/createLink';
 
 import './styles.scss';
 

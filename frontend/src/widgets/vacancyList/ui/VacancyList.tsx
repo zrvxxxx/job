@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router';
 
 import type { VacancyWithCompanyName } from '@/entities/vacancy/model/types';
 import useVacanciesQuery from '@/entities/vacancy/model/useVacanciesQuery';
@@ -9,11 +8,9 @@ import './styles.scss';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
 const RespondButton = lazy(() => import('@/features/respond'));
-const Button = lazy(() => import('@/shared/ui/button'));
+const Button = lazy(() => import('@/shared/ui/mainLink'));
 
 const VacancyList = () => {
-  const navigate = useNavigate()
-  
   const loaderRef = useRef(null);
 
   const { data, fetchNextPage, hasNextPage } = useVacanciesQuery();
@@ -27,7 +24,7 @@ const VacancyList = () => {
           <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
             <VacancyCard key={vacancy.id} vacancy={vacancy}>
               <RespondButton vacancyId={vacancy.id} />
-              <Button onClick={() => navigate(`/vacancy/${vacancy.id}`)}>Подробнее</Button>
+              <Button to={`/vacancy/${vacancy.id}`}>Подробнее</Button>
             </VacancyCard>
           </Suspense>,
         ),
