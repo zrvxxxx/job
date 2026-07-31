@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
 import type { Company } from '@/entities/company/model/types';
@@ -14,21 +15,37 @@ import {
 import './styles.scss';
 
 const VacancyCreateForm = () => {
-  const myCompaniesQuery = useMyCompanyQuery();
+  const { data } = useMyCompanyQuery();
 
   const {
     register,
     handleSubmit,
     setError,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<VacancyCreateFormType>({
     resolver: zodResolver(VacancyCreateFormSchema),
+    defaultValues: {
+      title: '',
+      salary: '',
+      location: '',
+      description: '',
+      companyId: '',
+    }
   });
 
   const { onSubmit } = useCreateVacancy(setError);
 
+  useEffect(() => {
+    if (data && data.length > 0) {
+      reset({
+        companyId: data[0].id
+      })
+    }
+  }, [data, reset])
+
   const renderMyCompanies = () => {
-    return myCompaniesQuery.data?.map((company: Company) => {
+    return data?.map((company: Company) => {
       return (
         <option key={company.id} value={company.id}>
           {company.name}
