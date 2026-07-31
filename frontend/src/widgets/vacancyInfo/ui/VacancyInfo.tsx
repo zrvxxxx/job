@@ -1,8 +1,13 @@
-import CompanyCard from '@/entities/company';
+import { lazy, Suspense } from 'react';
+
+import CompanyCardSkeleton from '@/entities/company/ui/CompanyCardSkeleton';
 
 import type { VacancyInfoProps } from '../model/types';
 
 import './styles.scss';
+
+const CompanyCard = lazy(() => import('@/entities/company'));
+const MainLink = lazy(() => import('@/shared/ui/mainLink'));
 
 const VacancyInfo = (props: VacancyInfoProps) => {
   const { title, salary, location, description, createdAt, company } = props;
@@ -32,7 +37,11 @@ const VacancyInfo = (props: VacancyInfoProps) => {
       </section>
       <section className="vacancy-info__company">
         <h2>Компания</h2>
-        <CompanyCard company={company} />
+        <Suspense fallback={<CompanyCardSkeleton />}>
+          <CompanyCard company={company}>
+            <MainLink to={`/company/${company.id}`}>Подробнее</MainLink>
+          </CompanyCard>
+        </Suspense>
       </section>
     </section>
   );

@@ -1,4 +1,5 @@
 import ConflictError from '@/errors/ConflictError.js';
+import ForbiddenError from '@/errors/ForbiddenError.js';
 
 import type { CreateVacancy } from './dto/vacancy-create.dto.js';
 import type { VacancyGet } from './dto/vacancy-get.dto.js';
@@ -75,6 +76,15 @@ class VacancyService {
         createdAt: company_created_at,
       },
     };
+  }
+
+  async delete(vacancyId: string, userId: string) {
+    const isVacancyOwner = await this.vacancyRepository.existsByIdAndUserId(vacancyId, userId);
+    if (!isVacancyOwner) {
+      throw new ForbiddenError('вы не имеете прав на удаление этой вакансии');
+    }
+
+    return await this.vacancyRepository.delete(vacancyId);
   }
 }
 

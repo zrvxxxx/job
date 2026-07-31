@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useParams } from 'react-router';
 
 import companyAPI from '../api/companyAPI';
 
@@ -7,7 +8,9 @@ const getCompany = async (companyId: string) => {
   return response.data ?? null;
 };
 
-const useCompany = (companyId: string) => {
+const useCompany = () => {
+  const { id: companyId } = useParams();
+
   return useQuery({
     queryKey: ['company', companyId],
     queryFn: () => getCompany(companyId),

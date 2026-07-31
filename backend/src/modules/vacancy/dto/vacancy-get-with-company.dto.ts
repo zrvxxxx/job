@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { GetWithCompanyRequest } from '../vacancy.types.js';
+import type { RequestWithId } from '../vacancy.types.js';
 
 export const GetVacancyByIdSchema = z.object({
   id: z.guid(),
@@ -8,6 +8,6 @@ export const GetVacancyByIdSchema = z.object({
 
 export type GetVacancyById = z.infer<typeof GetVacancyByIdSchema>;
 
-export const getVacancyByIdDto = (params: GetWithCompanyRequest) => {
+export const getVacancyByIdDto = (params: RequestWithId) => {
   return GetVacancyByIdSchema.parse(params);
 };

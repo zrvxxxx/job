@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { useParams } from 'react-router';
 
 import useCompany from '@/entities/company/model/useCompany';
 import Container from '@/shared/ui/container';
@@ -10,9 +9,7 @@ import './styles.scss';
 const CompanyInfo = lazy(() => import('@/widgets/companyInfo'));
 
 const CompanyPage = () => {
-  const { id } = useParams();
-
-  const { data } = useCompany(id);
+  const { data } = useCompany();
 
   useEffect(() => {
     document.documentElement.classList.add('no-scroll');

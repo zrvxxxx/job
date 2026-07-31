@@ -1,5 +1,7 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 
+import tokenStorage from '@/shared/lib/tokenStorage';
+
 import responseAPI from '../api/responseAPI';
 
 import type { Response } from './types';
@@ -15,7 +17,9 @@ const getData = async (offset: number, token: string): Promise<Response[] | null
   return response.data ?? null;
 };
 
-const useResponsesQuery = (token: string) => {
+const useResponsesQuery = () => {
+  const token = tokenStorage.get();
+
   return useInfiniteQuery({
     queryKey: ['responses'],
     queryFn: async ({ pageParam }) => await getData(pageParam, token),

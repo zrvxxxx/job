@@ -1,3 +1,3 @@
-export interface GetWithCompanyRequest {
+export interface RequestWithId {
   id?: string;
 }

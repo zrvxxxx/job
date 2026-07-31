@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
+import tokenStorage from '@/shared/lib/tokenStorage';
+
 import vacancyAPI from '../api/vacancyAPI';
 
 const getMyVacancies = async (token: string) => {
@@ -7,7 +9,9 @@ const getMyVacancies = async (token: string) => {
   return response.data ?? null;
 };
 
-const useMyVacanciesQuery = (token: string) => {
+const useMyVacanciesQuery = () => {
+  const token = tokenStorage.get();
+
   return useQuery({
     queryKey: ['my-vacancies'],
     queryFn: () => getMyVacancies(token),

@@ -1,9 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
 import type { Company } from '@/entities/company/model/types';
-import useMyCompanyQuery from '@/entities/company/model/useMyCompaniesQuery';
-import tokenStorage from '@/shared/lib/tokenStorage';
+import useMyCompaniesQuery from '@/entities/company/model/useMyCompaniesQuery';
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 import useCreateVacancy from '../model/useCreateVacancy';
@@ -15,23 +15,37 @@ import {
 import './styles.scss';
 
 const VacancyCreateForm = () => {
-  const token = tokenStorage.get();
-
-  const myCompaniesQuery = useMyCompanyQuery(token);
+  const { data } = useMyCompaniesQuery();
 
   const {
     register,
     handleSubmit,
     setError,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<VacancyCreateFormType>({
     resolver: zodResolver(VacancyCreateFormSchema),
+    defaultValues: {
+      title: '',
+      salary: '',
+      location: '',
+      description: '',
+      companyId: '',
+    },
   });
 
   const { onSubmit } = useCreateVacancy(setError);
 
+  useEffect(() => {
+    if (data && data.length > 0) {
+      reset({
+        companyId: data[0].id,
+      });
+    }
+  }, [data, reset]);
+
   const renderMyCompanies = () => {
-    return myCompaniesQuery.data?.map((company: Company) => {
+    return data?.map((company: Company) => {
       return (
         <option key={company.id} value={company.id}>
           {company.name}

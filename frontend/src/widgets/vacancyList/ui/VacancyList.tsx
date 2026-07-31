@@ -8,6 +8,7 @@ import './styles.scss';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
 const RespondButton = lazy(() => import('@/features/respond'));
+const Button = lazy(() => import('@/shared/ui/mainLink'));
 
 const VacancyList = () => {
   const loaderRef = useRef(null);
@@ -23,6 +24,7 @@ const VacancyList = () => {
           <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
             <VacancyCard key={vacancy.id} vacancy={vacancy}>
               <RespondButton vacancyId={vacancy.id} />
+              <Button to={`/vacancy/${vacancy.id}`}>Подробнее</Button>
             </VacancyCard>
           </Suspense>,
         ),

@@ -1,8 +1,10 @@
+import { Link } from 'react-router';
+
 import './styles.scss';
 
-const CreateButton = ({ onClick }) => {
+const CreateLink = ({ to }: { to: string }) => {
   return (
-    <button onClick={() => onClick()} className="create-button">
+    <Link to={to} className="create-link">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="20"
@@ -18,8 +20,8 @@ const CreateButton = ({ onClick }) => {
           d="M4 12h16m-8-8v16"
         />
       </svg>
-    </button>
+    </Link>
   );
 };
 
-export default CreateButton;
+export default CreateLink;

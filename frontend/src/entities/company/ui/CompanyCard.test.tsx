@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { queryClient } from '@/app/queryClient';
+import MainLink from '@/shared/ui/mainLink';
 
 import CompanyCard from './CompanyCard';
 
@@ -20,7 +21,9 @@ describe('CompanyCard', () => {
     render(
       <MemoryRouter>
         <QueryClientProvider client={queryClient}>
-          <CompanyCard company={company} />
+          <CompanyCard company={company}>
+            <MainLink to="">Подробнее</MainLink>
+          </CompanyCard>
         </QueryClientProvider>
       </MemoryRouter>,
     );

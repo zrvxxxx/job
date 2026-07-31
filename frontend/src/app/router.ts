@@ -60,10 +60,23 @@ const router = createBrowserRouter([
           },
           {
             path: ':id',
-            async lazy() {
-              const { default: VacancyPage } = await import('@/pages/vacancyPage');
-              return { Component: VacancyPage };
-            },
+            children: [
+              {
+                index: true,
+                async lazy() {
+                  const { default: VacancyPage } = await import('@/pages/vacancyPage');
+                  return { Component: VacancyPage };
+                },
+              },
+              {
+                path: 'settings',
+                async lazy() {
+                  const { default: VacancySettingsPage } =
+                    await import('@/pages/vacancySettingsPage');
+                  return { Component: VacancySettingsPage };
+                },
+              },
+            ],
           },
         ],
       },

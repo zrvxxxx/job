@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 
 import useResponsesQuery from '@/entities/response/model/useResponsesQuery';
 import ResponseCardSkeleton from '@/entities/response/ui/ResponseCardSkeleton';
-import tokenStorage from '@/shared/lib/tokenStorage';
 
 import './styles.scss';
 
@@ -11,9 +10,7 @@ const ResponseCard = lazy(() => import('@/entities/response'));
 const EmployerResponsesList = () => {
   const loadRef = useRef(null);
 
-  const token = tokenStorage.get();
-
-  const { data, fetchNextPage, hasNextPage } = useResponsesQuery(token);
+  const { data, fetchNextPage, hasNextPage } = useResponsesQuery();
 
   useEffect(() => {
     const loaderTarget = loadRef.current;

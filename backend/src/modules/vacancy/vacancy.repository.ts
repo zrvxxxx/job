@@ -80,6 +80,26 @@ class VacancyRepository {
     const { rows } = await this.pool.query(query, [...Object.values(options)]);
     return rows[0].exists;
   }
+
+  async existsByIdAndUserId(vacancyId: string, userId: string) {
+    const query = `
+      SELECT EXISTS (
+        SELECT 1
+        FROM vacancies v
+        JOIN companies c
+          ON v.company_id = c.id
+        WHERE v.id = $1 AND c.owner_user_id = $2
+      )
+    `;
+    const { rows } = await this.pool.query(query, [vacancyId, userId]);
+    return rows[0].exists;
+  }
+
+  async delete(vacancyId: string) {
+    const query = 'DELETE FROM vacancies WHERE id = $1 RETURNING *';
+    const { rows } = await this.pool.query(query, [vacancyId]);
+    return rows[0];
+  }
 }
 
 export default VacancyRepository;

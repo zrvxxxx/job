@@ -1,0 +1,7 @@
+.delete-button {
+  &:hover {
+    & path {
+      fill: v.$error-message-text;
+    }
+  }
+}

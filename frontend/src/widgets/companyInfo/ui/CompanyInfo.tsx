@@ -7,6 +7,7 @@ import type { CompanyInfoProps } from '../model/types';
 import './styles.scss';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
+const MainLink = lazy(() => import('@/shared/ui/mainLink'));
 
 const CompanyInfo = ({ name, description, vacancies }: CompanyInfoProps) => {
   const [mode, setMode] = useState<'about' | 'vacancies'>('about');
@@ -23,7 +24,9 @@ const CompanyInfo = ({ name, description, vacancies }: CompanyInfoProps) => {
     return vacancies.map((vacancy) => {
       return (
         <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
-          <VacancyCard key={vacancy.id} vacancy={vacancy} />
+          <VacancyCard key={vacancy.id} vacancy={vacancy}>
+            <MainLink to={`/vacancy/${vacancy.id}`}>Подробнее</MainLink>
+          </VacancyCard>
         </Suspense>
       );
     });
