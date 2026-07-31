@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
 import type { Company } from '@/entities/company/model/types';
-import useMyCompanyQuery from '@/entities/company/model/useMyCompaniesQuery';
+import useMyCompaniesQuery from '@/entities/company/model/useMyCompaniesQuery';
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 import useCreateVacancy from '../model/useCreateVacancy';
@@ -15,7 +15,7 @@ import {
 import './styles.scss';
 
 const VacancyCreateForm = () => {
-  const { data } = useMyCompanyQuery();
+  const { data } = useMyCompaniesQuery();
 
   const {
     register,
@@ -31,7 +31,7 @@ const VacancyCreateForm = () => {
       location: '',
       description: '',
       companyId: '',
-    }
+    },
   });
 
   const { onSubmit } = useCreateVacancy(setError);
@@ -39,10 +39,10 @@ const VacancyCreateForm = () => {
   useEffect(() => {
     if (data && data.length > 0) {
       reset({
-        companyId: data[0].id
-      })
+        companyId: data[0].id,
+      });
     }
-  }, [data, reset])
+  }, [data, reset]);
 
   const renderMyCompanies = () => {
     return data?.map((company: Company) => {

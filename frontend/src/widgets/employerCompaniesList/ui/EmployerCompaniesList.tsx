@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 
 import type { Company } from '@/entities/company/model/types';
-import useMyCompanyQuery from '@/entities/company/model/useMyCompaniesQuery';
+import useMyCompaniesQuery from '@/entities/company/model/useMyCompaniesQuery';
 import CompanyCardSkeleton from '@/entities/company/ui/CompanyCardSkeleton';
 
 import './styles.scss';
@@ -11,7 +11,7 @@ const CreateLink = lazy(() => import('@/shared/ui/createLink'));
 const MainLink = lazy(() => import('@/shared/ui/mainLink'));
 
 const EmployerCompaniesList = () => {
-  const companiesQuery = useMyCompanyQuery();
+  const companiesQuery = useMyCompaniesQuery();
 
   const renderCompanies = () => {
     return companiesQuery.data?.map((company: Company) => {
