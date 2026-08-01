@@ -5,6 +5,8 @@ import Container from '@/shared/ui/container';
 import DeleteButton from '@/shared/ui/deleteButton';
 import CompanyInfoSkeleton from '@/widgets/companyInfo/ui/CompanyInfoSkeleton';
 
+import './styles.scss'
+
 const CompanyInfo = lazy(() => import('@/widgets/companyInfo'));
 
 const CompanySettingsPage = () => {
