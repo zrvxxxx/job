@@ -18,7 +18,7 @@ const EmployerCompaniesList = () => {
       return (
         <Suspense key={company.id} fallback={<CompanyCardSkeleton />}>
           <CompanyCard company={company} key={company.id}>
-            <MainLink to={`/company/${company.id}`}>Подробнее</MainLink>
+            <MainLink to={`/company/${company.id}/settings`}>Настройки</MainLink>
           </CompanyCard>
         </Suspense>
       );
