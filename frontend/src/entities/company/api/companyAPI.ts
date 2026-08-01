@@ -27,6 +27,17 @@ const companyAPI = {
     });
     return await response.json();
   },
+  
+  async delete(companyId: string, token: string) {
+    const response = await fetch(`/api/companies/${companyId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+    });
+    return await response.json();
+  },
 };
 
 export default companyAPI;
