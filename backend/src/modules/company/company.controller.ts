@@ -63,9 +63,11 @@ class CompanyController {
   }
 
   async delete(req: AuthenticatedRequest, res: Response) {
+    const userId = req.user.userId
+    
     const companyId = deleteCompanyDto(req.params).id
 
-    const deletedCompany = await this.companyService.delete(companyId)
+    const deletedCompany = await this.companyService.delete(companyId, userId)
 
     res.status(200).json({
       success: true,

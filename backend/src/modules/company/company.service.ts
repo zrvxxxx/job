@@ -1,3 +1,5 @@
+import ForbiddenError from '@/errors/ForbiddenError.js';
+
 import type CompanyRepository from './company.repository.js';
 import type { CompanyWithVacancies, CreateCompanyData } from './company.types.js';
 
@@ -58,7 +60,12 @@ class CompanyService {
     });
   }
 
-  async delete(companyId: string) {
+  async delete(companyId: string, userId: string) {
+    const isCompanyOwner = this.companyRepository.existsByIdAndUserId(companyId, userId)
+    if (!isCompanyOwner) {
+      throw new ForbiddenError('у вас нет прав на удаление этой компании')
+    }
+      
     return await this.companyRepository.delete(companyId)
   }
 }
