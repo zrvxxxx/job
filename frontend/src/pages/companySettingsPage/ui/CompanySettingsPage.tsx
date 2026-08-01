@@ -22,9 +22,9 @@ const CompanySettingsPage = () => {
   }
 
   return (
-    <main className="company-page__main">
+    <main className="company-settings-page__main">
       <Container>
-        <div className="company-page">
+        <div className="company-settings-page">
           <Suspense fallback={<CompanyInfoSkeleton />}>
             <CompanyInfo {...data} />
           </Suspense>
