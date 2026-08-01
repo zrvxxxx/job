@@ -57,6 +57,10 @@ class CompanyService {
       };
     });
   }
+
+  async delete(companyId: string) {
+    return await this.companyRepository.delete(companyId)
+  }
 }
 
 export default CompanyService;

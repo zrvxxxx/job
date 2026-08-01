@@ -39,6 +39,12 @@ class CompanyRepository {
     const { rows } = await this.pool.query(query, [userId]);
     return rows;
   }
+
+  async delete(companyId: string) {
+    const query = 'DELETE FROM companies WHERE id = $1 RETURNING *'
+    const { rows } = await this.pool.query(query, [companyId])
+    return rows[0]
+  }
 }
 
 export default CompanyRepository;
