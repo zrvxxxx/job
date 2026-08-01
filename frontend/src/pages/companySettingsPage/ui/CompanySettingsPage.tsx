@@ -1,5 +1,37 @@
-const CompanySettingsPage = () => {
-  return <>company settings page</>
-}
+import { lazy, Suspense, useEffect } from 'react';
 
-export default CompanySettingsPage
+import useCompany from '@/entities/company/model/useCompany';
+import Container from '@/shared/ui/container';
+import CompanyInfoSkeleton from '@/widgets/companyInfo/ui/CompanyInfoSkeleton';
+
+const CompanyInfo = lazy(() => import('@/widgets/companyInfo'));
+
+const CompanySettingsPage = () => {
+  const { data } = useCompany();
+
+  useEffect(() => {
+    document.documentElement.classList.add('no-scroll');
+
+    return () => {
+      document.documentElement.classList.remove('no-scroll');
+    };
+  }, []);
+
+  if (!data) {
+    return null;
+  }
+
+  return (
+    <main className="company-page__main">
+      <Container>
+        <div className="company-page">
+          <Suspense fallback={<CompanyInfoSkeleton />}>
+            <CompanyInfo {...data} />
+          </Suspense>
+        </div>
+      </Container>
+    </main>
+  );
+};
+
+export default CompanySettingsPage;
