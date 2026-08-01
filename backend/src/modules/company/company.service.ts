@@ -61,7 +61,7 @@ class CompanyService {
   }
 
   async delete(companyId: string, userId: string) {
-    const isCompanyOwner = this.companyRepository.existsByIdAndUserId(companyId, userId)
+    const isCompanyOwner = await this.companyRepository.existsByIdAndUserId(companyId, userId)
     if (!isCompanyOwner) {
       throw new ForbiddenError('у вас нет прав на удаление этой компании')
     }
