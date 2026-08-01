@@ -1,3 +1,9 @@
 .company-page {
   @include m.flex-column($gap: m.rem(20));
+
+  & > button {
+    position: fixed;
+    right: 50px;
+    bottom: 50px;
+  }
 }
