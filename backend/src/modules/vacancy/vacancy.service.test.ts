@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import ConflictError from '@/errors/ConflictError.js';
+import ForbiddenError from '@/errors/ForbiddenError.js';
 
 import VacancyService from './vacancy.service.js';
 
@@ -160,5 +161,72 @@ describe('VacancyService', () => {
         createdAt: '2026-07-20T09:00:00.000Z',
       },
     });
+  });
+  
+  it('Проверка что владелец вакансии может её удалить', async () => {
+    const vacancyRepositoryMock = {
+      existsByIdAndUserId: vi.fn().mockResolvedValue(true),
+      delete: vi.fn().mockResolvedValue(undefined),
+    };
+  
+    const vacancyService = new VacancyService(vacancyRepositoryMock as any);
+  
+    await vacancyService.delete('vacancy-id', 'user-id');
+  
+    expect(vacancyRepositoryMock.existsByIdAndUserId).toHaveBeenCalledWith(
+      'vacancy-id',
+      'user-id',
+    );
+  
+    expect(vacancyRepositoryMock.delete).toHaveBeenCalledWith('vacancy-id');
+  });
+  
+  it('Проверка что сервис выбрасывает ошибку при попытке удалить чужую вакансию', async () => {
+    const vacancyRepositoryMock = {
+      existsByIdAndUserId: vi.fn().mockResolvedValue(false),
+      delete: vi.fn(),
+    };
+  
+    const vacancyService = new VacancyService(vacancyRepositoryMock as any);
+  
+    const deleteVacancy = async () => {
+      await vacancyService.delete('vacancy-id', 'user-id');
+    };
+  
+    await expect(deleteVacancy).rejects.toThrow(ForbiddenError);
+    await expect(deleteVacancy).rejects.toThrow(
+      'вы не имеете прав на удаление этой вакансии',
+    );
+  
+    expect(vacancyRepositoryMock.existsByIdAndUserId).toHaveBeenCalledWith(
+      'vacancy-id',
+      'user-id',
+    );
+  
+    expect(vacancyRepositoryMock.delete).not.toHaveBeenCalled();
+  });
+
+  it('Проверка что get возвращает пустой массив если вакансий нет', async () => {
+    const vacancyRepositoryMock = {
+      get: vi.fn().mockResolvedValue([]),
+    };
+  
+    const vacancyService = new VacancyService(vacancyRepositoryMock as any);
+  
+    const result = await vacancyService.get({ limit: 20, offset: 0 } as any);
+  
+    expect(result).toEqual([]);
+  });
+  
+  it('Проверка что getMine возвращает пустой массив если вакансий пользователя нет', async () => {
+    const vacancyRepositoryMock = {
+      getAllByUserId: vi.fn().mockResolvedValue([]),
+    };
+  
+    const vacancyService = new VacancyService(vacancyRepositoryMock as any);
+  
+    const result = await vacancyService.getMine('user-id');
+  
+    expect(result).toEqual([]);
   });
 });
