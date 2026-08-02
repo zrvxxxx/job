@@ -13,7 +13,7 @@ const useDeleteCompany = () => {
     mutationFn: async (token: string) => {
       const response = await companyAPI.delete(companyId, token);
       if (!response.success) {
-        throw new Error();
+        throw new Error(response.message);
       }
     },
 
