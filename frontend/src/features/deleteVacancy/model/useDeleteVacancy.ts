@@ -32,6 +32,7 @@ const useDeleteVacancy = () => {
     const token = tokenStorage.get();
     if (!token) {
       navigate('/user/login');
+      return
     }
 
     await mutation.mutateAsync(token);

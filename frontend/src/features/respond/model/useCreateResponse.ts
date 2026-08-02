@@ -31,9 +31,10 @@ const useCreateResponse = (vacancyId: string) => {
     const token = tokenStorage.get();
     if (!token) {
       navigate('/user/login');
+      return 
     }
 
-    mutation.mutateAsync(token);
+    await mutation.mutateAsync(token);
   };
 
   return {
