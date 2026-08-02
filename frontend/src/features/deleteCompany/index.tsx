@@ -1,1 +1,1 @@
-export { default } from './ui/CompanyDeleteButton'
+export { default } from './ui/CompanyDeleteButton';

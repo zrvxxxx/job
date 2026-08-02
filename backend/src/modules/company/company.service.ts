@@ -21,15 +21,17 @@ class CompanyService {
     };
 
     const vacancies = companyWithVacancies.map((data) => {
-      const { 
+      const {
         vacancy_id: id,
         vacancy_title: title,
         vacancy_salary: salary,
         vacancy_location: location,
         company_name: companyName,
-      } = data
+      } = data;
 
-      if (!id && !title && !salary && !location) {return}
+      if (!id && !title && !salary && !location) {
+        return;
+      }
 
       return {
         id,
@@ -61,12 +63,12 @@ class CompanyService {
   }
 
   async delete(companyId: string, userId: string) {
-    const isCompanyOwner = await this.companyRepository.existsByIdAndUserId(companyId, userId)
+    const isCompanyOwner = await this.companyRepository.existsByIdAndUserId(companyId, userId);
     if (!isCompanyOwner) {
-      throw new ForbiddenError('у вас нет прав на удаление этой компании')
+      throw new ForbiddenError('у вас нет прав на удаление этой компании');
     }
-      
-    return await this.companyRepository.delete(companyId)
+
+    return await this.companyRepository.delete(companyId);
   }
 }
 

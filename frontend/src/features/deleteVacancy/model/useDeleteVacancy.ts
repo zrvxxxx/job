@@ -20,15 +20,12 @@ const useDeleteVacancy = () => {
     },
 
     onSuccess: () => navigate('/employer'),
-    
+
     onError: ({ message }: { message: string }) => {
-      if (
-        message === 'Срок действия токена истек' ||
-        message === 'Неверный токен авторизации'
-      ) {
-        navigate('/user/login')
+      if (message === 'Срок действия токена истек' || message === 'Неверный токен авторизации') {
+        navigate('/user/login');
       }
-    }
+    },
   });
 
   const onClick = async () => {

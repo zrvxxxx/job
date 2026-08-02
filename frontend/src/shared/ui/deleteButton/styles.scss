@@ -2,7 +2,7 @@
   &:hover {
     & path {
       fill: v.$error-message-text;
-      
+
       @include m.transition(fill);
     }
   }

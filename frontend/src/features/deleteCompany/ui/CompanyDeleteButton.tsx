@@ -1,6 +1,6 @@
-import DeleteButton from "@/shared/ui/deleteButton";
+import DeleteButton from '@/shared/ui/deleteButton';
 
-import useDeleteCompany from "../model/useDeleteCompany";
+import useDeleteCompany from '../model/useDeleteCompany';
 
 const CompanyDeleteButton = () => {
   const { onClick } = useDeleteCompany();

@@ -5,7 +5,7 @@ import CompanyDeleteButton from '@/features/deleteCompany';
 import Container from '@/shared/ui/container';
 import CompanyInfoSkeleton from '@/widgets/companyInfo/ui/CompanyInfoSkeleton';
 
-import './styles.scss'
+import './styles.scss';
 
 const CompanyInfo = lazy(() => import('@/widgets/companyInfo'));
 

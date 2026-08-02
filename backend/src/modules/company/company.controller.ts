@@ -21,7 +21,7 @@ class CompanyController {
     this.router.get('/my', authenticate, asyncHandler(this.getMine.bind(this)));
     this.router.get('/:id', asyncHandler(this.getWithVacancies.bind(this)));
     this.router.post('/', authenticate, asyncHandler(this.register.bind(this)));
-    this.router.delete('/:id', authenticate, asyncHandler(this.delete.bind(this)))
+    this.router.delete('/:id', authenticate, asyncHandler(this.delete.bind(this)));
   }
 
   async register(req: AuthenticatedRequest, res: Response) {
@@ -63,11 +63,11 @@ class CompanyController {
   }
 
   async delete(req: AuthenticatedRequest, res: Response) {
-    const userId = req.user.userId
-    
-    const companyId = deleteCompanyDto(req.params).id
+    const userId = req.user.userId;
 
-    const deletedCompany = await this.companyService.delete(companyId, userId)
+    const companyId = deleteCompanyDto(req.params).id;
+
+    const deletedCompany = await this.companyService.delete(companyId, userId);
 
     res.status(200).json({
       success: true,
