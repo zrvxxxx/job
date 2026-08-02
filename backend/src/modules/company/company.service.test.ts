@@ -129,7 +129,7 @@ describe('CompanyService', () => {
       },
     ]);
   });
-  
+
   it('Проверка что владелец может удалить компанию', async () => {
     const companyRepositoryMock = {
       existsByIdAndUserId: vi.fn().mockResolvedValue(true),
@@ -137,48 +137,40 @@ describe('CompanyService', () => {
         id: 'company-id',
       }),
     };
-  
+
     const companyService = new CompanyService(companyRepositoryMock as any);
-  
+
     const result = await companyService.delete('company-id', 'user-id');
-  
-    expect(companyRepositoryMock.existsByIdAndUserId).toHaveBeenCalledWith(
-      'company-id',
-      'user-id',
-    );
-  
+
+    expect(companyRepositoryMock.existsByIdAndUserId).toHaveBeenCalledWith('company-id', 'user-id');
+
     expect(companyRepositoryMock.delete).toHaveBeenCalledWith('company-id');
-  
+
     expect(result).toEqual({
       id: 'company-id',
     });
   });
-  
+
   it('Проверка что сервис выбрасывает ошибку при удалении чужой компании', async () => {
     const companyRepositoryMock = {
       existsByIdAndUserId: vi.fn().mockResolvedValue(false),
       delete: vi.fn(),
     };
-  
+
     const companyService = new CompanyService(companyRepositoryMock as any);
-  
+
     const deleteCompany = async () => {
       await companyService.delete('company-id', 'user-id');
     };
-  
+
     await expect(deleteCompany).rejects.toThrow(ForbiddenError);
-    await expect(deleteCompany).rejects.toThrow(
-      'у вас нет прав на удаление этой компании',
-    );
-  
-    expect(companyRepositoryMock.existsByIdAndUserId).toHaveBeenCalledWith(
-      'company-id',
-      'user-id',
-    );
-  
+    await expect(deleteCompany).rejects.toThrow('у вас нет прав на удаление этой компании');
+
+    expect(companyRepositoryMock.existsByIdAndUserId).toHaveBeenCalledWith('company-id', 'user-id');
+
     expect(companyRepositoryMock.delete).not.toHaveBeenCalled();
   });
-  
+
   it('Проверка что getWithVacancies возвращает пустой массив вакансий если их нет', async () => {
     const companyRepositoryMock = {
       getWithVacancies: vi.fn().mockResolvedValue([
@@ -187,7 +179,7 @@ describe('CompanyService', () => {
           company_name: 'OpenAI',
           company_description: 'AI company',
           company_created_at: '2026-07-27T10:00:00.000Z',
-  
+
           vacancy_id: null,
           vacancy_title: null,
           vacancy_salary: null,
@@ -195,11 +187,11 @@ describe('CompanyService', () => {
         },
       ]),
     };
-  
+
     const companyService = new CompanyService(companyRepositoryMock as any);
-  
+
     const result = await companyService.getWithVacancies('company-id');
-  
+
     expect(result).toEqual({
       id: 'company-id',
       name: 'OpenAI',
@@ -208,16 +200,16 @@ describe('CompanyService', () => {
       vacancies: [],
     });
   });
-  
+
   it('Проверка что getMine возвращает пустой массив если компаний нет', async () => {
     const companyRepositoryMock = {
       getAllByUserId: vi.fn().mockResolvedValue([]),
     };
-  
+
     const companyService = new CompanyService(companyRepositoryMock as any);
-  
+
     const result = await companyService.getMine('user-id');
-  
+
     expect(result).toEqual([]);
   });
 });
