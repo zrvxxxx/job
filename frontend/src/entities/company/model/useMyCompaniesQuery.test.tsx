@@ -25,9 +25,7 @@ it('Получает компании пользователя', async () => {
   } as any);
 
   const wrapper = ({ children }: any) => (
-      <QueryClientProvider client={queryClient}>
-          {children}
-      </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 
   const { result } = renderHook(() => useMyCompaniesQuery(), {

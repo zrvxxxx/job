@@ -21,7 +21,6 @@ vi.mock('react-router', async () => {
   };
 });
 
-
 describe('useUserLogin', () => {
   let queryClient: QueryClient;
 
@@ -37,13 +36,9 @@ describe('useUserLogin', () => {
     useUserStore.getState().clearUser();
   });
 
-
   const wrapper = ({ children }: any) => (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
-
 
   it('Проверка что при успешном входе сохраняется токен, пользователь записывается в store и происходит переход', async () => {
     const navigate = vi.fn();
@@ -93,8 +88,6 @@ describe('useUserLogin', () => {
 
     expect(setError).not.toHaveBeenCalled();
   });
-
-
 
   it('Проверка что при неверных данных устанавливается ошибка формы', async () => {
     vi.mocked(userAPI.login).mockResolvedValue({
@@ -155,9 +148,7 @@ describe('useUserLogin', () => {
       });
     });
 
-    expect(alertMock).toHaveBeenCalledWith(
-      'Не удалось сохранить данные входа.',
-    );
+    expect(alertMock).toHaveBeenCalledWith('Не удалось сохранить данные входа.');
 
     expect(useUserStore.getState().user).toBeNull();
 

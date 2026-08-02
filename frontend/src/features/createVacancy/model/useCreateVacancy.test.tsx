@@ -43,9 +43,7 @@ describe('useCreateVacancy', () => {
     } as any);
 
     const wrapper = ({ children }: any) => (
-      <QueryClientProvider client={queryClient}>
-        {children}
-      </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     );
 
     const { result } = renderHook(() => useCreateVacancy(setError), {
@@ -68,4 +66,4 @@ describe('useCreateVacancy', () => {
     expect(navigate).toHaveBeenCalledWith('/employer');
     expect(setError).not.toHaveBeenCalled();
   });
-})
+});

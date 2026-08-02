@@ -34,9 +34,7 @@ describe('useRegisterCompany', () => {
   });
 
   const wrapper = ({ children }: any) => (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 
   it('Проверка что при успешной регистрации компании происходит переход на страницу работодателя', async () => {
@@ -71,10 +69,7 @@ describe('useRegisterCompany', () => {
 
     expect(tokenStorage.get).toHaveBeenCalled();
 
-    expect(companyAPI.register).toHaveBeenCalledWith(
-      companyData,
-      'token',
-    );
+    expect(companyAPI.register).toHaveBeenCalledWith(companyData, 'token');
 
     expect(navigate).toHaveBeenCalledWith('/employer');
 
@@ -112,11 +107,8 @@ describe('useRegisterCompany', () => {
       'token',
     );
 
-    expect(setError).toHaveBeenCalledWith(
-      'root.companyExist',
-      {
-        message: 'у вас уже есть компания с таким именем',
-      },
-    );
+    expect(setError).toHaveBeenCalledWith('root.companyExist', {
+      message: 'у вас уже есть компания с таким именем',
+    });
   });
 });

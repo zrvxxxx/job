@@ -41,9 +41,7 @@ describe('useDeleteCompany', () => {
   });
 
   const wrapper = ({ children }: any) => (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 
   it('Проверка что при успешном удалении компании происходит переход в профиль работодателя', async () => {
@@ -87,7 +85,7 @@ describe('useDeleteCompany', () => {
 
     waitFor(() => {
       expect(companyAPI.delete).not.toHaveBeenCalled();
-    })
+    });
   });
 
   it('Проверка что при истёкшем токене происходит переход на страницу авторизации', async () => {
@@ -106,9 +104,7 @@ describe('useDeleteCompany', () => {
     });
 
     await act(async () => {
-      await expect(result.current.onClick()).rejects.toThrow(
-        'Срок действия токена истек',
-      );
+      await expect(result.current.onClick()).rejects.toThrow('Срок действия токена истек');
     });
 
     expect(companyAPI.delete).toHaveBeenCalledWith('company-id', 'token');
@@ -131,9 +127,7 @@ describe('useDeleteCompany', () => {
     });
 
     await act(async () => {
-      await expect(result.current.onClick()).rejects.toThrow(
-        'Неверный токен авторизации',
-      );
+      await expect(result.current.onClick()).rejects.toThrow('Неверный токен авторизации');
     });
 
     expect(companyAPI.delete).toHaveBeenCalledWith('company-id', 'token');

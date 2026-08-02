@@ -16,7 +16,7 @@ describe('useVacanciesQuery', () => {
       },
     },
   });
-  
+
   it('Проверка что хук получает первую страницу вакансий', async () => {
     vi.mocked(vacancyAPI.get).mockResolvedValue({
       success: true,
@@ -34,9 +34,7 @@ describe('useVacanciesQuery', () => {
     } as any);
 
     const wrapper = ({ children }: any) => (
-      <QueryClientProvider client={queryClient}>
-        {children}
-      </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     );
 
     const { result } = renderHook(() => useVacanciesQuery(), {
@@ -74,9 +72,7 @@ describe('useVacanciesQuery', () => {
     } as any);
 
     const wrapper = ({ children }: any) => (
-      <QueryClientProvider client={queryClient}>
-        {children}
-      </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     );
 
     const { result } = renderHook(() => useVacanciesQuery(), {

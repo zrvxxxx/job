@@ -37,9 +37,7 @@ describe('useUserRegister', () => {
   });
 
   const wrapper = ({ children }: any) => (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 
   it('Проверка что при успешной регистрации пользователь сохраняется и происходит переход', async () => {
@@ -72,7 +70,7 @@ describe('useUserRegister', () => {
         name: 'Oleg',
         email: 'oleg@gmail.com',
         password: 'password',
-        confirmPassword: 'password'
+        confirmPassword: 'password',
       });
     });
 
@@ -95,8 +93,6 @@ describe('useUserRegister', () => {
     expect(setError).not.toHaveBeenCalled();
   });
 
-
-
   it('Проверка что при существующем пользователе устанавливается ошибка формы', async () => {
     vi.mocked(userAPI.register).mockResolvedValue({
       success: false,
@@ -114,20 +110,15 @@ describe('useUserRegister', () => {
           name: 'Oleg',
           email: 'oleg@gmail.com',
           password: 'password',
-          confirmPassword: 'password'
+          confirmPassword: 'password',
         }),
       ).rejects.toThrow();
     });
 
-    expect(setError).toHaveBeenCalledWith(
-      'root.userExist',
-      {
-        message: 'пользователь с таким именем или почтой уже существует',
-      },
-    );
+    expect(setError).toHaveBeenCalledWith('root.userExist', {
+      message: 'пользователь с таким именем или почтой уже существует',
+    });
   });
-
-
 
   it('Проверка что при ошибке сохранения токена показывается alert', async () => {
     const navigate = vi.fn();
@@ -161,13 +152,11 @@ describe('useUserRegister', () => {
         name: 'Oleg',
         email: 'oleg@gmail.com',
         password: 'password',
-        confirmPassword: 'password'
+        confirmPassword: 'password',
       });
     });
 
-    expect(alertMock).toHaveBeenCalledWith(
-      'Не удалось сохранить данные входа.',
-    );
+    expect(alertMock).toHaveBeenCalledWith('Не удалось сохранить данные входа.');
 
     expect(useUserStore.getState().user).toBeNull();
 

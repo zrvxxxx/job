@@ -41,9 +41,7 @@ describe('useDeleteVacancy', () => {
   });
 
   const wrapper = ({ children }: any) => (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 
   it('Проверка что при успешном удалении вакансии происходит переход на страницу работодателя', async () => {
@@ -72,7 +70,6 @@ describe('useDeleteVacancy', () => {
     expect(navigate).toHaveBeenCalledWith('/employer');
   });
 
-
   it('Проверка что при отсутствии токена происходит переход на страницу авторизации', async () => {
     const navigate = vi.fn();
 
@@ -91,9 +88,8 @@ describe('useDeleteVacancy', () => {
 
     waitFor(() => {
       expect(vacancyAPI.delete).not.toHaveBeenCalled();
-    })
+    });
   });
-
 
   it('Проверка что при истёкшем токене происходит переход на страницу авторизации', async () => {
     const navigate = vi.fn();
@@ -111,15 +107,12 @@ describe('useDeleteVacancy', () => {
     });
 
     await act(async () => {
-      await expect(result.current.onClick()).rejects.toThrow(
-        'Срок действия токена истек',
-      );
+      await expect(result.current.onClick()).rejects.toThrow('Срок действия токена истек');
     });
 
     expect(vacancyAPI.delete).toHaveBeenCalledWith('vacancy-id', 'token');
     expect(navigate).toHaveBeenCalledWith('/user/login');
   });
-
 
   it('Проверка что при неверном токене происходит переход на страницу авторизации', async () => {
     const navigate = vi.fn();
@@ -137,9 +130,7 @@ describe('useDeleteVacancy', () => {
     });
 
     await act(async () => {
-      await expect(result.current.onClick()).rejects.toThrow(
-        'Неверный токен авторизации',
-      );
+      await expect(result.current.onClick()).rejects.toThrow('Неверный токен авторизации');
     });
 
     expect(vacancyAPI.delete).toHaveBeenCalledWith('vacancy-id', 'token');
