@@ -12,7 +12,13 @@ const useCreateVacancy = (setError: UseFormSetError<VacancyCreateForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: async({ VacancyCreateFormData, token }: { VacancyCreateFormData: VacancyCreateForm, token: string }) => {
+    mutationFn: async ({
+      VacancyCreateFormData,
+      token,
+    }: {
+      VacancyCreateFormData: VacancyCreateForm;
+      token: string;
+    }) => {
       const response = await createVacancyAPI.create(VacancyCreateFormData, token);
       if (!response.success) {
         throw new Error();
@@ -32,12 +38,12 @@ const useCreateVacancy = (setError: UseFormSetError<VacancyCreateForm>) => {
   });
 
   const onSubmit = async (VacancyCreateFormData: VacancyCreateForm) => {
-    const token = tokenStorage.get()
+    const token = tokenStorage.get();
     if (!token) {
-      navigate('/user/login')
-      return
+      navigate('/user/login');
+      return;
     }
-    
+
     await mutation.mutateAsync({ VacancyCreateFormData, token });
   };
 

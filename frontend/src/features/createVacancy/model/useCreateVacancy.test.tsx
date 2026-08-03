@@ -9,7 +9,7 @@ import createVacancyAPI from '../api/createVacancyAPI';
 
 import useCreateVacancy from './useCreateVacancy';
 
-vi.mock('@/shared/lib/tokenStorage')
+vi.mock('@/shared/lib/tokenStorage');
 
 vi.mock('../api/createVacancyAPI');
 
@@ -41,7 +41,7 @@ describe('useCreateVacancy', () => {
 
     vi.mocked(useNavigate).mockReturnValue(navigate);
 
-    vi.mocked(tokenStorage.get).mockReturnValue('token')
+    vi.mocked(tokenStorage.get).mockReturnValue('token');
 
     vi.mocked(createVacancyAPI.create).mockResolvedValue({
       success: true,

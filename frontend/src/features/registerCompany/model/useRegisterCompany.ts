@@ -11,7 +11,13 @@ const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: async ({ companyInfo, token }: { companyInfo: CompanyRegisterForm, token: string }) => {
+    mutationFn: async ({
+      companyInfo,
+      token,
+    }: {
+      companyInfo: CompanyRegisterForm;
+      token: string;
+    }) => {
       const response = await companyAPI.register(companyInfo, token);
       if (!response.success) {
         throw new Error();
@@ -29,12 +35,12 @@ const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
         message: 'у вас уже есть компания с таким именем',
       }),
   });
-  
+
   const onSubmit = async (companyInfo: CompanyRegisterForm) => {
     const token = tokenStorage.get();
     if (!token) {
-      navigate('/user/login')
-      return
+      navigate('/user/login');
+      return;
     }
 
     await mutation.mutateAsync({ companyInfo, token });
