@@ -3,9 +3,13 @@ import { renderHook, act } from '@testing-library/react';
 import { useNavigate } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import tokenStorage from '@/shared/lib/tokenStorage';
+
 import createVacancyAPI from '../api/createVacancyAPI';
 
 import useCreateVacancy from './useCreateVacancy';
+
+vi.mock('@/shared/lib/tokenStorage')
 
 vi.mock('../api/createVacancyAPI');
 
@@ -37,6 +41,8 @@ describe('useCreateVacancy', () => {
 
     vi.mocked(useNavigate).mockReturnValue(navigate);
 
+    vi.mocked(tokenStorage.get).mockReturnValue('token')
+
     vi.mocked(createVacancyAPI.create).mockResolvedValue({
       success: true,
       data: {},
@@ -62,7 +68,7 @@ describe('useCreateVacancy', () => {
       await result.current.onSubmit(formData);
     });
 
-    expect(createVacancyAPI.create).toHaveBeenCalledWith(formData);
+    expect(createVacancyAPI.create).toHaveBeenCalledWith(formData, 'token');
     expect(navigate).toHaveBeenCalledWith('/employer');
     expect(setError).not.toHaveBeenCalled();
   });

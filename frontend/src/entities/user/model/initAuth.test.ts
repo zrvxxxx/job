@@ -29,7 +29,7 @@ describe('initAuth', () => {
 
     await initAuth();
 
-    expect(tokenStorage.get).toHaveBeenCalledWith('job_token');
+    expect(tokenStorage.get).toHaveBeenCalledWith();
     expect(userAPI.getMe).toHaveBeenCalledWith('token');
 
     expect(useUserStore.getState().user).toEqual({
