@@ -5,8 +5,6 @@ import './styles.scss';
 const VacancyCard = ({ vacancy, children }: VacancyCardProps) => {
   const { title, salary, location, companyName } = vacancy;
 
-  const editedLocation = location[0].toUpperCase() + location.slice(1);
-
   return (
     <article className="vacancy-card" data-testid="vacancy-card">
       <div className="vacancy-card__header">
@@ -16,7 +14,7 @@ const VacancyCard = ({ vacancy, children }: VacancyCardProps) => {
         </div>
         <div className="vacancy-card__salary">{salary}</div>
       </div>
-      <div className="vacancy-card__location">{editedLocation}</div>
+      <div className="vacancy-card__location">{location}</div>
       <div className="vacancy-card__controllers">{children}</div>
     </article>
   );

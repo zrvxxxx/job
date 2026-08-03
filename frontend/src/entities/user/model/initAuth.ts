@@ -6,7 +6,7 @@ import useUserStore from './useUserStore';
 
 const initAuth = async () => {
   try {
-    const token = tokenStorage.get('job_token');
+    const token = tokenStorage.get();
     if (!token) {
       throw new Error();
     }

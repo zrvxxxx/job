@@ -1,13 +1,13 @@
 import { lazy, Suspense } from 'react';
 
 import CompanyCardSkeleton from '@/entities/company/ui/CompanyCardSkeleton';
+import MainLink from '@/shared/ui/mainLink';
 
 import type { VacancyInfoProps } from '../model/types';
 
 import './styles.scss';
 
 const CompanyCard = lazy(() => import('@/entities/company'));
-const MainLink = lazy(() => import('@/shared/ui/mainLink'));
 
 const VacancyInfo = (props: VacancyInfoProps) => {
   const { title, salary, location, description, createdAt, company } = props;

@@ -3,11 +3,11 @@ import { lazy, Suspense } from 'react';
 import type { VacancyWithCompanyName } from '@/entities/vacancy/model/types';
 import useMyVacanciesQuery from '@/entities/vacancy/model/useMyVacanciesQuery';
 import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
+import CreateLink from '@/shared/ui/createLink';
+import MainLink from '@/shared/ui/mainLink';
 
 import './styles.scss';
 
-const MainLink = lazy(() => import('@/shared/ui/mainLink'));
-const CreateLink = lazy(() => import('@/shared/ui/createLink'));
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
 
 const EmployerVacanciesList = () => {

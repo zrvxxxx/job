@@ -1,13 +1,13 @@
 import { lazy, Suspense, useState } from 'react';
 
 import VacancyCardSkeleton from '@/entities/vacancy/ui/VacancyCardSkeleton';
+import MainLink from '@/shared/ui/mainLink';
 
 import type { CompanyInfoProps } from '../model/types';
 
 import './styles.scss';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
-const MainLink = lazy(() => import('@/shared/ui/mainLink'));
 
 const CompanyInfo = ({ name, description, vacancies }: CompanyInfoProps) => {
   const [mode, setMode] = useState<'about' | 'vacancies'>('about');

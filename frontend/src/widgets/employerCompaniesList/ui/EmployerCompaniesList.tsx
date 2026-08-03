@@ -3,12 +3,12 @@ import { lazy, Suspense } from 'react';
 import type { Company } from '@/entities/company/model/types';
 import useMyCompaniesQuery from '@/entities/company/model/useMyCompaniesQuery';
 import CompanyCardSkeleton from '@/entities/company/ui/CompanyCardSkeleton';
+import CreateLink from '@/shared/ui/createLink';
+import MainLink from '@/shared/ui/mainLink';
 
 import './styles.scss';
 
 const CompanyCard = lazy(() => import('@/entities/company'));
-const CreateLink = lazy(() => import('@/shared/ui/createLink'));
-const MainLink = lazy(() => import('@/shared/ui/mainLink'));
 
 const EmployerCompaniesList = () => {
   const companiesQuery = useMyCompaniesQuery();
