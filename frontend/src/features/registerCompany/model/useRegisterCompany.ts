@@ -11,7 +11,7 @@ const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: async (companyInfo: CompanyRegisterForm) => {
+    mutationFn: async ({ companyInfo, token }: { companyInfo: CompanyRegisterForm, token: string }) => {
       const response = await companyAPI.register(companyInfo, token);
       if (!response.success) {
         throw new Error();
@@ -30,14 +30,14 @@ const useRegisterCompany = (setError: UseFormSetError<CompanyRegisterForm>) => {
       }),
   });
   
-  const token = tokenStorage.get();
-  if (!token) {
-    navigate('/user/login')
-    return
-  }
+  const onSubmit = async (companyInfo: CompanyRegisterForm) => {
+    const token = tokenStorage.get();
+    if (!token) {
+      navigate('/user/login')
+      return
+    }
 
-  const onSubmit = async (formInfo: CompanyRegisterForm) => {
-    await mutation.mutateAsync(formInfo);
+    await mutation.mutateAsync({ companyInfo, token });
   };
 
   return {
