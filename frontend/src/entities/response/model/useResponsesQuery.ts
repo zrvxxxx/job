@@ -6,7 +6,7 @@ import responseAPI from '../api/responseAPI';
 
 import type { Response } from './types';
 
-const getData = async (offset: number, token: string): Promise<Response[] | null> => {
+const getData = async (offset: number, token: string | null): Promise<Response[] | null> => {
   const response = await responseAPI.get(
     {
       limit: 20,
@@ -26,7 +26,7 @@ const useResponsesQuery = () => {
     initialPageParam: 0,
 
     getNextPageParam: (lastPage, pages) => {
-      if (lastPage.length < 20) {
+      if ((lastPage as Response[]).length < 20) {
         return undefined;
       }
       return pages.length * 20;

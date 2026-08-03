@@ -13,7 +13,7 @@ const responseAPI = {
     return await response.json();
   },
 
-  async get({ limit = 20, offset = 0 }, token: string) {
+  async get({ limit = 20, offset = 0 }, token: string | null) {
     const response = await fetch(`/api/responses/my?limit=${limit}&offset=${offset}`, {
       method: 'GET',
       headers: {

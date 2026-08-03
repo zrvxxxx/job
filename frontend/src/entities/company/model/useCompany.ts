@@ -13,7 +13,7 @@ const useCompany = () => {
 
   return useQuery({
     queryKey: ['company', companyId],
-    queryFn: () => getCompany(companyId),
+    queryFn: () => getCompany(companyId as string),
   });
 };
 

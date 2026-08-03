@@ -4,7 +4,7 @@ import tokenStorage from '@/shared/lib/tokenStorage';
 
 import vacancyAPI from '../api/vacancyAPI';
 
-const getMyVacancies = async (token: string) => {
+const getMyVacancies = async (token: string | null) => {
   const response = await vacancyAPI.getMy(token);
   return response.data ?? null;
 };

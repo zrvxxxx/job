@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 
 import vacancyAPI from '../api/vacancyAPI';
 
-const getVacancyAndCompanyData = async (vacancyId: string) => {
+const getVacancyAndCompanyData = async (vacancyId: string | undefined) => {
   const response = await vacancyAPI.getWithCompany(vacancyId);
 
   return response.data ?? null;

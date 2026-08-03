@@ -18,7 +18,7 @@ const companyAPI = {
     return await response.json();
   },
 
-  async getMy(token: string) {
+  async getMy(token: string | null) {
     const response = await fetch('/api/companies/my', {
       method: 'GET',
       headers: {
@@ -28,7 +28,7 @@ const companyAPI = {
     return await response.json();
   },
 
-  async delete(companyId: string, token: string) {
+  async delete(companyId: string | undefined, token: string) {
     const response = await fetch(`/api/companies/${companyId}`, {
       method: 'DELETE',
       headers: {

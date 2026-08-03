@@ -4,7 +4,9 @@ import tokenStorage from '@/shared/lib/tokenStorage';
 
 import companyAPI from '../api/companyAPI';
 
-const getMyCompanies = async (token: string): Promise<{ id: string; name: string }[]> => {
+import type { Company } from './types';
+
+const getMyCompanies = async (token: string | null): Promise<Company[]> => {
   const response = await companyAPI.getMy(token);
   return response.data ?? null;
 };

@@ -32,10 +32,10 @@ const EmployerResponsesList = () => {
   }, [fetchNextPage, hasNextPage]);
 
   const renderResponses = () => {
-    const responses = [];
+    const responses: React.ReactElement[] = [];
 
     data?.pages.forEach((page, pageIndex) => {
-      page.forEach((response, index) => {
+      page?.forEach((response, index) => {
         const props = {
           responseCreatedAt: response.created_at,
           vacancyTitle: response.vacancy.title,
