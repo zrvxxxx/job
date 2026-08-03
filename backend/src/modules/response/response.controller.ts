@@ -23,9 +23,9 @@ class ResponseController {
   async create(req: AuthenticatedRequest, res: Response) {
     const userId = req.user.userId;
 
-    const vacancy = responseCreateDto(req.body);
+    const vacancyId = responseCreateDto(req.body).id;
 
-    const response = await this.responseService.create(userId, vacancy.id);
+    const response = await this.responseService.create(userId, vacancyId);
 
     res.status(201).json({
       success: true,
@@ -38,11 +38,11 @@ class ResponseController {
 
     const options = responseGetMineDto(req.query);
 
-    const data = await this.responseService.getMine(options, userId);
+    const responsesData = await this.responseService.getMine(options, userId);
 
     res.status(200).json({
       success: true,
-      data,
+      data: responsesData,
     });
   }
 }
