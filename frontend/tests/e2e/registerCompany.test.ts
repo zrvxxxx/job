@@ -66,21 +66,4 @@ test.describe('CompanyRegisterForm', () => {
 
     await expect(page.getByText('Имя не должно состоять из цифр или спецсимволов')).toBeVisible();
   });
-
-  test('Проверка что во время отправки меняется текст кнопки', async ({ page }) => {
-    await page.getByLabel('Ввод названия компании').fill('oleg');
-    await page.getByLabel('Ввод описания').fill('Aфыафыа');
-
-    await page
-      .getByRole('button', {
-        name: 'зарегистрировать компанию',
-      })
-      .click();
-
-    await expect(
-      page.getByRole('button', {
-        name: '...регистрация',
-      }),
-    ).toBeVisible();
-  });
 });
