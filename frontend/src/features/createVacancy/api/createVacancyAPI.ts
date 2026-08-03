@@ -1,14 +1,12 @@
-import tokenStorage from '@/shared/lib/tokenStorage';
-
 import type { VacancyCreateForm } from '../model/VacancyCreateFormSchema';
 
 const createVacancyAPI = {
-  async create(createData: VacancyCreateForm) {
+  async create(createData: VacancyCreateForm, token: string) {
     const response = await fetch('/api/vacancies', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${tokenStorage.get()}`,
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(createData),
     });

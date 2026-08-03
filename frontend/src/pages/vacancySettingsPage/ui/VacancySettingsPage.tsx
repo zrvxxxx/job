@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect } from 'react';
 
 import useVacancyQuery from '@/entities/vacancy/model/useVacancyQuery';
+import VacancyDeleteButton from '@/features/deleteVacancy';
 import VacancyInfoSkeleton from '@/widgets/vacancyInfo/ui/VacancyInfoSkeleton';
 
 import './styles.scss';
 
 const VacancyInfo = lazy(() => import('@/widgets/vacancyInfo'));
-const VacancyDeleteButton = lazy(() => import('@/features/deleteVacancy'));
 
 const VacancySettingsPage = () => {
   const { data } = useVacancyQuery();

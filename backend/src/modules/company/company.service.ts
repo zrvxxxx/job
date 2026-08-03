@@ -1,3 +1,5 @@
+import ForbiddenError from '@/errors/ForbiddenError.js';
+
 import type CompanyRepository from './company.repository.js';
 import type { CompanyWithVacancies, CreateCompanyData } from './company.types.js';
 
@@ -19,18 +21,30 @@ class CompanyService {
     };
 
     const vacancies = companyWithVacancies.map((data) => {
+      const {
+        vacancy_id: id,
+        vacancy_title: title,
+        vacancy_salary: salary,
+        vacancy_location: location,
+        company_name: companyName,
+      } = data;
+
+      if (!id && !title && !salary && !location) {
+        return;
+      }
+
       return {
-        id: data.vacancy_id,
-        title: data.vacancy_title,
-        salary: data.vacancy_salary,
-        location: data.vacancy_location,
-        companyName: data.company_name,
+        id,
+        title,
+        salary,
+        location,
+        companyName,
       };
     });
 
     return {
       ...company,
-      vacancies,
+      vacancies: vacancies[0] ? vacancies : [],
     };
   }
 
@@ -46,6 +60,15 @@ class CompanyService {
         createdAt: company.created_at,
       };
     });
+  }
+
+  async delete(companyId: string, userId: string) {
+    const isCompanyOwner = await this.companyRepository.existsByIdAndUserId(companyId, userId);
+    if (!isCompanyOwner) {
+      throw new ForbiddenError('у вас нет прав на удаление этой компании');
+    }
+
+    return await this.companyRepository.delete(companyId);
   }
 }
 

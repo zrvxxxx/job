@@ -13,19 +13,26 @@ const useDeleteVacancy = () => {
     mutationFn: async (token: string) => {
       const response = await vacancyAPI.delete(vacancyId, token);
       if (!response.success) {
-        throw new Error();
+        throw new Error(response.message);
       }
 
       return response;
     },
 
     onSuccess: () => navigate('/employer'),
+
+    onError: ({ message }: { message: string }) => {
+      if (message === 'Срок действия токена истек' || message === 'Неверный токен авторизации') {
+        navigate('/user/login');
+      }
+    },
   });
 
   const onClick = async () => {
     const token = tokenStorage.get();
     if (!token) {
       navigate('/user/login');
+      return;
     }
 
     await mutation.mutateAsync(token);

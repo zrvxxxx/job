@@ -2,6 +2,8 @@ import { useMutation } from '@tanstack/react-query';
 import type { UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
+import tokenStorage from '@/shared/lib/tokenStorage';
+
 import createVacancyAPI from '../api/createVacancyAPI';
 
 import type { VacancyCreateForm } from './VacancyCreateFormSchema';
@@ -10,8 +12,8 @@ const useCreateVacancy = (setError: UseFormSetError<VacancyCreateForm>) => {
   const navigate = useNavigate();
 
   const mutation = useMutation({
-    mutationFn: async (VacancyCreateFormData: VacancyCreateForm) => {
-      const response = await createVacancyAPI.create(VacancyCreateFormData);
+    mutationFn: async({ VacancyCreateFormData, token }: { VacancyCreateFormData: VacancyCreateForm, token: string }) => {
+      const response = await createVacancyAPI.create(VacancyCreateFormData, token);
       if (!response.success) {
         throw new Error();
       }
@@ -30,7 +32,13 @@ const useCreateVacancy = (setError: UseFormSetError<VacancyCreateForm>) => {
   });
 
   const onSubmit = async (VacancyCreateFormData: VacancyCreateForm) => {
-    await mutation.mutateAsync(VacancyCreateFormData);
+    const token = tokenStorage.get()
+    if (!token) {
+      navigate('/user/login')
+      return
+    }
+    
+    await mutation.mutateAsync({ VacancyCreateFormData, token });
   };
 
   return {

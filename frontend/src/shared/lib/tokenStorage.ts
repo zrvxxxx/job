@@ -1,7 +1,7 @@
 export const tokenStorage = {
-  save(token: string) {
+  save(token: string, tokenName = 'job_token') {
     try {
-      localStorage.setItem('job_token', token);
+      localStorage.setItem(tokenName, token);
 
       return true;
     } catch {
@@ -9,11 +9,11 @@ export const tokenStorage = {
     }
   },
 
-  get(tokenName: string = 'job_token') {
+  get(tokenName = 'job_token') {
     return localStorage.getItem(tokenName);
   },
 
-  has(tokenName: string) {
+  has(tokenName = 'job_token') {
     return localStorage.getItem(tokenName) ? true : false;
   },
 };

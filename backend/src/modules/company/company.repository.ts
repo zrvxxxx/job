@@ -39,6 +39,24 @@ class CompanyRepository {
     const { rows } = await this.pool.query(query, [userId]);
     return rows;
   }
+
+  async existsByIdAndUserId(companyId: string, userId: string) {
+    const query = `
+      SELECT EXISTS (
+        SELECT 1
+        FROM companies
+        WHERE id = $1 AND owner_user_id = $2
+      )
+    `;
+    const { rows } = await this.pool.query(query, [companyId, userId]);
+    return rows[0].exists;
+  }
+
+  async delete(companyId: string) {
+    const query = 'DELETE FROM companies WHERE id = $1 RETURNING *';
+    const { rows } = await this.pool.query(query, [companyId]);
+    return rows[0];
+  }
 }
 
 export default CompanyRepository;

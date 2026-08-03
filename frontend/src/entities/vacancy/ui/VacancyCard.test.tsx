@@ -30,6 +30,6 @@ describe('VacancyCard', () => {
     expect(screen.getByText('frontend')).toBeVisible();
     expect(screen.getByText('google')).toBeVisible();
     expect(screen.getByText('5 рублей')).toBeVisible();
-    expect(screen.getByText('Германия')).toBeVisible();
+    expect(screen.getByText('германия')).toBeVisible();
   });
 });

@@ -19,9 +19,9 @@ class ResponseService {
   }
 
   async getMine(options: ResponseGetMine, userId: string) {
-    const data = await this.responseRepository.getByOptionsAndUserId(options, userId);
+    const responsesData = await this.responseRepository.getByOptionsAndUserId(options, userId);
 
-    return data.map((info) => {
+    return responsesData.map((info) => {
       return {
         created_at: info.response_created_at,
         user: {
