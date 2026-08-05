@@ -1,4 +1,9 @@
 {
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "bcrypt"
+    ]
+  },
   "type": "module",
   "scripts": {
     "build": "tsc && tsc-alias",
