@@ -1,6 +1,6 @@
 {
   "pnpm": {
-    "onlyBuiltDependencies": [
+    "ignoredBuiltDependencies": [
       "bcrypt"
     ]
   },
