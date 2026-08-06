@@ -1,30 +1,25 @@
-FROM node:20-alpine AS base
-
+FROM node:22-alpine AS base
+RUN corepack enable pnpm
 WORKDIR /app
-COPY package*.json ./
+COPY package*.json pnpm-lock.yaml ./
 
 FROM base AS development
-RUN npm install --legacy-peer-deps
+RUN pnpm install
 COPY . .
 EXPOSE 3000
-CMD ["npm", "run", "dev"]
+CMD ["pnpm", "run", "dev"]
 
 FROM base AS builder
-RUN npm install
+RUN pnpm install
 COPY . .
 RUN npx tsc && npx tsc-alias
 
-FROM node:20-alpine AS production
+FROM node:22-alpine AS production
 WORKDIR /app
 ENV NODE_ENV=production
-
-COPY package*.json ./
-
-RUN npm ci --omit=dev && npm cache clean --force
-
+COPY package*.json pnpm-lock.yaml ./
+RUN pnpm i --prod --frozen-lockfile && pnpm store prune
 COPY --from=builder /app/dist ./dist
-
 USER node
-
 EXPOSE 3000
 CMD ["node", "./dist/src/index.js"]
