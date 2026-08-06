@@ -10,11 +10,12 @@ EXPOSE 3000
 CMD ["pnpm", "run", "dev"]
 
 FROM base AS builder
-RUN pnpm install
 COPY . .
+RUN pnpm install
 RUN npx tsc && npx tsc-alias
 
 FROM node:22-alpine AS production
+RUN corepack enable pnpm
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package*.json pnpm-lock.yaml pnpm-workspace.yaml ./
