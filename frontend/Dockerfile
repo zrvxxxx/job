@@ -1,7 +1,8 @@
-FROM node:20-alpine
+FROM node:22-alpine
 WORKDIR /app
-COPY package*.json ./
-RUN npm install --force
+RUN corepack enable pnpm
+COPY package*.json pnpm-lock.yaml .npmrc ./
+RUN pnpm install --no-frozen-lockfile --ignore-scripts
 COPY . .
 EXPOSE 5173
-CMD ["npm", "run", "dev", "--", "--host"]
+CMD ["pnpm", "run", "dev"]
