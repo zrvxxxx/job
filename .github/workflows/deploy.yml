@@ -43,6 +43,16 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
+      - name: Inject vercel.json into build artifacts
+        run: |
+          if [ -d ".vercel/output/static" ]; then
+            cp vercel.json .vercel/output/static/
+            echo "Injected into .vercel/output/static"
+          else
+            cp vercel.json .vercel/output/
+            echo "Injected into .vercel/output"
+          fi
+
       - name: Deploy Project Artifacts to Vercel
         run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
         env:
