@@ -12,19 +12,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Generate vercel.json configuration
-        run: |
-          cat << 'EOF' > vercel.json
-          {
-            "rewrites": [
-              {
-                "source": "/api/(.*)",
-                "destination": "${{ secrets.BACKEND_URL }}/$1"
-              }
-            ]
-          }
-          EOF
-
       - name: Install Vercel CLI
         run: npm install --global vercel
 
@@ -43,15 +30,21 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
-      - name: Inject vercel.json into build artifacts
+      - name: Inject Routes into Build Output Config
         run: |
-          if [ -d ".vercel/output/static" ]; then
-            cp vercel.json .vercel/output/static/
-            echo "Injected into .vercel/output/static"
-          else
-            cp vercel.json .vercel/output/
-            echo "Injected into .vercel/output"
-          fi
+          mkdir -p .vercel/output
+          cat << 'EOF' > .vercel/output/config.json
+          {
+            "version": 3,
+            "routes": [
+              {
+                "src": "/api/(.*)",
+                "dest": "${{ secrets.BACKEND_URL }}/$1"
+              }
+            ]
+          }
+          EOF
+          echo "System config.json successfully created inside build artifacts!"
 
       - name: Deploy Project Artifacts to Vercel
         run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
