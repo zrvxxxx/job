@@ -18,6 +18,7 @@ dist-ssr
 test-results
 coverage
 .pnpm-store
+vercel.json
 
 # Editor directories and files
 .vscode/*
@@ -29,3 +30,5 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+.vercel
+.env*
