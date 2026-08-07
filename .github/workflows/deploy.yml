@@ -40,6 +40,13 @@ jobs:
               {
                 "src": "/api/(.*)",
                 "dest": "${{ secrets.BACKEND_URL }}/$1"
+              },
+              {
+                "handle": "filesystem"
+              },
+              {
+                "src": "/(.*)",
+                "dest": "/index.html"
               }
             ]
           }
