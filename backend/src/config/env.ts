@@ -5,6 +5,8 @@ const env = {
   POSTGRES_HOST: process.env['POSTGRES_HOST'],
   POSTGRES_PORT: process.env['POSTGRES_PORT'],
 
+  DATABASE_URL: process.env['DATABASE_URL'],
+
   JWT_SECRET: new TextEncoder().encode(process.env['JWT_SECRET']),
 };
 
