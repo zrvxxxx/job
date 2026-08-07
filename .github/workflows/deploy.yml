@@ -14,14 +14,16 @@ jobs:
 
       - name: Generate vercel.json configuration
         run: |
-          echo '{
+          cat << 'EOF' > vercel.json
+          {
             "rewrites": [
               {
-                "source": "/api/:path*",
-                "destination": "${{ secrets.BACKEND_URL }}/:path*"
+                "source": "/api/(.*)",
+                "destination": "${{ secrets.BACKEND_URL }}/$1"
               }
             ]
-          }' > vercel.json
+          }
+          EOF
 
       - name: Install Vercel CLI
         run: npm install --global vercel
