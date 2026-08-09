@@ -55,6 +55,8 @@ jobs:
           file: ./backend/Dockerfile
           push: true
           tags: ghcr.io/${{ github.repository }}/backend:latest
+          build-args: |
+            CI=true
 
       - name: Trigger Render Deploy via Webhook
         run: |
