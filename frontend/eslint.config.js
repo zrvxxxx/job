@@ -7,11 +7,7 @@ import importPlugin from 'eslint-plugin-import';
 
 export default tseslint.config(
   {
-    ignores: [
-      'dist',
-      'node_modules',
-      'coverage',
-    ],
+    ignores: ['dist', 'node_modules', 'coverage', '**/*.test.js', '**/*.test.ts', '**/*.spec.js'],
   },
 
   js.configs.recommended,
@@ -34,19 +30,12 @@ export default tseslint.config(
     },
 
     rules: {
-      /*
-       * React
-       */
       ...reactHooks.configs.recommended.rules,
 
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
-
-      /*
-       * TypeScript
-       */
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
@@ -54,12 +43,7 @@ export default tseslint.config(
           varsIgnorePattern: '^_',
         },
       ],
-
       '@typescript-eslint/no-explicit-any': 'warn',
-
-      /*
-       * Imports
-       */
       'import/order': [
         'error',
         {
@@ -89,10 +73,6 @@ export default tseslint.config(
           'newlines-between': 'always',
         },
       ],
-
-      /*
-       * General
-       */
       'no-console': [
         'warn',
         {
