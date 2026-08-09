@@ -28,7 +28,7 @@ describe('UserService', () => {
     expect(userRepositoryMock.create).toHaveBeenCalledTimes(1);
   });
 
-  it('Проверка что если пользователь есть в базе сервис отработает корректно и не сделает лишних запросов', async () => {
+  it('Проверка что если пользователь уже есть в базе сервис отработает корректно и не сделает лишних запросов', async () => {
     const userRepositoryMock = {
       existsByEmailOrUsername: vi.fn().mockResolvedValue(true),
       create: vi.fn().mockResolvedValue({ id: '12345', name: 'oleg' }),
