@@ -37,7 +37,7 @@ jobs:
 
       - name: Run Tests
         working-directory: ./backend
-        run: pnpm vitest run
+        run: pnpm vitest run src
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
