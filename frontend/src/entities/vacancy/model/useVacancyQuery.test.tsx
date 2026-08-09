@@ -21,7 +21,7 @@ vi.mock('react-router', async () => {
 vi.mock('../api/vacancyAPI');
 
 describe('useVacancyQuery', () => {
-  it('Проверка что хук получает вакансию вместе с компанией', async () => {
+  it('Проверка что хук получает вакансию вместе с её компанией', async () => {
     vi.mocked(useParams).mockReturnValue({
       id: 'vacancy-id',
     } as any);
