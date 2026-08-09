@@ -44,7 +44,7 @@ describe('useDeleteCompany', () => {
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 
-  it('Проверка что при успешном удалении компании происходит переход в профиль работодателя', async () => {
+  it('Проверка что при успешном удалении компании происходит переход на профиль работодателя', async () => {
     const navigate = vi.fn();
 
     vi.mocked(useNavigate).mockReturnValue(navigate);
