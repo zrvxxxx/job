@@ -68,7 +68,7 @@ describe('UserService', () => {
     expect(await bcrypt.compare(userData.password, hashedPasswordFromMockFunctionCall)).toBe(true);
   });
 
-  it('Проверка что сервис отдаёт корректный токен', async () => {
+  it('Проверка что сервис возвращает корректный токен', async () => {
     const userRepositoryMock = {
       existsByEmailOrUsername: vi.fn().mockResolvedValue(false),
       create: vi.fn().mockResolvedValue({ id: '12345', name: 'oleg' }),
