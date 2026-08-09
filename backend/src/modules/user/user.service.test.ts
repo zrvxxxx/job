@@ -47,7 +47,7 @@ describe('UserService', () => {
     expect(userRepositoryMock.create).not.toHaveBeenCalled();
   });
 
-  it('Проверка что сервис создаёт корректный хэш пароль', async () => {
+  it('Проверка что сервис создаёт корректный хэшированный пароль', async () => {
     const userData = {
       name: 'oleg',
       email: 'asdf@gmail.com',
