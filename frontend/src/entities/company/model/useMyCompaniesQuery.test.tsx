@@ -12,14 +12,14 @@ import useMyCompaniesQuery from './useMyCompaniesQuery';
 vi.mock('../api/companyAPI');
 vi.mock('@/shared/lib/tokenStorage');
 
-it('Проверка получает ли компании пользователя', async () => {
+it('Проверка получает ли хук компании пользователя', async () => {
   vi.mocked(tokenStorage.get).mockReturnValue('token');
 
   vi.mocked(companyAPI.getMy).mockResolvedValue({
     data: [
       {
         id: '1',
-        name: 'OpenAI',
+        name: 'contora',
       },
     ],
   } as any);
@@ -41,7 +41,7 @@ it('Проверка получает ли компании пользовате
   expect(result.current.data).toEqual([
     {
       id: '1',
-      name: 'OpenAI',
+      name: 'contora',
     },
   ]);
 });
