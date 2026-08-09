@@ -20,9 +20,6 @@ export default tseslint.config(
       import: importPlugin,
     },
     rules: {
-      /*
-       * TypeScript
-       */
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
@@ -31,10 +28,6 @@ export default tseslint.config(
         },
       ],
       '@typescript-eslint/no-explicit-any': 'warn',
-
-      /*
-       * Imports
-       */
       'import/order': [
         'error',
         {
@@ -54,10 +47,6 @@ export default tseslint.config(
           'newlines-between': 'always',
         },
       ],
-
-      /*
-       * General
-       */
       'no-console': [
         'warn',
         {
