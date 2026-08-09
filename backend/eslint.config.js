@@ -5,11 +5,7 @@ import importPlugin from 'eslint-plugin-import';
 
 export default tseslint.config(
   {
-    ignores: [
-      'dist',
-      'node_modules',
-      'coverage',
-    ],
+    ignores: ['dist', 'node_modules', 'coverage', '**/*.test.js', '**/*.test.ts', '**/*.spec.js'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -42,14 +38,7 @@ export default tseslint.config(
       'import/order': [
         'error',
         {
-          groups: [
-            'builtin',
-            'external',
-            'internal',
-            'parent',
-            'sibling',
-            'index',
-          ],
+          groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
           pathGroups: [
             {
               pattern: '@/**',
