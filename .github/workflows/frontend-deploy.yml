@@ -1,4 +1,4 @@
-name: Secure Deploy to Vercel
+name: Frontend Deploy
 
 on:
   push:
