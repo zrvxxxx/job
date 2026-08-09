@@ -21,7 +21,7 @@ vi.mock('react-router', async () => {
 vi.mock('../api/companyAPI');
 
 describe('useCompany', () => {
-  it('Проверка что хук получает компанию', async () => {
+  it('Проверка что хук получает компанию корректно', async () => {
     vi.mocked(useParams).mockReturnValue({
       id: 'company-id',
     } as any);
