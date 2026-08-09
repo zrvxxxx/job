@@ -20,6 +20,23 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install pnpm
+        run: npm install -g pnpm
+
+      - name: Install dependencies
+        run: pnpm install --dir backend
+
+      - name: Run Linter
+        run: pnpm --dir backend lint
+
+      - name: Run Tests
+        run: pnpm --dir backend vitest run
+
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with: 
