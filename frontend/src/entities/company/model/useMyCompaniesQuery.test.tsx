@@ -12,7 +12,7 @@ import useMyCompaniesQuery from './useMyCompaniesQuery';
 vi.mock('../api/companyAPI');
 vi.mock('@/shared/lib/tokenStorage');
 
-it('Получает компании пользователя', async () => {
+it('Проверка получает ли компании пользователя', async () => {
   vi.mocked(tokenStorage.get).mockReturnValue('token');
 
   vi.mocked(companyAPI.getMy).mockResolvedValue({
