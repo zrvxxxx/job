@@ -1,0 +1,17 @@
+$breakpoints: (
+  'desktop-sm': 1200px,
+  'tablet':     992px,
+  'mobile-lg':  768px,
+  'mobile-sm':  480px,
+  'mobile-min': 320px
+);
+
+@mixin respond-to($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (max-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @warn "Неизвестный брейкпоинт: #{$breakpoint}.";
+  }
+}
