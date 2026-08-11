@@ -10,8 +10,7 @@
   border-radius: 12px;
 
   @include m.transition(border, box-shadow, transform);
-
-  &:hover {
+  @include m.hover {
     border: 1px solid v.$primary-color;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);

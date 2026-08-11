@@ -9,8 +9,7 @@
 
   @include m.flex-column(flex-start, stretch, m.rem(20));
   @include m.transition(box-shadow, border-color);
-
-  &:hover {
+  @include m.hover {
     box-shadow: 0 m.rem(4) m.rem(12) rgba(0, 0, 0, 0.08);
     border-color: v.$primary-color;
   }
@@ -73,7 +72,7 @@
 
     @include m.transition(color);
 
-    &:hover {
+    @include m.hover {
       color: v.$primary-color;
     }
   }
@@ -95,7 +94,7 @@
     @include m.flex-center();
     @include m.transition(background-color, border-color);
 
-    &:hover {
+    @include m.hover {
       background-color: rgba(102, 102, 102, 0.25);
       border-color: v.$main-block-border;
     }
