@@ -28,7 +28,7 @@
       width: 30px;
       height: 30px;
 
-      &:hover {
+      @include m.hover {
         & path {
           @include m.transition(stroke);
 
@@ -61,7 +61,7 @@
       padding-inline: 10px;
       border-radius: 6px;
 
-      &:hover {
+      @include m.hover {
         @include m.transition(transform);
 
         transform: scale(99%);
@@ -89,7 +89,7 @@
     border-radius: 6px;
     text-wrap: nowrap;
 
-    &:hover {
+    @include m.hover {
       background-color: rgba(102, 102, 102, 0.25);
 
       @include m.transition(background-color);

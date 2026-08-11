@@ -9,8 +9,7 @@
   cursor: pointer;
 
   @include m.transition(background, border);
-
-  &:hover {
+  @include m.hover {
     background: rgba(102, 102, 102, 0.25);
     border: 2px solid v.$primary-color;
   }

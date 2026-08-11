@@ -5,8 +5,7 @@
   background-color: black;
 
   @include m.flex-center();
-
-  &:hover {
+  @include m.hover {
     background-color: white;
 
     @include m.transition(bg-color);

@@ -19,17 +19,13 @@
 
   &__button {
     padding: m.rem(10) m.rem(18);
-
     border: v.$button-border;
     border-radius: m.rem(8);
-
     background-color: transparent;
-
     cursor: pointer;
 
     @include m.transition(background-color);
-
-    &:hover {
+    @include m.hover {
       background-color: v.$button-color;
     }
 
@@ -39,10 +35,7 @@
   }
 
   &__content {
-    @include m.flex-column($gap: m.rem(16));
-
     padding: m.rem(24);
-
     border: v.$main-block-border;
     border-radius: m.rem(12);
   }

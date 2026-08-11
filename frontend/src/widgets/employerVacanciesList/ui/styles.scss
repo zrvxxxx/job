@@ -18,7 +18,7 @@
 
     @include m.flex-column($gap: 10px);
 
-    &:hover {
+    @include m.hover {
       overflow-y: auto;
     }
   }
