@@ -155,7 +155,8 @@
       background-color: white;
 
       @include m.flex-column($justify: center, $gap: 2vh);
-
+      @include m.transition(right, 1s);
+      
       &.is-open {
         right: 0;
       }

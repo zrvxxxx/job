@@ -65,10 +65,20 @@
   position: $pos; 
 } 
 
-@mixin transition($properties...) { 
-  $result: (); 
-  @each $property in $properties { 
-    $result: append($result, $property 0.2s cubic-bezier(0.4, 0, 0.2, 1), comma); 
-  } 
-  transition: $result; 
+@mixin transition($properties...) {
+  $result: ();
+  $duration: 0.2s;
+  $last-arg: nth($properties, length($properties));
+  
+  @if type-of($last-arg) == 'number' {
+    $duration: $last-arg;
+    $properties: set-nth($properties, length($properties), null);
+  }
+
+  @each $property in $properties {
+    @if $property != null {
+      $result: append($result, #{$property} #{$duration} cubic-bezier(0.4, 0, 0.2, 1), comma);
+    }
+  }
+  transition: $result;
 }
