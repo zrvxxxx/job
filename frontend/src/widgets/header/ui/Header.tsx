@@ -40,7 +40,7 @@ const Header = () => {
       <Link className="header-logo" to={'/'}>
         JOB
       </Link>
-      <button onClick={() => setIsOpen(!isOpen)} className="burger" aria-label="открыть меню">
+      <button onClick={() => setIsOpen(!isOpen)} className={`burger ${isOpen ? 'is-active' : ''}`} aria-label="открыть меню">
         <span></span>
         <span></span>
         <span></span>
