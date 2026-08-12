@@ -22,7 +22,8 @@
     white-space: nowrap;
 
     @include media.respond-to(599px) {
-      @include m.flex-column($gap: 1.5vh);
+      display: flex;
+      justify-content: space-around;
     }
 
     &__name {
