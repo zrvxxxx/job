@@ -23,6 +23,13 @@
     align-items: center;
     font-size: m.rem(18);
     gap: m.rem(20);
+    white-space: nowrap;
+
+    &__name {
+      max-width: 150px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
 
     &__responses {
       width: 30px;
