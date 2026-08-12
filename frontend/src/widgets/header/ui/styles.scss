@@ -21,6 +21,10 @@
     gap: m.rem(20);
     white-space: nowrap;
 
+    @include media.respond-to(599px) {
+      @include m.flex-column($gap: 1.5vh);
+    }
+
     &__name {
       max-width: 150px;
       text-overflow: ellipsis;
@@ -97,7 +101,9 @@
 
   @include m.flex-between($gap: 10px);
   @include media.respond-to(599px) {
-    display: none;
+    text-align: center;
+    
+    @include m.flex-column($gap: 1.5vh);
   }
 
   & > a {
@@ -147,7 +153,7 @@
       padding-block: 15vh;
       background-color: white;
 
-      @include m.flex-column;
+      @include m.flex-column($justify: center, $gap: 2vh);
 
       &.is-open {
         right: 0;
