@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 
 import useUserStore from '@/entities/user/model/useUserStore';
@@ -7,6 +8,8 @@ import './styles.scss';
 
 const Header = () => {
   const user = useUserStore((state) => state.user);
+
+  const [isOpen, setIsOpen] = useState(false);
 
   const renderHeaderInfo = () => {
     if (user) {
@@ -34,16 +37,21 @@ const Header = () => {
 
   return (
     <header className="header">
-      <div className="header__left-side">
-        <Link className="header-logo" to={'/'}>
-          JOB
-        </Link>
+      <Link className="header-logo" to={'/'}>
+        JOB
+      </Link>
+      <button onClick={() => setIsOpen(!isOpen)} className="burger" aria-label="открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav className={`burger-menu ${isOpen ? 'is-open' : ''}`}>
         <div className="left-side__search-type">
           <NavLink to={'/'}>Ищу работу</NavLink>
           <NavLink to={user ? '/employer' : '/employer/get-started'}>Ищу сотрудника</NavLink>
         </div>
-      </div>
-      {renderHeaderInfo()}
+        {renderHeaderInfo()}
+      </nav>
     </header>
   );
 };

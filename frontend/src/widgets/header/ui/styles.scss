@@ -1,7 +1,7 @@
 .header {
   width: 100%;
   height: 60px;
-  padding-inline: 40px;
+  padding-inline: 2.5vw;
   position: fixed;
   top: 0;
   left: 0;
@@ -13,10 +13,6 @@
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 
   @include m.flex-between;
-
-  &__left-side {
-    @include m.flex-between($gap: 4vw);
-  }
 
   &-user {
     display: flex;
@@ -52,6 +48,7 @@
   }
 
   &-logo {
+    padding-right: 30px;
     font-size: m.rem(27);
     font-weight: 500;
   }
@@ -61,6 +58,14 @@
     flex-wrap: nowrap;
     font-size: m.rem(18);
     gap: 10px;
+
+    @include media.respond-to(599px) {
+      @include m.flex-column($gap: 1.5vh);
+
+      &>a {
+        text-align: center;
+      }
+    }
 
     & > a.header__register-link,
     & > a.header__login-link {
@@ -90,6 +95,11 @@
   border-radius: 6px;
   background-color: rgba(102, 102, 102, 0.2);
 
+  @include m.flex-between($gap: 10px);
+  @include media.respond-to(599px) {
+    display: none;
+  }
+
   & > a {
     padding-block: 4px;
     padding-inline: 20px;
@@ -106,6 +116,42 @@
       background-color: white;
     }
   }
+}
 
-  @include m.flex-between($gap: 10px);
+.burger {
+  display: none;
+  width: 37px;
+  height: 30px;
+  z-index: 9999;
+
+  & > span {
+    border: v.$main-block-border;
+  }
+
+  @include media.respond-to(599px) {
+    @include m.flex-column(space-between);
+  }
+
+  &-menu {
+    width: 100%;
+    
+    @include m.flex-between;
+    @include media.respond-to(599px) {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: -100%;
+      width: 100%;
+      height: 100vh;
+      padding-inline: 20vw;
+      padding-block: 15vh;
+      background-color: white;
+
+      @include m.flex-column;
+
+      &.is-open {
+        right: 0;
+      }
+    }
+  }
 }
