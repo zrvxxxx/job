@@ -15,6 +15,9 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
   }
+  @include media.respond-to(405px) {
+    padding: 10px;
+  }
 
   &__info {
     flex: 1.9;
@@ -76,4 +79,8 @@
 .vacancy-card__controllers {
   display: flex;
   gap: 5px;
+  
+  @include media.respond-to(378px) {
+    flex-direction: column;
+  }
 }

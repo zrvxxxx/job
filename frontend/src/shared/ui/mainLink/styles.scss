@@ -6,6 +6,7 @@
   background: v.$button-color;
   color: v.$text-color;
   font-weight: 600;
+  text-align: center;
   cursor: pointer;
 
   @include m.transition(background, border);
