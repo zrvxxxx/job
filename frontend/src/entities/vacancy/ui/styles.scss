@@ -15,6 +15,11 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
   }
+
+  &__info {
+    width: 100%;
+    overflow: hidden;
+  }
 }
 
 .vacancy-card__header {
@@ -29,12 +34,18 @@
   font-size: 20px;
   font-weight: 700;
   color: v.$text-color;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .vacancy-card__company {
   margin: 4px 0 0;
   font-size: 14px;
   color: v.$primary-color;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .vacancy-card__salary {
@@ -46,11 +57,18 @@
   font-weight: 600;
   font-size: 14px;
   flex-shrink: 0;
+  max-width: 350px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .vacancy-card__location {
   font-size: 14px;
   color: v.$primary-color;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .vacancy-card__controllers {
