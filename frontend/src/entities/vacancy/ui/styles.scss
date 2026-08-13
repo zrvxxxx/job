@@ -20,9 +20,12 @@
   }
 
   &__info {
-    flex: 1.9;
     width: 30vw;
     overflow: hidden;
+
+    @include media.respond-to('md') {
+      flex: 1.9;
+    }
   }
 }
 
@@ -53,7 +56,6 @@
 }
 
 .vacancy-card__salary {
-  flex: 1;
   width: 15vw;
   padding: 6px 12px;
   border-radius: 999px;
@@ -67,6 +69,10 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+
+  @include media.respond-to('md') {
+    flex: 1;
+  }
 }
 
 .vacancy-card__location {
