@@ -23,6 +23,9 @@
     width: 30vw;
     overflow: hidden;
 
+    @include medea.respond-to(820px) {
+      width: 25vw;
+    }
     @include media.respond-to('md') {
       flex: 1.9;
     }
@@ -65,11 +68,14 @@
   font-weight: 600;
   font-size: 14px;
   flex-shrink: 0;
-  max-width: 350px;
+  max-width: 250px;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
 
+  @include media.respond-to('lg') {
+    max-width: 150px;
+  }
   @include media.respond-to('md') {
     flex: 1;
   }
