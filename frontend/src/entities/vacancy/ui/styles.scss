@@ -17,6 +17,7 @@
   }
 
   &__info {
+    flex: 1.9;
     width: 100%;
     overflow: hidden;
   }
@@ -49,6 +50,7 @@
 }
 
 .vacancy-card__salary {
+  flex: 1;
   padding: 6px 12px;
   border-radius: 999px;
   background: v.$button-color;
