@@ -23,7 +23,7 @@
     width: 30vw;
     overflow: hidden;
 
-    @include medea.respond-to(820px) {
+    @include media.respond-to(820px) {
       width: 25vw;
     }
     @include media.respond-to('md') {
