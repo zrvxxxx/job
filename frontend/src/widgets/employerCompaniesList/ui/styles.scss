@@ -7,6 +7,12 @@
     border-right: 2px solid rgba(102, 102, 102, 0.25);
 
     @include m.flex-column($gap: 15px);
+    @include media.respond-to('md') {
+      flex: 1;
+      width: 100%;
+      border-right: none;
+      border-bottom: 2px solid rgba(102, 102, 102, 0.25);
+    }
 
     &-header {
       @include m.flex-between();

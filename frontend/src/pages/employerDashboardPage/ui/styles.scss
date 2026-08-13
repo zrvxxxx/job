@@ -6,4 +6,7 @@
   text-wrap: nowrap;
 
   @include m.flex-between();
+  @include media.respond-to('md') {
+    flex-direction: column;
+  }
 }

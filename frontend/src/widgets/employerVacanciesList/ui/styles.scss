@@ -5,7 +5,10 @@
     padding: 15px 15px 0 15px;
 
     @include m.flex-column($gap: 15px);
-
+    @include media.respond-to('md') {
+      flex: 2;
+    }
+    
     &-header {
       @include m.flex-between();
     }
