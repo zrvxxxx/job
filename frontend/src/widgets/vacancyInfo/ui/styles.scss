@@ -1,8 +1,12 @@
 .vacancy-info {
   width: 100%;
   max-width: 900px;
+  margin-top: 2vh;
 
   @include m.flex-column(flex-start, stretch, m.rem(24));
+  @include media.respond-to('lg') {
+    padding: 10px;
+  }
 
   &__header {
     padding-bottom: m.rem(16);
