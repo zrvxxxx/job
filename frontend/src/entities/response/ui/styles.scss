@@ -5,7 +5,7 @@
   padding: m.rem(24);
   border-radius: m.rem(8);
   font-family: sans-serif;
-  overflow-wrap: anywhere;
+  overflow: hidden;
 
   @include m.flex-column(flex-start, stretch, m.rem(20));
   @include m.transition(box-shadow, border-color);
@@ -29,6 +29,10 @@
     font-size: m.rem(20);
     font-weight: 600;
     margin: 0;
+    white-space: nowrap;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &__company,
@@ -36,6 +40,9 @@
     font-size: m.rem(14);
     color: v.$primary-color;
     font-weight: 500;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &__time {
