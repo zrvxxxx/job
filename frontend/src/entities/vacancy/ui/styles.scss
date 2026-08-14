@@ -26,9 +26,6 @@
     @include media.respond-to(820px) {
       width: 25vw;
     }
-    @include media.respond-to('md') {
-      flex: 1.9;
-    }
   }
 }
 
@@ -59,7 +56,6 @@
 }
 
 .vacancy-card__salary {
-  width: 15vw;
   padding: 6px 12px;
   border-radius: 999px;
   background: v.$button-color;
@@ -76,8 +72,8 @@
   @include media.respond-to('lg') {
     max-width: 150px;
   }
-  @include media.respond-to('md') {
-    flex: 1;
+  @include media.respond-to(460px) {
+    max-width: 90px;
   }
 }
 
