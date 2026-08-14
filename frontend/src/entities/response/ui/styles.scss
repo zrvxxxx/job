@@ -55,11 +55,14 @@
   }
 
   &__body {
+    width: 100%;
+    
     @include m.flex-column(flex-start, stretch, m.rem(12));
   }
 
   &__user-info {
     justify-content: flex-start;
+    width: 100%;
 
     @include m.flex-between(center, nowrap, m.rem(8));
   }
@@ -73,12 +76,18 @@
   &__user-name {
     font-size: m.rem(16);
     font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &__user-email {
     font-size: m.rem(14);
     color: v.$text-color;
     text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 
     @include m.transition(color);
 
