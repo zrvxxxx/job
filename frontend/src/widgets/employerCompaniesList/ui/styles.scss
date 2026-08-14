@@ -10,6 +10,7 @@
     @include media.respond-to('md') {
       flex: 1;
       width: 100%;
+      height: calc(35vh - 60px);
       border-right: none;
       border-bottom: 2px solid rgba(102, 102, 102, 0.25);
     }
@@ -22,13 +23,15 @@
   &__my-companies {
     padding: 2px;
     overflow-y: hidden;
-    overflow-x: none;
+    overflow-x: unset;
     scrollbar-gutter: stable;
 
     @include m.flex-column($gap: 10px);
-
     @include m.hover {
       overflow-y: auto;
+    }
+    @include media.respond-to('md') {
+      overflow: auto;
     }
   }
 }
