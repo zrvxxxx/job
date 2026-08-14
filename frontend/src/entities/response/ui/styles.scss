@@ -6,6 +6,7 @@
   border-radius: m.rem(8);
   font-family: sans-serif;
   overflow: hidden;
+  white-space: nowrap;
 
   @include m.flex-column(flex-start, stretch, m.rem(20));
   @include m.transition(box-shadow, border-color);
@@ -15,6 +16,7 @@
   }
 
   &__header {
+    width: 100%;
     border-bottom: 1px solid rgba(102, 102, 102, 0.2);
     padding-bottom: m.rem(16);
 
@@ -22,6 +24,7 @@
   }
 
   &__job-info {
+    width: 75%;
     @include m.flex-column(flex-start, flex-start, m.rem(4));
   }
 
