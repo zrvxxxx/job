@@ -25,7 +25,11 @@
 
   &__job-info {
     width: 75%;
+    
     @include m.flex-column(flex-start, flex-start, m.rem(4));
+    @include media.respond-to(359px) {
+      width: 60%;
+    }
   }
 
   &__title {
