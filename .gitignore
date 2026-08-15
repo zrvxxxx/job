@@ -22,6 +22,8 @@ vercel.json
 
 # Editor directories and files
 .vscode/*
+.vscode
+.claude
 !.vscode/extensions.json
 .idea
 .DS_Store
