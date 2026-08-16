@@ -1,31 +1,36 @@
+import { Ionicons } from '@expo/vector-icons';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import { Pressable } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+
+import { queryClient } from '@/shared/api/queryClient';
 
 export default function RootLayout() {
   return (
-    <Stack
-      screenOptions={{
-        headerRight: () => (
-          <Pressable onPress={() => console.log('menu')}>
-            <Ionicons name="menu" size={28} />
-          </Pressable>
-        ),
-      }}
-    >
-      <Stack.Screen
-        name="index"
-        options={{
-          title: 'JOB',
+    <QueryClientProvider client={queryClient}>
+      <Stack
+        screenOptions={{
+          headerRight: () => (
+            <Pressable>
+              <Ionicons name="menu" size={28} />
+            </Pressable>
+          ),
         }}
-      />
+      >
+        <Stack.Screen
+          name="index"
+          options={{
+            title: 'JOB',
+          }}
+        />
 
-      <Stack.Screen
-        name="vacancy/[id]"
-        options={{
-          title: 'Вакансия',
-        }}
-      />
-    </Stack>
+        <Stack.Screen
+          name="vacancy/[id]"
+          options={{
+            title: 'Вакансия',
+          }}
+        />
+      </Stack>
+    </QueryClientProvider>
   );
 }
