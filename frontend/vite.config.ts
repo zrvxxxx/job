@@ -16,6 +16,7 @@ export default defineConfig({
         additionalData: `
           @use "@/app/styles/_variables.scss" as v;
           @use "@/app/styles/_mixins.scss" as m;
+          @use "@/app/styles/_media.scss" as media;
         `,
       },
     },

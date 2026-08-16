@@ -2,11 +2,18 @@
   &__companies {
     width: 25vw;
     height: 100%;
-    min-width: 300px;
+    min-width: 315px;
     padding: 15px 15px 0 20px;
     border-right: 2px solid rgba(102, 102, 102, 0.25);
 
     @include m.flex-column($gap: 15px);
+    @include media.respond-to('md') {
+      flex: 1;
+      width: 100%;
+      height: calc(35vh - 60px);
+      border-right: none;
+      border-bottom: 2px solid rgba(102, 102, 102, 0.25);
+    }
 
     &-header {
       @include m.flex-between();
@@ -16,13 +23,15 @@
   &__my-companies {
     padding: 2px;
     overflow-y: hidden;
-    overflow-x: none;
+    overflow-x: unset;
     scrollbar-gutter: stable;
 
     @include m.flex-column($gap: 10px);
-
-    &:hover {
+    @include m.hover {
       overflow-y: auto;
+    }
+    @include media.respond-to('md') {
+      overflow: auto;
     }
   }
 }

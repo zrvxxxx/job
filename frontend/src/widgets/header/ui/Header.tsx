@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 
 import useUserStore from '@/entities/user/model/useUserStore';
@@ -8,24 +9,26 @@ import './styles.scss';
 const Header = () => {
   const user = useUserStore((state) => state.user);
 
+  const [isOpen, setIsOpen] = useState(false);
+
   const renderHeaderInfo = () => {
     if (user) {
       return (
-        <div className="header-user">
-          <NavLink className="header-user__responses" to={'/employer/responses'}>
+        <div className="nav__user">
+          <NavLink className="user__responses" to={'/employer/responses'}>
             <PeopleSvg />
           </NavLink>
-          <div className="header-user__name">{user.name}</div>
+          <div className="user__name">{user.name}</div>
         </div>
       );
     }
 
     return (
-      <div className="header-info">
-        <Link className="header__register-link" to={'/user/register'}>
+      <div className="nav__account">
+        <Link className="account__register-link" to={'/user/register'}>
           register
         </Link>
-        <Link className="header__login-link primary-link" to={'/user/login'}>
+        <Link className="account__login-link primary-link" to={'/user/login'}>
           login
         </Link>
       </div>
@@ -34,16 +37,25 @@ const Header = () => {
 
   return (
     <header className="header">
-      <div className="header__left-side">
-        <Link className="header-logo" to={'/'}>
-          JOB
-        </Link>
-        <div className="left-side__search-type">
+      <Link className="header__logo" to={'/'}>
+        JOB
+      </Link>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className={`burger ${isOpen ? 'is-active' : ''}`}
+        aria-label="открыть меню"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav className={`header__nav ${isOpen ? 'is-open' : ''}`}>
+        <div className="nav__search-type">
           <NavLink to={'/'}>Ищу работу</NavLink>
           <NavLink to={user ? '/employer' : '/employer/get-started'}>Ищу сотрудника</NavLink>
         </div>
-      </div>
-      {renderHeaderInfo()}
+        {renderHeaderInfo()}
+      </nav>
     </header>
   );
 };

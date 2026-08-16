@@ -14,8 +14,7 @@ services:
       - ./frontend:/app
       - /app/node_modules/
     environment: 
-      - CI=true
-      - confirmModulesPurge=false
+      CI: "true"
     ports:
       - "5173:5173"
   backend:
@@ -59,8 +58,7 @@ services:
     ports:
       - "3000:3000"
     environment: 
-      - CI=true
-      - confirmModulesPurge=false
+      CI: "true"
     env_file:
       - .env.test
   test-postgres-db:

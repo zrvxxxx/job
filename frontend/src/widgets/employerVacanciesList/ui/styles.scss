@@ -5,7 +5,11 @@
     padding: 15px 15px 0 15px;
 
     @include m.flex-column($gap: 15px);
-
+    @include media.respond-to('md') {
+      flex: 2;
+      height: calc(65vh - 60px);
+    }
+    
     &-header {
       @include m.flex-between();
     }
@@ -17,8 +21,10 @@
     scrollbar-gutter: stable;
 
     @include m.flex-column($gap: 10px);
-
-    &:hover {
+    @include m.hover {
+      overflow-y: auto;
+    }
+    @include media.respond-to('md') {
       overflow-y: auto;
     }
   }

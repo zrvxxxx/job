@@ -1,7 +1,7 @@
 .header {
   width: 100%;
   height: 60px;
-  padding-inline: 40px;
+  padding-inline: 2.5vw;
   position: fixed;
   top: 0;
   left: 0;
@@ -14,61 +14,125 @@
 
   @include m.flex-between;
 
-  &__left-side {
-    @include m.flex-between($gap: 4vw);
-  }
-
-  &-user {
-    display: flex;
-    align-items: center;
-    font-size: m.rem(18);
-    gap: m.rem(20);
-
-    &__responses {
-      width: 30px;
-      height: 30px;
-
-      &:hover {
-        & path {
-          @include m.transition(stroke);
-
-          stroke: v.$primary-color;
-        }
-      }
-
-      &.active {
-        & path {
-          stroke: v.$primary-color;
-        }
-      }
-    }
-  }
-
-  &-logo {
+  &__logo {
+    padding-right: 30px;
     font-size: m.rem(27);
     font-weight: 500;
   }
 
-  &-info {
+  &__nav {
+    width: 100%;
+
+    @include m.flex-between;
+    @include media.respond-to(599px) {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: -100%;
+      width: 100%;
+      height: 100vh;
+      padding-inline: 20vw;
+      padding-block: 15vh;
+      background-color: white;
+
+      @include m.flex-column($justify: center, $gap: 2vh);
+      @include m.transition(right, 1s);
+
+      &.is-open {
+        right: 0;
+      }
+    }
+  }
+}
+
+.nav {
+  &__user {
+    display: flex;
+    align-items: center;
+    font-size: m.rem(18);
+    gap: m.rem(20);
+    white-space: nowrap;
+
+    @include media.respond-to(599px) {
+      display: flex;
+      justify-content: space-around;
+    }
+  }
+
+  &__account {
     display: flex;
     flex-wrap: nowrap;
     font-size: m.rem(18);
     gap: 10px;
 
-    & > a.header__register-link,
-    & > a.header__login-link {
-      padding-block: 7px;
-      padding-inline: 10px;
-      border-radius: 6px;
+    @include media.respond-to(599px) {
+      @include m.flex-column($gap: 1.5vh);
 
-      &:hover {
-        @include m.transition(transform);
-
-        transform: scale(99%);
+      & > a {
+        text-align: center;
       }
     }
   }
 
+  &__search-type {
+    padding: 7px;
+    border-radius: 6px;
+    background-color: rgba(102, 102, 102, 0.2);
+
+    @include m.flex-between($gap: 10px);
+    @include media.respond-to(599px) {
+      text-align: center;
+
+      @include m.flex-column($gap: 1.5vh);
+    }
+
+    & > a {
+      padding-block: 4px;
+      padding-inline: 20px;
+      border-radius: 6px;
+      text-wrap: nowrap;
+
+      @include m.hover {
+        background-color: rgba(102, 102, 102, 0.25);
+
+        @include m.transition(background-color);
+      }
+
+      &.active {
+        background-color: white;
+      }
+    }
+  }
+}
+
+.user {
+  &__name {
+    max-width: 150px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  &__responses {
+    width: 30px;
+    height: 30px;
+
+    @include m.hover {
+      & path {
+        @include m.transition(stroke);
+
+        stroke: v.$primary-color;
+      }
+    }
+
+    &.active {
+      & path {
+        stroke: v.$primary-color;
+      }
+    }
+  }
+}
+
+.account {
   &__register-link {
     border: v.$button-border;
   }
@@ -76,29 +140,46 @@
   &__login-link {
     border: 2px solid black;
   }
+
+  &__register-link,
+  &__login-link {
+    padding-block: 7px;
+    padding-inline: 10px;
+    border-radius: 6px;
+
+    @include m.hover {
+      @include m.transition(transform);
+
+      transform: scale(99%);
+    }
+  }
 }
 
-.left-side__search-type {
-  padding: 7px;
-  border-radius: 6px;
-  background-color: rgba(102, 102, 102, 0.2);
+.burger {
+  display: none;
+  width: 37px;
+  height: 30px;
+  z-index: 9999;
 
-  & > a {
-    padding-block: 4px;
-    padding-inline: 20px;
-    border-radius: 6px;
-    text-wrap: nowrap;
-
-    &:hover {
-      background-color: rgba(102, 102, 102, 0.25);
-
-      @include m.transition(background-color);
+  &.is-active {
+    span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
     }
-
-    &.active {
-      background-color: white;
+    span:nth-child(2) {
+      opacity: 0;
+    }
+    span:nth-child(3) {
+      transform: translateY(-17px) rotate(-45deg);
     }
   }
 
-  @include m.flex-between($gap: 10px);
+  & > span {
+    border: v.$main-block-border;
+
+    @include m.transition(transform);
+  }
+
+  @include media.respond-to(599px) {
+    @include m.flex-column(space-between);
+  }
 }

@@ -24,5 +24,9 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(m.rem(320), 1fr));
     gap: m.rem(24);
+
+    @include media.respond-to(399px) {
+      grid-template-columns: repeat(auto-fill, minmax(m.rem(240), 1fr));
+    }
   }
 }

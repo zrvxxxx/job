@@ -5,5 +5,15 @@
     position: fixed;
     right: 50px;
     bottom: 50px;
+
+    @include media.respond-to('lg') {
+      right: 40px;
+    }
+    @include media.respond-to('md') {
+      right: 20px;
+    }
+    @include media.respond-to('sm') {
+      right: 1px;
+    }
   }
 }

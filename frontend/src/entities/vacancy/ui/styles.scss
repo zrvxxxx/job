@@ -10,11 +10,22 @@
   border-radius: 12px;
 
   @include m.transition(border, box-shadow, transform);
-
-  &:hover {
+  @include m.hover {
     border: 1px solid v.$primary-color;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
+  }
+  @include media.respond-to(405px) {
+    padding: 10px;
+  }
+
+  &__info {
+    width: 30vw;
+    overflow: hidden;
+
+    @include media.respond-to(820px) {
+      width: 25vw;
+    }
   }
 }
 
@@ -30,12 +41,18 @@
   font-size: 20px;
   font-weight: 700;
   color: v.$text-color;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .vacancy-card__company {
   margin: 4px 0 0;
   font-size: 14px;
   color: v.$primary-color;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .vacancy-card__salary {
@@ -47,14 +64,33 @@
   font-weight: 600;
   font-size: 14px;
   flex-shrink: 0;
+  max-width: 250px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+
+  @include media.respond-to('lg') {
+    max-width: 150px;
+  }
+  @include media.respond-to(460px) {
+    max-width: 90px;
+  }
 }
 
 .vacancy-card__location {
+  width: 30vw;
   font-size: 14px;
   color: v.$primary-color;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .vacancy-card__controllers {
   display: flex;
   gap: 5px;
+  
+  @include media.respond-to(378px) {
+    flex-direction: column;
+  }
 }

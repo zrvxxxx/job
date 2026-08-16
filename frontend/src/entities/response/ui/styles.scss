@@ -5,17 +5,18 @@
   padding: m.rem(24);
   border-radius: m.rem(8);
   font-family: sans-serif;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  white-space: nowrap;
 
   @include m.flex-column(flex-start, stretch, m.rem(20));
   @include m.transition(box-shadow, border-color);
-
-  &:hover {
+  @include m.hover {
     box-shadow: 0 m.rem(4) m.rem(12) rgba(0, 0, 0, 0.08);
     border-color: v.$primary-color;
   }
 
   &__header {
+    width: 100%;
     border-bottom: 1px solid rgba(102, 102, 102, 0.2);
     padding-bottom: m.rem(16);
 
@@ -23,13 +24,22 @@
   }
 
   &__job-info {
+    width: 75%;
+    
     @include m.flex-column(flex-start, flex-start, m.rem(4));
+    @include media.respond-to(359px) {
+      width: 60%;
+    }
   }
 
   &__title {
     font-size: m.rem(20);
     font-weight: 600;
     margin: 0;
+    white-space: nowrap;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &__company,
@@ -37,6 +47,9 @@
     font-size: m.rem(14);
     color: v.$primary-color;
     font-weight: 500;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &__time {
@@ -46,11 +59,14 @@
   }
 
   &__body {
+    width: 100%;
+    
     @include m.flex-column(flex-start, stretch, m.rem(12));
   }
 
   &__user-info {
     justify-content: flex-start;
+    width: 100%;
 
     @include m.flex-between(center, nowrap, m.rem(8));
   }
@@ -64,16 +80,22 @@
   &__user-name {
     font-size: m.rem(16);
     font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &__user-email {
     font-size: m.rem(14);
     color: v.$text-color;
     text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 
     @include m.transition(color);
 
-    &:hover {
+    @include m.hover {
       color: v.$primary-color;
     }
   }
@@ -95,7 +117,7 @@
     @include m.flex-center();
     @include m.transition(background-color, border-color);
 
-    &:hover {
+    @include m.hover {
       background-color: rgba(102, 102, 102, 0.25);
       border-color: v.$main-block-border;
     }
