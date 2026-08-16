@@ -19,6 +19,8 @@ test-results
 coverage
 .pnpm-store
 vercel.json
+expo-env.d.ts
+.expo
 
 # Editor directories and files
 .vscode/*
