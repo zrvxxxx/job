@@ -1,4 +1,4 @@
-import apiClient from "@/shared/api/apiClient";
+import apiClient from '@/shared/api/apiClient';
 
 const vacancyAPI = {
   async get({ limit = 20, offset = 0 }) {

@@ -1,7 +1,7 @@
-import VacancyList from "@/widgets/vacancyList"
+import VacancyList from '@/widgets/vacancyList';
 
 const HomePage = () => {
-  return <VacancyList />
-}
+  return <VacancyList />;
+};
 
-export default HomePage
+export default HomePage;

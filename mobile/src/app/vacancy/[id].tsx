@@ -5,13 +5,9 @@ export default function VacancyScreen() {
     <View style={styles.container}>
       <Text style={styles.title}>Frontend Developer</Text>
 
-      <Text style={styles.company}>
-        Job Board Company
-      </Text>
+      <Text style={styles.company}>Job Board Company</Text>
 
-      <Text style={styles.description}>
-        Здесь будет описание вакансии.
-      </Text>
+      <Text style={styles.description}>Здесь будет описание вакансии.</Text>
     </View>
   );
 }
