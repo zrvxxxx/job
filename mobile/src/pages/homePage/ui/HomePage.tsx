@@ -1,4 +1,4 @@
-import VacancyList from "@/widgets/vacancyList/ui/VacancyList"
+import VacancyList from "@/widgets/vacancyList"
 
 const HomePage = () => {
   return <VacancyList />
