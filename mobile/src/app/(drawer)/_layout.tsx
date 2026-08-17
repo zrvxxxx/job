@@ -13,6 +13,14 @@ export default function DrawerLayout() {
           title: 'JOB',          
         }}
       />
+      
+      <Drawer.Screen
+        name="userRegister"
+        options={{
+          drawerLabel: 'Регистрация', 
+          title: 'Регистрация',          
+        }}
+      />
     </Drawer>
   );
 }

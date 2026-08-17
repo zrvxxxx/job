@@ -1,7 +1,7 @@
 import { FlatList, Pressable, Text } from 'react-native';
 
+import VacancyCard from '@/entities/vacancy';
 import useVacanciesQuery from '@/entities/vacancy/model/useVacanciesQuery';
-import VacancyCard from '@/entities/vacancy/ui/VacancyCard';
 
 import styles from './VacancyList.styles'
 
