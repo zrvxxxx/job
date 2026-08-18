@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
 import { type UseFormSetError } from 'react-hook-form';
 import { Alert } from 'react-native';
 
@@ -10,6 +11,8 @@ import type { UserRegister } from './types';
 import type { UserRegisterForm } from './UserRegisterFormSchema';
 
 const useUserRegister = (setError: UseFormSetError<UserRegisterForm>) => {
+  const router = useRouter()
+  
   const mutation = useMutation({
     mutationFn: async (registerData: UserRegister) => {
       const response = await userAPI.register(registerData);
@@ -30,6 +33,7 @@ const useUserRegister = (setError: UseFormSetError<UserRegisterForm>) => {
       }
 
       useUserStore.getState().setUser(user);
+      router.replace('/')
     },
 
     onError: () =>
