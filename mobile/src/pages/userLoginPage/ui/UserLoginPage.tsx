@@ -3,6 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import { KeyboardAvoidingView, ScrollView, Text, TextInput, View, Pressable, Platform } from "react-native"
 
 import { UserLoginFormSchema, type UserLoginForm as UserLoginFormType } from "../model/UserLoginFormSchema";
+import useUserLogin from "../model/useUserLogin";
 
 import styles from './UserLoginPage.styles'
 
@@ -10,6 +11,7 @@ const UserLoginPage = () => {
   const {
     control,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<UserLoginFormType>({
     resolver: zodResolver(UserLoginFormSchema),
@@ -19,8 +21,8 @@ const UserLoginPage = () => {
     },
   });
 
-  const onSubmit = () => {}
-
+  const { onSubmit } = useUserLogin(setError)
+  
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
