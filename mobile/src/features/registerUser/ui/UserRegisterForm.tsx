@@ -63,6 +63,7 @@ const UserRegisterForm = () => {
                 style={[styles.input, errors.name && styles.inputError]}
                 placeholder="oleg"
                 placeholderTextColor={'gray'}
+                autoCapitalize='none'
                 onBlur={onBlur}
                 onChangeText={onChange}
                 value={value}

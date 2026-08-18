@@ -15,10 +15,18 @@ export default function DrawerLayout() {
       />
       
       <Drawer.Screen
-        name="userRegister"
+        name="UserRegister"
         options={{
-          drawerLabel: 'Регистрация', 
+          drawerLabel: 'register', 
           title: 'Регистрация',          
+        }}
+      />
+      
+      <Drawer.Screen
+        name="UserLogin"
+        options={{
+          drawerLabel: 'login', 
+          title: 'Вход',          
         }}
       />
     </Drawer>
