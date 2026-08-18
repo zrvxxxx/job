@@ -1,128 +1,13 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Controller, useForm } from 'react-hook-form';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { View } from 'react-native';
 
-import { UserRegisterFormSchema, type UserRegisterForm } from '../model/UserRegisterFormSchema';
-
-import styles from './UserRegisterPage.styles';
+import UserRegisterForm from '@/features/registerUser';
 
 const UserRegisterPage = () => {
-  const {
-    control,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<UserRegisterForm>({
-    resolver: zodResolver(UserRegisterFormSchema),
-    defaultValues: {
-      email: '',
-      name: '',
-      password: '',
-      confirmPassword: '',
-    },
-  });
-
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Почта:</Text>
-          {errors.email?.message && <Text style={styles.errorText}>{errors.email.message}</Text>}
-          <Controller
-            control={control}
-            name="email"
-            render={({ field: { onBlur, onChange, value } }) => (
-              <TextInput
-                style={[styles.input, errors.email && styles.inputError]}
-                placeholder="oleg@gmail.com"
-                placeholderTextColor={'gray'}
-                keyboardType="email-address"
-                autoCapitalize="none"
-                onBlur={onBlur}
-                onChangeText={onChange}
-                value={value}
-              />
-            )}
-          />
-        </View>
-  
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Имя:</Text>
-          {errors.name?.message && <Text style={styles.errorText}>{errors.name.message}</Text>}
-          <Controller
-            control={control}
-            name="name"
-            render={({ field: { onBlur, onChange, value } }) => (
-              <TextInput
-                style={[styles.input, errors.name && styles.inputError]}
-                placeholder="oleg"
-                placeholderTextColor={'gray'}
-                onBlur={onBlur}
-                onChangeText={onChange}
-                value={value}
-              />
-            )}
-          />
-        </View>
-  
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Пароль:</Text>
-          {errors.password?.message && <Text style={styles.errorText}>{errors.password.message}</Text>}
-          <Controller
-            control={control}
-            name="password"
-            render={({ field: { onBlur, onChange, value } }) => (
-              <TextInput
-                style={[styles.input, errors.password && styles.inputError]}
-                placeholder="12345678"
-                placeholderTextColor={'gray'}
-                secureTextEntry={true}
-                autoCapitalize="none"
-                onBlur={onBlur}
-                onChangeText={onChange}
-                value={value}
-              />
-            )}
-          />
-        </View>
-  
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Подтверждение пароля:</Text>
-          {errors.confirmPassword?.message && <Text style={styles.errorText}>{errors.confirmPassword.message}</Text>}
-          <Controller
-            control={control}
-            name="confirmPassword"
-            render={({ field: { onBlur, onChange, value } }) => (
-              <TextInput
-                style={[styles.input, errors.confirmPassword && styles.inputError]}
-                placeholder="12345678"
-                placeholderTextColor={'gray'}
-                secureTextEntry={true}
-                autoCapitalize="none"
-                onBlur={onBlur}
-                onChangeText={onChange}
-                value={value}
-              />
-            )}
-          />
-        </View>
-  
-        <View style={styles.buttonContainer}>
-          <Pressable
-            style={styles.button}
-            onPress={handleSubmit(() => console.log('register'))}
-            disabled={isSubmitting}
-          >
-            <Text style={styles.buttonText}>
-              {isSubmitting ? '...регистрация' : 'зарегистрироваться'}
-            </Text>
-          </Pressable>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
-  );
-};
+    <View style={{ flex: 1 }}>
+      <UserRegisterForm />
+    </View>
+  )
+}
 
 export default UserRegisterPage;

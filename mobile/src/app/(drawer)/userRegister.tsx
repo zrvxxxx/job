@@ -1,4 +1,4 @@
-import UserRegisterPage from "@/pages/userRegisterPage/ui/UserRegisterPage"
+import UserRegisterPage from "@/pages/userRegisterPage"
 
 const UserRegister = () => {
   return <UserRegisterPage />
