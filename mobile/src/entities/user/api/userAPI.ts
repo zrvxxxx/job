@@ -1,5 +1,5 @@
+import { LoginCredentials } from '@/features/loginUser/model/types';
 import type { UserRegister } from '@/features/registerUser/model/types';
-import { LoginCredentials } from '@/pages/userLoginPage/model/types';
 import apiClient from '@/shared/api/apiClient';
 
 const userAPI = {
