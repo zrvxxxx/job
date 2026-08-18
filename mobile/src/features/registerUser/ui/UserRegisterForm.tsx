@@ -115,6 +115,7 @@ const UserRegisterForm = () => {
         </View>
   
         <View style={styles.buttonContainer}>
+          {errors.root?.userExist?.message && <Text style={styles.errorText}>{errors.root?.userExist?.message}</Text>}
           <Pressable
             style={styles.button}
             onPress={handleSubmit(onSubmit)}

@@ -71,6 +71,7 @@ const UserLoginPage = () => {
         </View>
         
         <View style={styles.buttonContainer}>
+          {errors.root?.auth?.message && <Text style={styles.errorText}>{errors.root?.auth?.message}</Text>}
           <Pressable
             style={styles.button}
             onPress={handleSubmit(onSubmit)}
