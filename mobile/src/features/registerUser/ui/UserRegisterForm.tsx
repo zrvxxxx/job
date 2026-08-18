@@ -3,6 +3,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { UserRegisterFormSchema, type UserRegisterForm as UserRegisterFormType } from '../model/UserRegisterFormSchema';
+import useUserRegister from '../model/useUserRegister';
 
 import styles from './UserRegisterForm.styles'
 
@@ -10,6 +11,7 @@ const UserRegisterForm = () => {
   const {
     control,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<UserRegisterFormType>({
     resolver: zodResolver(UserRegisterFormSchema),
@@ -20,6 +22,8 @@ const UserRegisterForm = () => {
       confirmPassword: '',
     },
   });
+
+  const { onSubmit } = useUserRegister(setError)
 
   return (
     <KeyboardAvoidingView
@@ -112,7 +116,7 @@ const UserRegisterForm = () => {
         <View style={styles.buttonContainer}>
           <Pressable
             style={styles.button}
-            onPress={handleSubmit(() => console.log('register'))}
+            onPress={handleSubmit(onSubmit)}
             disabled={isSubmitting}
           >
             <Text style={styles.buttonText}>
