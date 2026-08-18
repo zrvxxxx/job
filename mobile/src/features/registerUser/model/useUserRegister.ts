@@ -1,8 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
 import { type UseFormSetError } from 'react-hook-form';
+import { Alert } from 'react-native';
 
 import userAPI from '@/entities/user/api/userAPI';
 import useUserStore from '@/entities/user/model/useUserStore';
+import tokenStore from '@/shared/lib/tokenStore';
 
 import type { UserRegister } from './types';
 import type { UserRegisterForm } from './UserRegisterFormSchema';
@@ -18,7 +20,15 @@ const useUserRegister = (setError: UseFormSetError<UserRegisterForm>) => {
       return response;
     },
 
-    onSuccess: ({ data: { user } }) => {
+    onSuccess: ({ data: { token, user } }) => {
+      const isSaved = tokenStore.save(token);
+
+      if (!isSaved) {
+        Alert.alert('Не удалось сохранить данные входа.');
+
+        return;
+      }
+
       useUserStore.getState().setUser(user);
     },
 
