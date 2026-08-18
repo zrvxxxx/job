@@ -3,7 +3,7 @@ import { FlatList, Pressable, Text } from 'react-native';
 import VacancyCard from '@/entities/vacancy';
 import useVacanciesQuery from '@/entities/vacancy/model/useVacanciesQuery';
 
-import styles from './VacancyList.styles'
+import styles from './VacancyList.styles';
 
 const VacancyList = () => {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useVacanciesQuery();
@@ -22,7 +22,7 @@ const VacancyList = () => {
               <Text>откликнуться</Text>
             </Pressable>
           </VacancyCard>
-        )
+        );
       }}
       onEndReached={() => {
         if (hasNextPage && !isFetchingNextPage) {
@@ -30,7 +30,7 @@ const VacancyList = () => {
         }
       }}
       onEndReachedThreshold={0.5}
-      contentContainerStyle={{ gap: 16 }} 
+      contentContainerStyle={{ gap: 16 }}
     />
   );
 };

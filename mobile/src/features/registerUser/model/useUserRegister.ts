@@ -11,8 +11,8 @@ import type { UserRegister } from './types';
 import type { UserRegisterForm } from './UserRegisterFormSchema';
 
 const useUserRegister = (setError: UseFormSetError<UserRegisterForm>) => {
-  const router = useRouter()
-  
+  const router = useRouter();
+
   const mutation = useMutation({
     mutationFn: async (registerData: UserRegister) => {
       const response = await userAPI.register(registerData);
@@ -33,7 +33,7 @@ const useUserRegister = (setError: UseFormSetError<UserRegisterForm>) => {
       }
 
       useUserStore.getState().setUser(user);
-      router.replace('/')
+      router.replace('/');
     },
 
     onError: () =>

@@ -1,11 +1,22 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
-import { KeyboardAvoidingView, ScrollView, Text, TextInput, View, Pressable, Platform } from "react-native"
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Controller, useForm } from 'react-hook-form';
+import {
+  KeyboardAvoidingView,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+  Pressable,
+  Platform,
+} from 'react-native';
 
-import { UserLoginFormSchema, type UserLoginForm as UserLoginFormType } from "@/features/loginUser/model/UserLoginFormSchema";
-import useUserLogin from "@/features/loginUser/model/useUserLogin";
+import {
+  UserLoginFormSchema,
+  type UserLoginForm as UserLoginFormType,
+} from '@/features/loginUser/model/UserLoginFormSchema';
+import useUserLogin from '@/features/loginUser/model/useUserLogin';
 
-import styles from './UserLoginForm.styles'
+import styles from './UserLoginForm.styles';
 
 const UserLoginForm = () => {
   const {
@@ -21,8 +32,8 @@ const UserLoginForm = () => {
     },
   });
 
-  const { onSubmit } = useUserLogin(setError)
-  
+  const { onSubmit } = useUserLogin(setError);
+
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}

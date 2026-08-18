@@ -1,11 +1,22 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
-import { UserRegisterFormSchema, type UserRegisterForm as UserRegisterFormType } from '../model/UserRegisterFormSchema';
+import {
+  UserRegisterFormSchema,
+  type UserRegisterForm as UserRegisterFormType,
+} from '../model/UserRegisterFormSchema';
 import useUserRegister from '../model/useUserRegister';
 
-import styles from './UserRegisterForm.styles'
+import styles from './UserRegisterForm.styles';
 
 const UserRegisterForm = () => {
   const {
@@ -23,7 +34,7 @@ const UserRegisterForm = () => {
     },
   });
 
-  const { onSubmit } = useUserRegister(setError)
+  const { onSubmit } = useUserRegister(setError);
 
   return (
     <KeyboardAvoidingView
@@ -51,7 +62,7 @@ const UserRegisterForm = () => {
             )}
           />
         </View>
-  
+
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Имя:</Text>
           {errors.name?.message && <Text style={styles.errorText}>{errors.name.message}</Text>}
@@ -63,7 +74,7 @@ const UserRegisterForm = () => {
                 style={[styles.input, errors.name && styles.inputError]}
                 placeholder="oleg"
                 placeholderTextColor={'gray'}
-                autoCapitalize='none'
+                autoCapitalize="none"
                 onBlur={onBlur}
                 onChangeText={onChange}
                 value={value}
@@ -71,10 +82,12 @@ const UserRegisterForm = () => {
             )}
           />
         </View>
-  
+
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Пароль:</Text>
-          {errors.password?.message && <Text style={styles.errorText}>{errors.password.message}</Text>}
+          {errors.password?.message && (
+            <Text style={styles.errorText}>{errors.password.message}</Text>
+          )}
           <Controller
             control={control}
             name="password"
@@ -92,10 +105,12 @@ const UserRegisterForm = () => {
             )}
           />
         </View>
-  
+
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Подтверждение пароля:</Text>
-          {errors.confirmPassword?.message && <Text style={styles.errorText}>{errors.confirmPassword.message}</Text>}
+          {errors.confirmPassword?.message && (
+            <Text style={styles.errorText}>{errors.confirmPassword.message}</Text>
+          )}
           <Controller
             control={control}
             name="confirmPassword"
@@ -113,14 +128,12 @@ const UserRegisterForm = () => {
             )}
           />
         </View>
-  
+
         <View style={styles.buttonContainer}>
-          {errors.root?.userExist?.message && <Text style={styles.errorText}>{errors.root?.userExist?.message}</Text>}
-          <Pressable
-            style={styles.button}
-            onPress={handleSubmit(onSubmit)}
-            disabled={isSubmitting}
-          >
+          {errors.root?.userExist?.message && (
+            <Text style={styles.errorText}>{errors.root?.userExist?.message}</Text>
+          )}
+          <Pressable style={styles.button} onPress={handleSubmit(onSubmit)} disabled={isSubmitting}>
             <Text style={styles.buttonText}>
               {isSubmitting ? '...регистрация' : 'зарегистрироваться'}
             </Text>
@@ -128,7 +141,7 @@ const UserRegisterForm = () => {
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
-  )
-}
+  );
+};
 
-export default UserRegisterForm
+export default UserRegisterForm;

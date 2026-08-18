@@ -7,7 +7,7 @@ const UserRegisterPage = () => {
     <View style={{ flex: 1 }}>
       <UserRegisterForm />
     </View>
-  )
-}
+  );
+};
 
 export default UserRegisterPage;

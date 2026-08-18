@@ -7,21 +7,21 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import initAuth from '@/entities/user/model/initAuth';
 import { queryClient } from '@/shared/api/queryClient';
 
-preventAutoHideAsync()
+preventAutoHideAsync();
 
 export default function RootLayout() {
   useEffect(() => {
     const init = async () => {
       try {
-        await initAuth()
+        await initAuth();
       } finally {
-        hideAsync()
+        hideAsync();
       }
-    }
+    };
 
-    init()
-  }, [])
-  
+    init();
+  }, []);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryClientProvider client={queryClient}>

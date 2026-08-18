@@ -10,7 +10,7 @@ const userAPI = {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(registerData),
-    })
+    });
     return await response.json();
   },
 
@@ -24,7 +24,7 @@ const userAPI = {
     });
     return await response.json();
   },
-  
+
   async getMe(token: string) {
     const response = await apiClient('/auth/me', {
       method: 'GET',

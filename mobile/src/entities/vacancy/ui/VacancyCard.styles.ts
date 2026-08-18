@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native"
+import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
   card: {
@@ -26,16 +26,16 @@ export default StyleSheet.create({
     fontSize: 20,
     fontWeight: 500,
   },
-  
+
   company: {
     fontSize: 18,
   },
-  
+
   location: {
     fontSize: 18,
   },
 
   controllers: {
     gap: 5,
-  }
-})
+  },
+});

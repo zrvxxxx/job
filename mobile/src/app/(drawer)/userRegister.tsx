@@ -1,7 +1,7 @@
-import UserRegisterPage from "@/pages/userRegisterPage"
+import UserRegisterPage from '@/pages/userRegisterPage';
 
 const UserRegister = () => {
-  return <UserRegisterPage />
-}
+  return <UserRegisterPage />;
+};
 
-export default UserRegister
+export default UserRegister;

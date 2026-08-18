@@ -10,7 +10,7 @@ import type { LoginCredentials } from './types';
 import type { UserLoginForm } from './UserLoginFormSchema';
 
 const useUserLogin = (setError: UseFormSetError<UserLoginForm>) => {
-  const router = useRouter()
+  const router = useRouter();
 
   const mutation = useMutation({
     mutationFn: async (loginCredentials: LoginCredentials) => {
