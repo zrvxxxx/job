@@ -12,6 +12,16 @@ const userAPI = {
     })
     return await response.json();
   },
+
+  async getMe(token: string) {
+    const response = await apiClient('/auth/me', {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return await response.json();
+  },
 };
 
 export default userAPI;
