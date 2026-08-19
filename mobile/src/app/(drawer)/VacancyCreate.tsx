@@ -1,7 +1,7 @@
-import VacancyCreatePage from "@/pages/vacancyCreatePage"
+import VacancyCreatePage from '@/pages/vacancyCreatePage';
 
 const VacancyCreate = () => {
-  return <VacancyCreatePage />
-}
+  return <VacancyCreatePage />;
+};
 
-export default VacancyCreate
+export default VacancyCreate;

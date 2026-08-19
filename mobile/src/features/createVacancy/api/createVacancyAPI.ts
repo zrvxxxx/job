@@ -1,4 +1,5 @@
 import apiClient from '@/shared/api/apiClient';
+
 import type { VacancyCreateForm } from '../model/VacancyCreateFormSchema';
 
 const createVacancyAPI = {

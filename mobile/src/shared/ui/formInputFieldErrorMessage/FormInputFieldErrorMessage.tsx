@@ -6,11 +6,7 @@ interface ErrorMessageProps {
 }
 
 export default function FormInputFieldErrorMessage({ text }: ErrorMessageProps) {
-  return (
-    <Text style={styles.errorMessage}>
-      {text}
-    </Text>
-  );
+  return <Text style={styles.errorMessage}>{text}</Text>;
 }
 
 const styles = StyleSheet.create({
@@ -18,6 +14,6 @@ const styles = StyleSheet.create({
     color: '#FF3B30',
     fontSize: 13,
     fontWeight: '500',
-    marginBottom: 4, 
+    marginBottom: 4,
   },
 });

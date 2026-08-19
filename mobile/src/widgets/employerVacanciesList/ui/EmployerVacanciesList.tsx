@@ -6,7 +6,7 @@ import useMyVacanciesQuery from '@/entities/vacancy/model/useMyVacanciesQuery';
 import CreateLink from '@/shared/ui/createLink';
 import MainLink from '@/shared/ui/mainLink';
 
-import styles from './EmployerVacanciesList.styles'
+import styles from './EmployerVacanciesList.styles';
 
 export default function EmployerVacanciesList() {
   const vacanciesQuery = useMyVacanciesQuery();

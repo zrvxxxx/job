@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, ScrollView } from 'react-native';
-import {  SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import EmployerCompaniesList from '@/widgets/employerCompaniesList';
 import EmployerVacanciesList from '@/widgets/employerVacanciesList';

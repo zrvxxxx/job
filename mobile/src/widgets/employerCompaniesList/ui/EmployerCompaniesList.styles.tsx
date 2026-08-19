@@ -5,7 +5,7 @@ export default StyleSheet.create({
     marginBottom: 24,
   },
   header: {
-    flexDirection: 'row', 
+    flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 12,
@@ -16,6 +16,6 @@ export default StyleSheet.create({
     color: '#333',
   },
   list: {
-    gap: 12, 
+    gap: 12,
   },
 });

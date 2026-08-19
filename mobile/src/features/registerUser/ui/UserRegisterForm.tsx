@@ -46,9 +46,7 @@ const UserRegisterForm = () => {
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Почта:</Text>
-          {errors.email?.message && (
-            <FormInputFieldErrorMessage text={errors.email.message} />
-          )}
+          {errors.email?.message && <FormInputFieldErrorMessage text={errors.email.message} />}
           <Controller
             control={control}
             name="email"
@@ -69,9 +67,7 @@ const UserRegisterForm = () => {
 
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Имя:</Text>
-          {errors.name?.message && (
-            <FormInputFieldErrorMessage text={errors.name.message} />
-          )}
+          {errors.name?.message && <FormInputFieldErrorMessage text={errors.name.message} />}
           <Controller
             control={control}
             name="name"

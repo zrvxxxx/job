@@ -27,15 +27,15 @@ export default function DrawerLayout() {
           title: 'Меню работодателя',
         }}
       />
-      
+
       <Drawer.Screen
         name="VacancyCreate"
         options={{
           drawerItemStyle: { display: 'none' },
-          title: 'Создание вакансии'
+          title: 'Создание вакансии',
         }}
       />
-      
+
       <Drawer.Screen
         name="UserRegister"
         options={{

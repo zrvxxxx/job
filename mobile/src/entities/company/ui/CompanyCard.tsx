@@ -2,7 +2,7 @@ import { View, Text } from 'react-native';
 
 import type { Company } from '../model/types';
 
-import styles from './CompanyCard.styles'
+import styles from './CompanyCard.styles';
 
 interface CompanyCardProps {
   company: Company;
@@ -20,7 +20,7 @@ export default function CompanyCard({ company, children }: CompanyCardProps) {
         <Text style={styles.title}>{name}</Text>
         <Text style={styles.date}>Создана: {formattedDate}</Text>
       </View>
-      
+
       {children && <View style={styles.actions}>{children}</View>}
     </View>
   );

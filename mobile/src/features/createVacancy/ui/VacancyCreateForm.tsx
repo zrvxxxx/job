@@ -1,15 +1,8 @@
-import { useEffect } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
-import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Picker } from '@react-native-picker/picker';
+import { useEffect } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
 
 import type { Company } from '@/entities/company/model/types';
 import useMyCompaniesQuery from '@/entities/company/model/useMyCompaniesQuery';
@@ -21,7 +14,7 @@ import {
   type VacancyCreateForm as VacancyCreateFormType,
 } from '../model/VacancyCreateFormSchema';
 
-import styles from './VacancyCreateForm.styles'
+import styles from './VacancyCreateForm.styles';
 
 export default function VacancyCreateForm() {
   const { data } = useMyCompaniesQuery();
@@ -56,9 +49,7 @@ export default function VacancyCreateForm() {
       <View style={styles.fieldGroup}>
         <Text style={styles.label}>Должность:</Text>
 
-        {errors.title?.message && (
-          <FormInputFieldErrorMessage text={errors.title.message} />
-        )}
+        {errors.title?.message && <FormInputFieldErrorMessage text={errors.title.message} />}
 
         <Controller
           control={control}
@@ -78,9 +69,7 @@ export default function VacancyCreateForm() {
       <View style={styles.fieldGroup}>
         <Text style={styles.label}>Оклад:</Text>
 
-        {errors.salary?.message && (
-          <FormInputFieldErrorMessage text={errors.salary.message} />
-        )}
+        {errors.salary?.message && <FormInputFieldErrorMessage text={errors.salary.message} />}
 
         <Controller
           control={control}
@@ -110,16 +99,9 @@ export default function VacancyCreateForm() {
             control={control}
             name="companyId"
             render={({ field: { onChange, value } }) => (
-              <Picker
-                selectedValue={value}
-                onValueChange={onChange}
-              >
+              <Picker selectedValue={value} onValueChange={onChange}>
                 {data?.map((company: Company) => (
-                  <Picker.Item
-                    key={company.id}
-                    label={company.name}
-                    value={company.id}
-                  />
+                  <Picker.Item key={company.id} label={company.name} value={company.id} />
                 ))}
               </Picker>
             )}
@@ -130,9 +112,7 @@ export default function VacancyCreateForm() {
       <View style={styles.fieldGroup}>
         <Text style={styles.label}>Местонахождение:</Text>
 
-        {errors.location?.message && (
-          <FormInputFieldErrorMessage text={errors.location.message} />
-        )}
+        {errors.location?.message && <FormInputFieldErrorMessage text={errors.location.message} />}
 
         <Controller
           control={control}
@@ -176,9 +156,7 @@ export default function VacancyCreateForm() {
 
       <View style={styles.btnWrapper}>
         {errors.root?.vacancyExist?.message && (
-          <FormInputFieldErrorMessage
-            text={errors.root.vacancyExist.message}
-          />
+          <FormInputFieldErrorMessage text={errors.root.vacancyExist.message} />
         )}
 
         <Pressable

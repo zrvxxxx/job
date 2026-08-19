@@ -1,7 +1,7 @@
-import EmployerDashboardPage from "@/pages/employerDashboardPage"
+import EmployerDashboardPage from '@/pages/employerDashboardPage';
 
 const EmployerDashboard = () => {
-  return <EmployerDashboardPage />
-}
+  return <EmployerDashboardPage />;
+};
 
-export default EmployerDashboard
+export default EmployerDashboard;

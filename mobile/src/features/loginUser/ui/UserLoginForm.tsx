@@ -15,9 +15,9 @@ import {
   type UserLoginForm as UserLoginFormType,
 } from '@/features/loginUser/model/UserLoginFormSchema';
 import useUserLogin from '@/features/loginUser/model/useUserLogin';
+import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 import styles from './UserLoginForm.styles';
-import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 const UserLoginForm = () => {
   const {

@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
-import type { UseFormSetError } from 'react-hook-form';
 import { useRouter } from 'expo-router';
+import type { UseFormSetError } from 'react-hook-form';
 
 import tokenStore from '@/shared/lib/tokenStore';
 

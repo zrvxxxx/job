@@ -6,8 +6,8 @@ import VacancyCreateForm from '@/features/createVacancy';
 const VacancyCreatePage = () => {
   return (
     <SafeAreaView style={styles.container}>
-      <KeyboardAvoidingView 
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'} 
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.container}
       >
         <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -16,9 +16,9 @@ const VacancyCreatePage = () => {
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
-}
+};
 
-export default VacancyCreatePage
+export default VacancyCreatePage;
 
 const styles = StyleSheet.create({
   container: {
