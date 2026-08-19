@@ -27,6 +27,14 @@ export default function DrawerLayout() {
           title: 'Меню работодателя',
         }}
       />
+      
+      <Drawer.Screen
+        name="CompanyRegister"
+        options={{
+          drawerItemStyle: { display: 'none' },
+          title: 'Регистрация компании',
+        }}
+      />
 
       <Drawer.Screen
         name="VacancyCreate"

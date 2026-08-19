@@ -1,8 +1,9 @@
 import type { CompanyRegisterForm } from '@/features/registerCompany/model/CompanyRegisterFormSchema';
+import apiClient from '@/shared/api/apiClient';
 
 const companyAPI = {
   async register(registerData: CompanyRegisterForm, token: string) {
-    const response = await fetch('/api/companies', {
+    const response = await apiClient('/companies', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -14,12 +15,12 @@ const companyAPI = {
   },
 
   async get(companyId: string) {
-    const response = await fetch(`/api/companies/${companyId}`);
+    const response = await apiClient(`/companies/${companyId}`);
     return await response.json();
   },
 
   async getMy(token: string | null) {
-    const response = await fetch('/api/companies/my', {
+    const response = await apiClient('/companies/my', {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,
@@ -29,7 +30,7 @@ const companyAPI = {
   },
 
   async delete(companyId: string | undefined, token: string) {
-    const response = await fetch(`/api/companies/${companyId}`, {
+    const response = await apiClient(`/companies/${companyId}`, {
       method: 'DELETE',
       headers: {
         Authorization: `Bearer ${token}`,
