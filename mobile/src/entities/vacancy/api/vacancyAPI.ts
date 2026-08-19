@@ -15,6 +15,22 @@ const vacancyAPI = {
     });
     return await response.json();
   },
+
+  async getWithCompany(vacancyId: string | undefined) {
+    const response = await apiClient(`/vacancies/${vacancyId}`);
+    return await response.json();
+  },
+
+  async delete(vacancyId: string | undefined, token: string) {
+    const response = await apiClient(`/vacancies/${vacancyId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+    });
+    return await response.json();
+  },
 };
 
 export default vacancyAPI;

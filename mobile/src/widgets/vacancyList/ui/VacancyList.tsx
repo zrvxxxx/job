@@ -1,7 +1,8 @@
-import { FlatList, Pressable, Text } from 'react-native';
+import { FlatList } from 'react-native';
 
 import VacancyCard from '@/entities/vacancy';
 import useVacanciesQuery from '@/entities/vacancy/model/useVacanciesQuery';
+import MainLink from '@/shared/ui/mainLink';
 
 import styles from './VacancyList.styles';
 
@@ -18,9 +19,9 @@ const VacancyList = () => {
       renderItem={({ item }) => {
         return (
           <VacancyCard vacancy={item}>
-            <Pressable>
-              <Text>откликнуться</Text>
-            </Pressable>
+            <MainLink to={`/vacancy/${item.id}`}>
+              Подробнее
+            </MainLink>
           </VacancyCard>
         );
       }}
