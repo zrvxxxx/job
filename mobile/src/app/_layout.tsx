@@ -6,6 +6,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import initAuth from '@/entities/user/model/initAuth';
 import { queryClient } from '@/shared/api/queryClient';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 preventAutoHideAsync();
 
@@ -25,10 +26,12 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryClientProvider client={queryClient}>
-        <Stack>
-          <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
-          <Stack.Screen name="vacancy/[id]" options={{ title: 'Вакансия' }} />
-        </Stack>
+        <SafeAreaProvider>
+          <Stack>
+            <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+            <Stack.Screen name="vacancy/[id]" options={{ title: 'Вакансия' }} />
+          </Stack>
+        </SafeAreaProvider>
       </QueryClientProvider>
     </GestureHandlerRootView>
   );
