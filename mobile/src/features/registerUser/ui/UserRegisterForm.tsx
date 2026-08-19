@@ -10,6 +10,8 @@ import {
   View,
 } from 'react-native';
 
+import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
+
 import {
   UserRegisterFormSchema,
   type UserRegisterForm as UserRegisterFormType,
@@ -44,7 +46,9 @@ const UserRegisterForm = () => {
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Почта:</Text>
-          {errors.email?.message && <Text style={styles.errorText}>{errors.email.message}</Text>}
+          {errors.email?.message && (
+            <FormInputFieldErrorMessage text={errors.email.message} />
+          )}
           <Controller
             control={control}
             name="email"
@@ -65,7 +69,9 @@ const UserRegisterForm = () => {
 
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Имя:</Text>
-          {errors.name?.message && <Text style={styles.errorText}>{errors.name.message}</Text>}
+          {errors.name?.message && (
+            <FormInputFieldErrorMessage text={errors.name.message} />
+          )}
           <Controller
             control={control}
             name="name"
@@ -86,7 +92,7 @@ const UserRegisterForm = () => {
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Пароль:</Text>
           {errors.password?.message && (
-            <Text style={styles.errorText}>{errors.password.message}</Text>
+            <FormInputFieldErrorMessage text={errors.password.message} />
           )}
           <Controller
             control={control}
@@ -109,7 +115,7 @@ const UserRegisterForm = () => {
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Подтверждение пароля:</Text>
           {errors.confirmPassword?.message && (
-            <Text style={styles.errorText}>{errors.confirmPassword.message}</Text>
+            <FormInputFieldErrorMessage text={errors.confirmPassword.message} />
           )}
           <Controller
             control={control}
@@ -131,7 +137,7 @@ const UserRegisterForm = () => {
 
         <View style={styles.buttonContainer}>
           {errors.root?.userExist?.message && (
-            <Text style={styles.errorText}>{errors.root?.userExist?.message}</Text>
+            <FormInputFieldErrorMessage text={errors.root.userExist.message} />
           )}
           <Pressable style={styles.button} onPress={handleSubmit(onSubmit)} disabled={isSubmitting}>
             <Text style={styles.buttonText}>

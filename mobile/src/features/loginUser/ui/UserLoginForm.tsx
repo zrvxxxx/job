@@ -17,6 +17,7 @@ import {
 import useUserLogin from '@/features/loginUser/model/useUserLogin';
 
 import styles from './UserLoginForm.styles';
+import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
 
 const UserLoginForm = () => {
   const {
@@ -43,7 +44,7 @@ const UserLoginForm = () => {
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Почта или имя пользователя:</Text>
           {errors.identifier?.message && (
-            <Text style={styles.errorText}>{errors.identifier.message}</Text>
+            <FormInputFieldErrorMessage text={errors.identifier.message} />
           )}
           <Controller
             control={control}
@@ -65,7 +66,7 @@ const UserLoginForm = () => {
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Пароль:</Text>
           {errors.password?.message && (
-            <Text style={styles.errorText}>{errors.password.message}</Text>
+            <FormInputFieldErrorMessage text={errors.password.message} />
           )}
           <Controller
             control={control}
@@ -87,7 +88,7 @@ const UserLoginForm = () => {
 
         <View style={styles.buttonContainer}>
           {errors.root?.auth?.message && (
-            <Text style={styles.errorText}>{errors.root?.auth?.message}</Text>
+            <FormInputFieldErrorMessage text={errors.root.auth.message} />
           )}
           <Pressable style={styles.button} onPress={handleSubmit(onSubmit)} disabled={isSubmitting}>
             <Text style={styles.buttonText}>{isSubmitting ? '...вход' : 'войти'}</Text>
