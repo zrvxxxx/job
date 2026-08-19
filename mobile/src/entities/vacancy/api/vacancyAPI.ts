@@ -5,6 +5,17 @@ const vacancyAPI = {
     const response = await apiClient(`/vacancies?limit=${limit}&offset=${offset}`);
     return await response.json();
   },
+  
+  async getMy(token: string | null) {
+    const response = await apiClient('/vacancies/my', {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return await response.json();
+  },
+
 };
 
 export default vacancyAPI;

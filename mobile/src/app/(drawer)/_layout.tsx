@@ -1,6 +1,10 @@
 import { Drawer } from 'expo-router/drawer';
 
+import useUserStore from '@/entities/user/model/useUserStore';
+
 export default function DrawerLayout() {
+  const user = useUserStore((store) => store.user);
+
   return (
     <Drawer
       screenOptions={{
@@ -17,8 +21,17 @@ export default function DrawerLayout() {
       />
 
       <Drawer.Screen
+        name="EmployerDashboard"
+        options={{
+          drawerLabel: 'Меню работодателя',
+          title: 'Меню работодателя',
+        }}
+      />
+      
+      <Drawer.Screen
         name="UserRegister"
         options={{
+          drawerItemStyle: user ? { display: 'none' } : undefined,
           drawerLabel: 'register',
           title: 'Регистрация',
         }}
@@ -27,6 +40,7 @@ export default function DrawerLayout() {
       <Drawer.Screen
         name="UserLogin"
         options={{
+          drawerItemStyle: user ? { display: 'none' } : undefined,
           drawerLabel: 'login',
           title: 'Вход',
         }}
