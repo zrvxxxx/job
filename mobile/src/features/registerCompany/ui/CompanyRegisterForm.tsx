@@ -1,15 +1,16 @@
-import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm, Controller } from 'react-hook-form';
+import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
 
 import FormInputFieldErrorMessage from '@/shared/ui/formInputFieldErrorMessage';
+
 import {
   type CompanyRegisterForm as CompanyRegisterFormType,
   CompanyRegisterFormSchema,
 } from '../model/CompanyRegisterFormSchema';
 import useRegisterCompany from '../model/useRegisterCompany';
 
-import styles from './CompanyRegisterForm.styles'
+import styles from './CompanyRegisterForm.styles';
 
 export default function CompanyRegisterForm() {
   const {
@@ -29,7 +30,6 @@ export default function CompanyRegisterForm() {
 
   return (
     <View style={styles.form}>
-      
       <View style={styles.fieldGroup}>
         <Text style={styles.label}>Название компании:</Text>
         {errors.name?.message && <FormInputFieldErrorMessage text={errors.name.message} />}
@@ -50,7 +50,9 @@ export default function CompanyRegisterForm() {
 
       <View style={styles.fieldGroup}>
         <Text style={styles.label}>Описание:</Text>
-        {errors.description?.message && <FormInputFieldErrorMessage text={errors.description.message} />}
+        {errors.description?.message && (
+          <FormInputFieldErrorMessage text={errors.description.message} />
+        )}
         <Controller
           control={control}
           name="description"
@@ -61,9 +63,9 @@ export default function CompanyRegisterForm() {
               onChangeText={onChange}
               value={value}
               placeholder="Расскажите о вашей компании"
-              multiline 
+              multiline
               numberOfLines={4}
-              textAlignVertical="top" 
+              textAlignVertical="top"
             />
           )}
         />
@@ -86,7 +88,6 @@ export default function CompanyRegisterForm() {
           )}
         </TouchableOpacity>
       </View>
-
     </View>
   );
 }

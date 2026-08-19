@@ -27,7 +27,7 @@ export default function DrawerLayout() {
           title: 'Меню работодателя',
         }}
       />
-      
+
       <Drawer.Screen
         name="CompanyRegister"
         options={{
@@ -43,7 +43,7 @@ export default function DrawerLayout() {
           title: 'Создание вакансии',
         }}
       />
-      
+
       <Drawer.Screen
         name="UserRegister"
         options={{

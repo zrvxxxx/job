@@ -5,7 +5,7 @@ import MainLink from '@/shared/ui/mainLink';
 
 import type { VacancyInfoProps } from '../model/types';
 
-import styles from './VacancyInfo.styles'
+import styles from './VacancyInfo.styles';
 
 export default function VacancyInfo(props: VacancyInfoProps) {
   const { title, salary, location, description, createdAt, company } = props;
@@ -14,7 +14,6 @@ export default function VacancyInfo(props: VacancyInfoProps) {
 
   return (
     <View style={styles.container}>
-      
       <View style={styles.header}>
         <Text style={styles.title}>{title}</Text>
       </View>
@@ -24,12 +23,12 @@ export default function VacancyInfo(props: VacancyInfoProps) {
           <Text style={styles.label}>Зарплата</Text>
           <Text style={styles.value}>{salary}</Text>
         </View>
-        
+
         <View style={styles.field}>
           <Text style={styles.label}>Локация</Text>
           <Text style={styles.value}>{location}</Text>
         </View>
-        
+
         <View style={styles.field}>
           <Text style={styles.label}>Дата публикации</Text>
           <Text style={styles.value}>{formattedDate}</Text>
@@ -47,7 +46,6 @@ export default function VacancyInfo(props: VacancyInfoProps) {
           <MainLink to={`/company/${company.id}`}>Подробнее</MainLink>
         </CompanyCard>
       </View>
-
     </View>
   );
 }

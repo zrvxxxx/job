@@ -2,7 +2,7 @@ import { StyleSheet, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import useCompany from '@/entities/company/model/useCompany';
-import CompanyInfo from '@/widgets/companyInfo'; 
+import CompanyInfo from '@/widgets/companyInfo';
 
 export default function CompanyPage() {
   const { data } = useCompany();

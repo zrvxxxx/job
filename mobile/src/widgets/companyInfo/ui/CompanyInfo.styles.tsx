@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
   container: {
@@ -26,7 +26,7 @@ export default StyleSheet.create({
     borderBottomColor: 'transparent',
   },
   navButtonActive: {
-    borderBottomColor: '#007AFF', 
+    borderBottomColor: '#007AFF',
   },
   navButtonText: {
     fontSize: 15,
@@ -52,6 +52,6 @@ export default StyleSheet.create({
     color: '#444',
   },
   vacanciesList: {
-    gap: 12, 
+    gap: 12,
   },
 });

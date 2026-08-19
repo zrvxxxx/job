@@ -19,9 +19,7 @@ const VacancyList = () => {
       renderItem={({ item }) => {
         return (
           <VacancyCard vacancy={item}>
-            <MainLink to={`/vacancy/${item.id}`}>
-              Подробнее
-            </MainLink>
+            <MainLink to={`/vacancy/${item.id}`}>Подробнее</MainLink>
           </VacancyCard>
         );
       }}

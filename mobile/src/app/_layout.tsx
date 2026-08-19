@@ -3,10 +3,10 @@ import { Stack } from 'expo-router';
 import { preventAutoHideAsync, hideAsync } from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import initAuth from '@/entities/user/model/initAuth';
 import { queryClient } from '@/shared/api/queryClient';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 preventAutoHideAsync();
 

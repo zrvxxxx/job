@@ -1,7 +1,7 @@
-import CompanyPage from "@/pages/companyPage"
+import CompanyPage from '@/pages/companyPage';
 
 const Company = () => {
-  return <CompanyPage />
-}
+  return <CompanyPage />;
+};
 
-export default Company
+export default Company;

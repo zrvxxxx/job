@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
+
 import VacancyCard from '@/entities/vacancy';
 import MainLink from '@/shared/ui/mainLink';
 
 import type { CompanyInfoProps } from '../model/types';
 
-import styles from './CompanyInfo.styles'
+import styles from './CompanyInfo.styles';
 
 export default function CompanyInfo({ name, description, vacancies }: CompanyInfoProps) {
   const [mode, setMode] = useState<'about' | 'vacancies'>('about');
@@ -27,7 +28,6 @@ export default function CompanyInfo({ name, description, vacancies }: CompanyInf
 
   return (
     <View style={styles.container}>
-      
       <View style={styles.header}>
         <Text style={styles.title}>{name}</Text>
       </View>
@@ -60,7 +60,6 @@ export default function CompanyInfo({ name, description, vacancies }: CompanyInf
         </Text>
         {renderContent()}
       </View>
-
     </View>
   );
 }
