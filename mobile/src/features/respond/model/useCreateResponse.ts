@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 
 import responseAPI from '@/entities/response/api/responseAPI';
+import { queryClient } from '@/shared/api/queryClient';
 import tokenStore from '@/shared/lib/tokenStore';
 
 const useCreateResponse = (vacancyId: string) => {
@@ -16,6 +17,8 @@ const useCreateResponse = (vacancyId: string) => {
 
       return response;
     },
+
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['responses'] }),
 
     onError: (error: any) => {
       if (

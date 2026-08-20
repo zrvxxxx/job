@@ -27,6 +27,14 @@ export default function DrawerLayout() {
           title: 'Меню работодателя',
         }}
       />
+      
+      <Drawer.Screen
+        name="EmployerResponses"
+        options={{
+          drawerLabel: 'Отклики на меня',
+          title: 'Отклики на меня',
+        }}
+      />
 
       <Drawer.Screen
         name="UserRegister"
