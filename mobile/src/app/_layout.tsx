@@ -1,7 +1,8 @@
-import { QueryClientProvider } from '@tanstack/react-query';
-import { Stack } from 'expo-router';
+import { focusManager, QueryClientProvider } from '@tanstack/react-query';
+import { Stack, useNavigationContainerRef } from 'expo-router';
 import { preventAutoHideAsync, hideAsync } from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { AppState, AppStateStatus, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -11,6 +12,8 @@ import { queryClient } from '@/shared/api/queryClient';
 preventAutoHideAsync();
 
 export default function RootLayout() {
+  const navigationRef = useNavigationContainerRef();
+  
   useEffect(() => {
     const init = async () => {
       try {
@@ -22,6 +25,28 @@ export default function RootLayout() {
 
     init();
   }, []);
+  
+  useEffect(() => {
+    if (!navigationRef) {
+      return
+    }
+
+    const unsubscribeNavigation = navigationRef.addListener('state', () => {
+      focusManager.setFocused(false);
+      focusManager.setFocused(true);
+    });
+
+    const unsubscribeAppState = AppState.addEventListener('change', (status: AppStateStatus) => {
+      if (Platform.OS !== 'web') {
+        focusManager.setFocused(status === 'active');
+      }
+    });
+
+    return () => {
+      unsubscribeNavigation();
+      unsubscribeAppState.remove();
+    };
+  }, [navigationRef]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
