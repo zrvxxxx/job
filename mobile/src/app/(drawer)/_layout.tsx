@@ -29,22 +29,6 @@ export default function DrawerLayout() {
       />
 
       <Drawer.Screen
-        name="CompanyRegister"
-        options={{
-          drawerItemStyle: { display: 'none' },
-          title: 'Регистрация компании',
-        }}
-      />
-
-      <Drawer.Screen
-        name="VacancyCreate"
-        options={{
-          drawerItemStyle: { display: 'none' },
-          title: 'Создание вакансии',
-        }}
-      />
-
-      <Drawer.Screen
         name="UserRegister"
         options={{
           drawerItemStyle: user ? { display: 'none' } : undefined,

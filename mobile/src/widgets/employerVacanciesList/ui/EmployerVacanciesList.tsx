@@ -23,7 +23,7 @@ export default function EmployerVacanciesList() {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Мои вакансии:</Text>
-        <CreateLink to="/(drawer)/VacancyCreate" />
+        <CreateLink to="/vacancy/VacancyCreate" />
       </View>
       <View style={styles.list}>{renderVacancies()}</View>
     </View>

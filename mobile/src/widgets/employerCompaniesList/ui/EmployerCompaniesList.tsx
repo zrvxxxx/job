@@ -23,7 +23,7 @@ export default function EmployerCompaniesList() {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Мои компании:</Text>
-        <CreateLink to="/(drawer)/CompanyRegister" />
+        <CreateLink to="/company/CompanyRegister" />
       </View>
       <View style={styles.list}>{renderCompanies()}</View>
     </View>
