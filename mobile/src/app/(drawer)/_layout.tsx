@@ -23,6 +23,7 @@ export default function DrawerLayout() {
       <Drawer.Screen
         name="EmployerDashboard"
         options={{
+          drawerItemStyle: !user ? { display: 'none' } : undefined,
           drawerLabel: 'Меню работодателя',
           title: 'Меню работодателя',
         }}
@@ -31,6 +32,7 @@ export default function DrawerLayout() {
       <Drawer.Screen
         name="EmployerResponses"
         options={{
+          drawerItemStyle: !user ? { display: 'none' } : undefined,
           drawerLabel: 'Отклики на меня',
           title: 'Отклики на меня',
         }}
