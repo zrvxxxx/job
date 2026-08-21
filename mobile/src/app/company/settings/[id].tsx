@@ -1,4 +1,4 @@
-import CompanySettingsPage from "@/pages/companySettingsPage/ui/CompanySettingsPage"
+import CompanySettingsPage from "@/pages/companySettingsPage"
 
 const CompanySettings = () => {
   return <CompanySettingsPage />

@@ -14,7 +14,7 @@ export default function EmployerVacanciesList() {
   const renderVacancies = () => {
     return vacanciesQuery.data?.map((vacancy: VacancyWithCompanyName) => (
       <VacancyCard vacancy={vacancy} key={vacancy.id}>
-        <MainLink to={`/vacancy/${vacancy.id}/settings`}>Настройки</MainLink>
+        <MainLink to={`/vacancy/settings/${vacancy.id}`}>Настройки</MainLink>
       </VacancyCard>
     ));
   };
