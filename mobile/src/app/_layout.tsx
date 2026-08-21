@@ -58,6 +58,7 @@ export default function RootLayout() {
             <Stack.Screen name="company/[id]" options={{ title: 'Компания' }} />
             <Stack.Screen name="vacancy/VacancyCreate" options={{ title: 'Создание вакансии' }} />
             <Stack.Screen name="company/CompanyRegister" options={{ title: 'Регистрация компании' }} />
+            <Stack.Screen name="company/settings/[id]" options={{ title: 'Настройки компании' }} />
           </Stack>
         </SafeAreaProvider>
       </QueryClientProvider>

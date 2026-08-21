@@ -14,7 +14,7 @@ export default function EmployerCompaniesList() {
   const renderCompanies = () => {
     return companiesQuery.data?.map((company: Company) => (
       <CompanyCard company={company} key={company.id}>
-        <MainLink to={`/company/${company.id}/settings`}>Настройки</MainLink>
+        <MainLink to={`/company/settings/${company.id}`}>Настройки</MainLink>
       </CompanyCard>
     ));
   };
