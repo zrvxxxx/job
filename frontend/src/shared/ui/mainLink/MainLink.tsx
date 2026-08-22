@@ -1,4 +1,3 @@
-import { memo } from 'react';
 import { Link } from 'react-router';
 
 import './styles.scss';
@@ -11,4 +10,4 @@ const MainLink = ({ to, children }: { to: string; children?: React.ReactNode }) 
   );
 };
 
-export default memo(MainLink);
+export default MainLink;

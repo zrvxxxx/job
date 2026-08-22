@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, memo, Suspense, useEffect, useRef } from 'react';
 
 import type { VacancyWithCompanyName } from '@/entities/vacancy/model/types';
 import useVacanciesQuery from '@/entities/vacancy/model/useVacanciesQuery';
@@ -9,6 +9,15 @@ import MainLink from '@/shared/ui/mainLink';
 import './styles.scss';
 
 const VacancyCard = lazy(() => import('@/entities/vacancy'));
+
+const Buttons = memo(({ vacancyId }: { vacancyId: string }) => {
+  return (
+    <>
+      <RespondButton vacancyId={vacancyId} />
+      <MainLink to={`/vacancy/${vacancyId}`}>Подробнее</MainLink>
+    </>
+  );
+});
 
 const VacancyList = () => {
   const loaderRef = useRef(null);
@@ -23,8 +32,7 @@ const VacancyList = () => {
         vacancies.push(
           <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
             <VacancyCard key={vacancy.id} vacancy={vacancy}>
-              <RespondButton vacancyId={vacancy.id} />
-              <MainLink to={`/vacancy/${vacancy.id}`}>Подробнее</MainLink>
+              <Buttons vacancyId={vacancy.id}/>
             </VacancyCard>
           </Suspense>,
         ),
