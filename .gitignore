@@ -21,6 +21,8 @@ coverage
 vercel.json
 expo-env.d.ts
 .expo
+android
+ios
 
 # Editor directories and files
 .vscode/*
