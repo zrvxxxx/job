@@ -8,7 +8,15 @@ import MainLink from '@/shared/ui/mainLink';
 
 import './styles.scss';
 
-const VacancyCard = lazy(() => import('@/entities/vacancy'));
+const VacancyCard = memo(
+  lazy(() => import('@/entities/vacancy')),
+  (prevProps, nextProps) =>
+    prevProps.vacancy.id === nextProps.vacancy.id &&
+    prevProps.vacancy.title === nextProps.vacancy.title &&
+    prevProps.vacancy.location === nextProps.vacancy.location &&
+    prevProps.vacancy.salary === nextProps.vacancy.salary &&
+    prevProps.vacancy.companyName === nextProps.vacancy.companyName,
+);
 
 const Buttons = memo(({ vacancyId }: { vacancyId: string }) => {
   return (
@@ -32,7 +40,7 @@ const VacancyList = () => {
         vacancies.push(
           <Suspense key={vacancy.id} fallback={<VacancyCardSkeleton />}>
             <VacancyCard key={vacancy.id} vacancy={vacancy}>
-              <Buttons vacancyId={vacancy.id}/>
+              <Buttons vacancyId={vacancy.id} />
             </VacancyCard>
           </Suspense>,
         ),
