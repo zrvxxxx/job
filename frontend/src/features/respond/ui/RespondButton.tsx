@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 import useCreateResponse from '../model/useCreateResponse';
 
 import './styles.scss';
@@ -12,4 +14,4 @@ const RespondButton = ({ vacancyId }: { vacancyId: string }) => {
   );
 };
 
-export default RespondButton;
+export default memo(RespondButton);
