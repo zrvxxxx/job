@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 import type { VacancyCardProps } from '../model/types';
 
 import './styles.scss';
@@ -20,4 +22,4 @@ const VacancyCard = ({ vacancy, children }: VacancyCardProps) => {
   );
 };
 
-export default VacancyCard;
+export default memo(VacancyCard);
