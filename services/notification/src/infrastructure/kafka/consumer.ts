@@ -1,14 +1,14 @@
 import { kafka } from './kafka.js';
 
 export const consumer = kafka.consumer({
-  groupId: 'job-board-test-group',
+  groupId: 'job-board-notification-group',
 });
 
 export const connectConsumer = async () => {
   await consumer.connect();
 
   await consumer.subscribe({
-    topic: 'test-topic',
+    topic: 'notification-topic',
     fromBeginning: true,
   });
 
