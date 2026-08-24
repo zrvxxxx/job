@@ -31,7 +31,7 @@ class UserRepository {
         ON v.company_id = c.id
       JOIN users u
         ON c.owner_user_id = u.id
-      WHERE v.id = $
+      WHERE v.id = $1
       LIMIT 1
     `
     const { rows } = await this.pool.query(query, [id])
