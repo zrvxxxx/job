@@ -27,6 +27,14 @@ services:
       - "3000:3000"
     env_file:
       - .env
+  notification:
+    build: ./services/notification
+    volumes: 
+      - ./services/notification:/app
+      - /app/dist/
+      - /app/node_modules/
+    env_file:
+      - .env.test
   kafka:
     image: apache/kafka:4.0.0
     container_name: job-board-kafka
