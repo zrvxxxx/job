@@ -8,13 +8,13 @@ export const connectProducer = async () => {
 
 export const sendMessage = async (
   topic: string,
-  message: string,
+  message: unknown,
 ) => {
   await producer.send({
     topic,
     messages: [
       {
-        value: message,
+        value: JSON.stringify(message),
       },
     ],
   });

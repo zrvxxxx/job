@@ -1,4 +1,5 @@
 import ConflictError from '@/errors/ConflictError.js';
+import { sendMessage } from '@/infrastructure/kafka/producer.js';
 
 import type { ResponseGetMine } from './dto/response-get-mine.dto.js';
 import type ResponseRepository from './response.repository.js';
@@ -15,7 +16,11 @@ class ResponseService {
       throw new ConflictError('такой отклик уже существует');
     }
 
-    return await this.responseRepository.create(userId, vacancyId);
+    const response = await this.responseRepository.create(userId, vacancyId);
+    
+    await sendMessage('notification-topic', response)
+    
+    return response
   }
 
   async getMine(options: ResponseGetMine, userId: string) {
