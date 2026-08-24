@@ -1,5 +1,12 @@
 {
 	"type": "module",
+	"scripts": {
+    "build": "tsc && tsc-alias",
+    "start": "node ./dist/src/index.js",
+    "dev": "npx tsc --watch & npx tsc-alias --watch & nodemon ./dist/src/index.js",
+    "lint": "eslint .",
+    "format": "prettier --write src"
+  },
 	"dependencies": {
 		"cors": "^2.8.6",
 		"express": "^5.2.1",
