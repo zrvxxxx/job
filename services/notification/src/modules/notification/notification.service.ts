@@ -15,7 +15,18 @@ class NotificationService {
   }
 
   async handleNewResponse(event: any) {
+    const { response, vacancyOwner } = event.payload
     
+    const title = 'Новый отклик'
+    const message = `${vacancyOwner.name} у вашей вакансии ещё один отклик`
+    
+    await this.notificationRepository.create({
+      type: event.type,
+      userId: vacancyOwner.id,
+      data: response,
+      title,
+      message,
+    })
   }
 }
 
