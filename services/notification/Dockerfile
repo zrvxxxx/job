@@ -1,6 +1,6 @@
 FROM node:22-alpine AS base
-RUN corepack enable pnpm
 WORKDIR /app
+RUN corepack enable pnpm
 COPY package*.json pnpm-lock.yaml ./
 
 FROM base AS development

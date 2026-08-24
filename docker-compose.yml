@@ -28,7 +28,9 @@ services:
     env_file:
       - .env
   notification:
-    build: ./services/notification
+    build: 
+      context: ./services/notification
+      target: development
     volumes: 
       - ./services/notification:/app
       - /app/dist/
@@ -70,9 +72,6 @@ services:
       - ./nginx/nginx.test.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
       - "80:80"
-    depends_on:
-      - frontend
-      - test-backend
   test-backend:
     build:
       context: ./backend
