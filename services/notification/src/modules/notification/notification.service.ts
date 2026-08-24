@@ -19,13 +19,13 @@ class NotificationService {
     
     const title = 'Новый отклик'
     const message = `${vacancyOwner.name} у вашей вакансии ещё один отклик`
-    
+
     await this.notificationRepository.create({
-      type: event.type,
-      userId: vacancyOwner.id,
-      data: response,
-      title,
-      message,
+        type: event.type,
+        userId: vacancyOwner.id,
+        data: response,
+        title,
+        message,
     })
   }
 }
