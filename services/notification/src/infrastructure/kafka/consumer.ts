@@ -1,3 +1,4 @@
+import { notificationService } from '@/instances.js';
 import { kafka } from './kafka.js';
 
 export const consumer = kafka.consumer({
@@ -14,10 +15,13 @@ export const connectConsumer = async () => {
 
   await consumer.run({
     eachMessage: async ({ message }) => {
-      console.log(
-        'MESSAGE:',
-        message.value?.toString(),
-      );
+      if (!message.value) {
+        return
+      }
+
+      const event = JSON.parse(message.value.toString())
+
+      await notificationService.handleEvent(event)
     },
   });
 };

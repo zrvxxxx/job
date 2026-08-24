@@ -45,7 +45,7 @@ const vacancyController = new VacancyController(vacancyService);
 app.use('/vacancies', vacancyController.router);
 
 const responseRepository = new ResponseRepository(pool);
-const responseService = new ResponseService(responseRepository);
+const responseService = new ResponseService(responseRepository, userService);
 const responseController = new ResponseController(responseService);
 app.use('/responses', responseController.router);
 

@@ -1,11 +1,16 @@
 import ConflictError from '@/errors/ConflictError.js';
 import { sendMessage } from '@/infrastructure/kafka/producer.js';
 
+import type UserService from '../user/user.service.js';
+
 import type { ResponseGetMine } from './dto/response-get-mine.dto.js';
 import type ResponseRepository from './response.repository.js';
 
 class ResponseService {
-  constructor(private readonly responseRepository: ResponseRepository) {}
+  constructor(
+    private readonly responseRepository: ResponseRepository,
+    private readonly userService: UserService
+  ) { }
 
   async create(userId: string, vacancyId: string) {
     const isResponseExists = await this.responseRepository.existsByUserIdAndVacancyId(
@@ -17,8 +22,16 @@ class ResponseService {
     }
 
     const response = await this.responseRepository.create(userId, vacancyId);
+
+    const vacancyOwner = await this.userService.getByVacancyId(vacancyId)
     
-    await sendMessage('notification-topic', response)
+    await sendMessage('notification-topic', {
+      type: 'NEW_RESPONSE',
+      payload: {
+        response,
+        vacancyOwner,
+      }
+    })
     
     return response
   }

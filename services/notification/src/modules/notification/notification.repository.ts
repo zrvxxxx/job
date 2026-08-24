@@ -1,5 +1,11 @@
+import type { Pool } from "pg";
+
 class NotificationRepository {
-  constructor() {}
+  constructor(private readonly pool: Pool) {}
+
+  async create() {
+    
+  }
 }
 
 export default NotificationRepository
