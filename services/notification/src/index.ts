@@ -1,4 +1,4 @@
-import { connectConsumer } from "./infrastructure/kafka/consumer.js"
+import { connectConsumer } from './infrastructure/kafka/consumer.js';
 
 const run = async () => {
   try {

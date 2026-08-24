@@ -16,12 +16,12 @@ export const connectConsumer = async () => {
   await consumer.run({
     eachMessage: async ({ message }) => {
       if (!message.value) {
-        return
+        return;
       }
 
-      const event = JSON.parse(message.value.toString())
+      const event = JSON.parse(message.value.toString());
 
-      await notificationService.handleEvent(event)
+      await notificationService.handleEvent(event);
     },
   });
 };
