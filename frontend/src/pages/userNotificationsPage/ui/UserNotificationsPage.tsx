@@ -5,7 +5,7 @@ import './styles.scss'
 
 const UserNotificationsPage = () => {
   return (
-    <main className="notifications-page">
+    <main className="user-notifications-page">
       <Container>
         <NotificationsList />
       </Container>

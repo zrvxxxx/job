@@ -6,13 +6,13 @@ const NotificationCard = (props: NotificationCardProps) => {
   const { id, title, message, createdAt } = props;
 
   return (
-    <article className="notification" key={id}>
-      <div className="notification__content">
-        <h2 className="notification__title">{title}</h2>
+    <article className="notification-card" key={id}>
+      <div className="notification-card__content">
+        <h2 className="notification-card__title">{title}</h2>
 
-        <p className="notification__message">{message}</p>
+        <p className="notification-card__message">{message}</p>
 
-        <time className="notification__time">{createdAt}</time>
+        <time className="notification-card__time">{createdAt}</time>
       </div>
     </article>
   );

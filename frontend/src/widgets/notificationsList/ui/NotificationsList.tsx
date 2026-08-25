@@ -111,9 +111,9 @@ const notifications: Notification[] = [
 const NotificationsList = () => {
   return (
     <div>
-      <h2 className="notifications-page__title">Уведомления</h2>
+      <h2 className="notifications-list__title">Уведомления</h2>
 
-      <section className="notifications-page__list">
+      <section className="notifications-list__list">
         {notifications.map((notification) => (
           <NotificationCard {...notification} />
         ))}
