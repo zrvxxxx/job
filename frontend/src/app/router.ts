@@ -27,6 +27,13 @@ const router = createBrowserRouter([
               return { Component: LoginPage };
             },
           },
+          {
+            path: 'notifications',
+            async lazy() {
+              const { default: UserNotificationsPage } = await import('@/pages/userNotificationsPage');
+              return { Component: UserNotificationsPage };
+            },
+          }
         ],
       },
       {
