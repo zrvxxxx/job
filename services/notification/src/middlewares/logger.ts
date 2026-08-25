@@ -1,4 +1,4 @@
-import type { Response, Request, NextFunction } from 'express'
+import type { Response, Request, NextFunction } from 'express';
 
 const logger = (req: Request, res: Response, next: NextFunction) => {
   const { method, originalUrl } = req;
@@ -25,6 +25,6 @@ const logger = (req: Request, res: Response, next: NextFunction) => {
   });
 
   next();
-}
+};
 
-export default logger
+export default logger;

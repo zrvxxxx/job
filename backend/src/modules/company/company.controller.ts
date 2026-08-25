@@ -2,7 +2,7 @@ import { Router, type Response, type Request } from 'express';
 
 import authenticate from '@/middlewares/authenticate.js';
 import type { AuthenticatedRequest } from '@/types/express.js';
-import asyncHandler from '@/utills/asyncHandler.js';
+import asyncHandler from '@/utils/asyncHandler.js';
 
 import type CompanyService from './company.service.js';
 import type { GetRequest } from './company.types.js';

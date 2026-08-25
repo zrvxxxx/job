@@ -1,4 +1,5 @@
 import { notificationService } from '@/instances.js';
+
 import { kafka } from './kafka.js';
 
 export const consumer = kafka.consumer({

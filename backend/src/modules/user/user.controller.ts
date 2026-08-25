@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from 'express';
 
-import asyncHandler from '@/utills/asyncHandler.js';
+import asyncHandler from '@/utils/asyncHandler.js';
 
 import { UserRegisterDto } from './dto/user-register.dto.js';
 import type UserService from './user.service.js';

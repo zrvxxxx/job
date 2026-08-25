@@ -5,7 +5,7 @@ const run = async () => {
   try {
     await connectConsumer();
 
-    app.listen(3000)
+    app.listen(3000);
     console.log('[NOTIFICATION SERVICE STARTED]');
   } catch {
     console.error('[NOTIFICATION SERVICE ERROR]');

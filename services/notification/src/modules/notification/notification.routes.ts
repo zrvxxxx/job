@@ -1,11 +1,11 @@
-import { Router } from "express";
+import { Router } from 'express';
 
-import { notificationController } from "@/instances.js";
-import authenticate from "@/middlewares/authenticate.js";
-import asyncHandler from "@/utils/asyncHandler.js";
+import { notificationController } from '@/instances.js';
+import authenticate from '@/middlewares/authenticate.js';
+import asyncHandler from '@/utils/asyncHandler.js';
 
-const notificationRouter = Router()
+const notificationRouter = Router();
 
-notificationRouter.get('/my', authenticate, asyncHandler(notificationController.getMine))
+notificationRouter.get('/my', authenticate, asyncHandler(notificationController.getMine));
 
-export default notificationRouter
+export default notificationRouter;

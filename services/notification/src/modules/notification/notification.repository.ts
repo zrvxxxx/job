@@ -1,4 +1,5 @@
 import type { Pool } from 'pg';
+
 import type { NotificationCreate } from './notification.types.js';
 
 class NotificationRepository {
@@ -13,6 +14,22 @@ class NotificationRepository {
     `;
     const { rows } = await this.pool.query(query, [userId, type, title, message, data]);
     return rows[0];
+  }
+
+  async getByUserId(id: string, { limit, offset }: { limit: number; offset: number }) {
+    const query = `
+      SELECT
+        id,
+        title,
+        message,
+        created_at
+      FROM notifications
+      WHERE user_id = $1
+      ORDER BY created_at DESC, id DESC
+      LIMIT $2 OFFSET $3
+    `;
+    const { rows } = await this.pool.query(query, [id, limit, offset]);
+    return rows;
   }
 }
 

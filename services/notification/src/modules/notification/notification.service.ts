@@ -3,6 +3,10 @@ import type NotificationRepository from './notification.repository.js';
 class NotificationService {
   constructor(private readonly notificationRepository: NotificationRepository) {}
 
+  async getMine(userId: string, options: { limit: number; offset: number }) {
+    return await this.notificationRepository.getByUserId(userId, options);
+  }
+
   async handleEvent(event: any) {
     switch (event.type) {
       case 'NEW_RESPONSE':

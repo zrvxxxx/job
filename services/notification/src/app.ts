@@ -1,12 +1,13 @@
-import cors from 'cors'
-import express from 'express'
-import mainRouter from './routes.js'
+import cors from 'cors';
+import express from 'express';
 
-const app = express()
+import mainRouter from './routes.js';
 
-app.use(cors())
-app.use(express.json())
+const app = express();
 
-app.use(mainRouter)
+app.use(cors());
+app.use(express.json());
 
-export default app
+app.use(mainRouter);
+
+export default app;

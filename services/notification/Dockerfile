@@ -6,6 +6,7 @@ COPY package*.json pnpm-lock.yaml ./
 FROM base AS development
 RUN pnpm install
 COPY . .
+EXPOSE 3000
 CMD ["pnpm", "run", "dev"]
 
 FROM base AS builder
@@ -20,5 +21,6 @@ ENV NODE_ENV=production
 COPY package*.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN CI=true pnpm i --prod --frozen-lockfile && pnpm store prune
 COPY --from=builder /app/dist ./dist
+EXPOSE 3000
 USER node
 CMD ["node", "./dist/src/index.js"]

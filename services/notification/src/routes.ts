@@ -1,8 +1,9 @@
-import { Router } from "express";
-import notificationRouter from "./modules/notification/notification.routes.js";
+import { Router } from 'express';
 
-const mainRouter = Router()
+import notificationRouter from './modules/notification/notification.routes.js';
 
-mainRouter.use('/notifications', notificationRouter)
+const mainRouter = Router();
 
-export default mainRouter
+mainRouter.use('/notifications', notificationRouter);
+
+export default mainRouter;
