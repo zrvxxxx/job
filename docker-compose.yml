@@ -35,6 +35,8 @@ services:
       - ./services/notification:/app
       - /app/dist/
       - /app/node_modules/
+    ports: 
+      - "3001:3000"
     env_file:
       - .env.test
   kafka:
