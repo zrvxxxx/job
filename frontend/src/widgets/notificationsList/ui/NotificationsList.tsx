@@ -1,122 +1,30 @@
 import NotificationCard from "@/entities/notification";
+import type { Notification } from "@/entities/notification/model/types";
+import useMyNotitficationsQuery from "@/entities/notification/model/useMyNotificationsQuery";
 
 import './styles.scss'
 
-type Notification = {
-  id: string;
-  title: string;
-  message: string;
-  createdAt: string;
-};
-
-const notifications: Notification[] = [
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый отклик',
-    message: 'Иван Иванов откликнулся на вакансию Frontend Developer',
-    createdAt: '5 минут назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый отклик',
-    message: 'Алексей Смирнов откликнулся на вакансию Backend Developer',
-    createdAt: '30 минут назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый ответ',
-    message: 'Работодатель ответил на ваш отклик',
-    createdAt: '2 часа назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Вакансия опубликована',
-    message: 'Вакансия Frontend Developer успешно опубликована',
-    createdAt: 'Вчера',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый отклик',
-    message: 'Иван Иванов откликнулся на вакансию Frontend Developer',
-    createdAt: '5 минут назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый отклик',
-    message: 'Алексей Смирнов откликнулся на вакансию Backend Developer',
-    createdAt: '30 минут назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый ответ',
-    message: 'Работодатель ответил на ваш отклик',
-    createdAt: '2 часа назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Вакансия опубликована',
-    message: 'Вакансия Frontend Developer успешно опубликована',
-    createdAt: 'Вчера',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый отклик',
-    message: 'Иван Иванов откликнулся на вакансию Frontend Developer',
-    createdAt: '5 минут назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый отклик',
-    message: 'Алексей Смирнов откликнулся на вакансию Backend Developer',
-    createdAt: '30 минут назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый ответ',
-    message: 'Работодатель ответил на ваш отклик',
-    createdAt: '2 часа назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Вакансия опубликована',
-    message: 'Вакансия Frontend Developer успешно опубликована',
-    createdAt: 'Вчера',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый отклик',
-    message: 'Иван Иванов откликнулся на вакансию Frontend Developer',
-    createdAt: '5 минут назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый отклик',
-    message: 'Алексей Смирнов откликнулся на вакансию Backend Developer',
-    createdAt: '30 минут назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Новый ответ',
-    message: 'Работодатель ответил на ваш отклик',
-    createdAt: '2 часа назад',
-  },
-  {
-    id: 'asdfadsfasfds',
-    title: 'Вакансия опубликована',
-    message: 'Вакансия Frontend Developer успешно опубликована',
-    createdAt: 'Вчера',
-  },
-];
-
 const NotificationsList = () => {
+  const { data } = useMyNotitficationsQuery()
+
+  const renderNotifications = () => {
+    const notifications = data?.pages?.flat()
+
+    return notifications?.map((notification: Notification) => (
+      <NotificationCard key={notification.id} {...notification} />
+    ))
+  }
+
+  if (!data) {
+    return null
+  }
+  
   return (
     <div>
       <h2 className="notifications-list__title">Уведомления</h2>
 
       <section className="notifications-list__list">
-        {notifications.map((notification) => (
-          <NotificationCard {...notification} />
-        ))}
+        {renderNotifications()}
       </section>
     </div>
   );
