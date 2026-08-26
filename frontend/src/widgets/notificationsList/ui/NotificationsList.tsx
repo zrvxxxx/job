@@ -48,7 +48,7 @@ const NotificationsList = () => {
 
       <section className="notifications-list__list">
         {renderNotifications()}
-        <div ref={loaderRef} />
+        <div ref={loaderRef}></div>
       </section>
     </div>
   );
