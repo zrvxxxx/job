@@ -15,10 +15,10 @@ const Header = () => {
     if (user) {
       return (
         <div className="nav__user">
+          <NavLink className="user__notifications" to={'/user/notifications'}>уведомления</NavLink>
           <NavLink className="user__responses" to={'/employer/responses'}>
             <PeopleSvg />
           </NavLink>
-          <NavLink className="user__notifications" to={'/user/notifications'}>уведомления</NavLink>
           <div className="user__name">{user.name}</div>
         </div>
       );
