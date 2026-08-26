@@ -39,8 +39,13 @@ const UserNotificationsPage = () => {
        queryClient.setQueryData(
          ['my-notifications'],
          (oldData: any) => {
-           console.log(oldData)
-           console.log(notification)
+           return {
+             pageParams: oldData.pageParams,
+             pages: [
+               notification,
+               ...oldData.pages
+             ]
+           }
          },
        );
      };
