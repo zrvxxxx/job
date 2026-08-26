@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import { queryClient } from '@/app/queryClient';
 import tokenStorage from '@/shared/lib/tokenStorage';
 import Container from '@/shared/ui/container';
 import NotificationsList from '@/widgets/notificationsList';
@@ -33,7 +34,17 @@ const UserNotificationsPage = () => {
      };
      
      socket.onmessage = (event) => {
-       console.log('[WS] Message:', event.data);
+       const notification = JSON.parse(event.data);
+     
+       queryClient.setQueryData(
+         ['my-notifications'],
+         (oldData: any) => {
+           return [
+             notification,
+             ...oldData,
+           ]
+         },
+       );
      };
  
      socket.onclose = () => {

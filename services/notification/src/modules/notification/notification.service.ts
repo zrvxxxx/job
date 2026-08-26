@@ -32,6 +32,7 @@ class NotificationService {
     });
 
     return {
+      id: notification.id,
       userId: notification.user_id,
       type: notification.type,
       title: notification.title,
