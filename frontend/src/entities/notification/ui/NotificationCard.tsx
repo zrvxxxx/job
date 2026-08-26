@@ -12,7 +12,9 @@ const NotificationCard = (props: NotificationCardProps) => {
 
         <p className="notification-card__message">{message}</p>
 
-        <time className="notification-card__time">{createdAt}</time>
+        <time className="notification-card__time">
+          {new Date(createdAt).toLocaleDateString('ru-RU')}
+        </time>
       </div>
     </article>
   );
