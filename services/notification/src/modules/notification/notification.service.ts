@@ -4,7 +4,18 @@ class NotificationService {
   constructor(private readonly notificationRepository: NotificationRepository) {}
 
   async getMine(userId: string, options: { limit: number; offset: number }) {
-    return await this.notificationRepository.getByUserId(userId, options);
+    const notifications = await this.notificationRepository.getByUserId(userId, options);
+
+    return notifications.map((notification) => {
+      return {
+        id: notification.id,
+        type: notification.type,
+        userId: notification.user_id,
+        title: notification.title,
+        message: notification.message,
+        createdAt: notification.created_at,
+      }
+    })
   }
 
   async handleEvent(event: any) {
