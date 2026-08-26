@@ -7,6 +7,8 @@ const env = {
 
   DATABASE_URL: process.env['DATABASE_URL'],
 
+  BROKER: process.env['BROKER'],
+
   JWT_SECRET: new TextEncoder().encode(process.env['JWT_SECRET']),
 };
 

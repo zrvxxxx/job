@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import { queryClient } from '@/app/queryClient';
+import createWebSocket from '@/shared/api/websocket/createWebSocket';
 import tokenStorage from '@/shared/lib/tokenStorage';
 import Container from '@/shared/ui/container';
 import NotificationsList from '@/widgets/notificationsList';
@@ -8,21 +9,10 @@ import NotificationsList from '@/widgets/notificationsList';
 import './styles.scss'
 
 const UserNotificationsPage = () => {
-  const token = tokenStorage.get()
-  
-  const getWebSocketUrl = () => {
-    const protocol =
-      window.location.protocol === 'https:'
-        ? 'wss:'
-        : 'ws:';
-  
-    return `${protocol}//${window.location.host}/ws/notifications/`;
-  };
-  
   useEffect(() => {
-     const socket = new WebSocket(
-       getWebSocketUrl(),
-     );
+    const token = tokenStorage.get()
+    
+    const socket = createWebSocket()
  
      socket.onopen = () => {
        socket.send(
