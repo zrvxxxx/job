@@ -89,7 +89,7 @@
 .vacancy-card__controllers {
   display: flex;
   gap: 5px;
-  
+
   @include media.respond-to(378px) {
     flex-direction: column;
   }

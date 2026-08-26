@@ -9,8 +9,8 @@ import type ResponseRepository from './response.repository.js';
 class ResponseService {
   constructor(
     private readonly responseRepository: ResponseRepository,
-    private readonly userService: UserService
-  ) { }
+    private readonly userService: UserService,
+  ) {}
 
   async create(userId: string, vacancyId: string) {
     const isResponseExists = await this.responseRepository.existsByUserIdAndVacancyId(
@@ -23,17 +23,17 @@ class ResponseService {
 
     const response = await this.responseRepository.create(userId, vacancyId);
 
-    const vacancyOwner = await this.userService.getByVacancyId(vacancyId)
-    
+    const vacancyOwner = await this.userService.getByVacancyId(vacancyId);
+
     await sendMessage('notification-topic', {
       type: 'NEW_RESPONSE',
       payload: {
         response,
         vacancyOwner,
-      }
-    })
-    
-    return response
+      },
+    });
+
+    return response;
   }
 
   async getMine(options: ResponseGetMine, userId: string) {

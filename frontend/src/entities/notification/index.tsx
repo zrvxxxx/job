@@ -1,1 +1,1 @@
-export { default } from './ui/NotificationCard'
+export { default } from './ui/NotificationCard';

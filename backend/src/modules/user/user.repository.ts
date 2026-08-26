@@ -33,9 +33,9 @@ class UserRepository {
         ON c.owner_user_id = u.id
       WHERE v.id = $1
       LIMIT 1
-    `
-    const { rows } = await this.pool.query(query, [id])
-    return rows[0]
+    `;
+    const { rows } = await this.pool.query(query, [id]);
+    return rows[0];
   }
 
   async existsByEmailOrUsername(name = '', email = ''): Promise<boolean> {

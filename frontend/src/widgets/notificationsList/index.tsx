@@ -1,1 +1,1 @@
-export { default } from './ui/NotificationsList'
+export { default } from './ui/NotificationsList';

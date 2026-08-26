@@ -14,15 +14,15 @@ class NotificationService {
         title: notification.title,
         message: notification.message,
         createdAt: notification.created_at,
-      }
-    })
+      };
+    });
   }
 
   async handleEvent(event: any) {
     switch (event.type) {
       case 'NEW_RESPONSE':
         return await this.handleNewResponse(event);
-        
+
       default:
         console.warn(`Unknown event type: ${event.type}`);
     }
@@ -49,7 +49,7 @@ class NotificationService {
       title: notification.title,
       message: notification.message,
       createdAt: notification.created_at,
-    }
+    };
   }
 }
 

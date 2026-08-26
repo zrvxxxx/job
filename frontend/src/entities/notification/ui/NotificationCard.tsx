@@ -1,6 +1,6 @@
 import type { NotificationCardProps } from '../model/types';
 
-import './styles.scss'
+import './styles.scss';
 
 const NotificationCard = (props: NotificationCardProps) => {
   const { id, title, message, createdAt } = props;

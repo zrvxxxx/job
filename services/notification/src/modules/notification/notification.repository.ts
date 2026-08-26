@@ -18,7 +18,10 @@ class NotificationRepository {
     return rows[0];
   }
 
-  async getByUserId(id: string, { limit, offset }: { limit: number; offset: number }): Promise<Notification[]> {
+  async getByUserId(
+    id: string,
+    { limit, offset }: { limit: number; offset: number },
+  ): Promise<Notification[]> {
     const query = `
       SELECT
         id,

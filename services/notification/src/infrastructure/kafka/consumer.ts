@@ -28,8 +28,8 @@ export const connectConsumer = async () => {
       if (!notification) {
         return;
       }
-      
-      sendToUser(notification.userId, notification)
+
+      sendToUser(notification.userId, notification);
     },
   });
 };

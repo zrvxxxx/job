@@ -6,10 +6,7 @@ export const connectProducer = async () => {
   await producer.connect();
 };
 
-export const sendMessage = async (
-  topic: string,
-  event: unknown,
-) => {
+export const sendMessage = async (topic: string, event: unknown) => {
   await producer.send({
     topic,
     messages: [

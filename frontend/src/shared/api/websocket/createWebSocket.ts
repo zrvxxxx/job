@@ -1,16 +1,11 @@
 const getWebSocketUrl = () => {
-  const protocol =
-    window.location.protocol === 'https:'
-      ? 'wss:'
-      : 'ws:';
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
 
   return `${protocol}//${window.location.host}/ws/notifications/`;
 };
 
 const createWebSocket = () => {
-  return new WebSocket(
-    getWebSocketUrl(),
-  );
-}
+  return new WebSocket(getWebSocketUrl());
+};
 
-export default createWebSocket
+export default createWebSocket;

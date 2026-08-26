@@ -3,8 +3,8 @@ import { connectProducer } from './infrastructure/kafka/producer.js';
 
 const run = async () => {
   try {
-    await connectProducer()
-    
+    await connectProducer();
+
     app.listen(3000);
     console.log('SERVER STARTED');
   } catch {

@@ -4,7 +4,7 @@ import env from '@/config/env.js';
 
 const prod = env.NODE_ENV === 'production';
 
-const kafkaCert = env.KAFKA_CA_CERT ?? ''
+const kafkaCert = env.KAFKA_CA_CERT ?? '';
 
 const kafkaConfig: KafkaConfig = {
   clientId: 'job-board-backend',
@@ -16,7 +16,7 @@ if (prod) {
     rejectUnauthorized: true,
     ca: [kafkaCert.replace(/\\n/g, '\n')],
   };
-  
+
   kafkaConfig.sasl = {
     mechanism: 'scram-sha-256',
     username: env.KAFKA_USERNAME ?? '',

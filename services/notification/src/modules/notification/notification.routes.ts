@@ -6,6 +6,10 @@ import asyncHandler from '@/utils/asyncHandler.js';
 
 const notificationRouter = Router();
 
-notificationRouter.get('/my', authenticate, asyncHandler(notificationController.getMine.bind(notificationController)));
+notificationRouter.get(
+  '/my',
+  authenticate,
+  asyncHandler(notificationController.getMine.bind(notificationController)),
+);
 
 export default notificationRouter;

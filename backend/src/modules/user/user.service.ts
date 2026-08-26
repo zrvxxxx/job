@@ -36,7 +36,7 @@ class UserService {
   }
 
   async getByVacancyId(id: string) {
-    return await this.userRepository.getByVacancyId(id)
+    return await this.userRepository.getByVacancyId(id);
   }
 }
 

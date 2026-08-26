@@ -1,23 +1,21 @@
 $breakpoints: (
-  'xxl': 1399.98px, 
-  'xl': 1199.98px, 
-  'lg': 991.98px,   
-  'md': 767.98px,   
-  'sm': 575.98px    
+  'xxl': 1399.98px,
+  'xl': 1199.98px,
+  'lg': 991.98px,
+  'md': 767.98px,
+  'sm': 575.98px,
 );
 
 @mixin respond-to($breakpoint) {
   @if map-has-key($breakpoints, $breakpoint) {
-    @media (max-width: map-get($breakpoints, $breakpoint)) { 
-      @content; 
+    @media (max-width: map-get($breakpoints, $breakpoint)) {
+      @content;
     }
-  } 
-  @else if type-of($breakpoint) == 'number' {
-    @media (max-width: $breakpoint) { 
-      @content; 
+  } @else if type-of($breakpoint) == 'number' {
+    @media (max-width: $breakpoint) {
+      @content;
     }
-  } 
-  @else {
+  } @else {
     @warn "Неизвестный брейкпоинт: #{$breakpoint}.";
   }
 }

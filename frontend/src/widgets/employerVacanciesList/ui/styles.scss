@@ -9,7 +9,7 @@
       flex: 2;
       height: calc(65vh - 60px);
     }
-    
+
     &-header {
       @include m.flex-between();
     }
