@@ -43,11 +43,6 @@ export const createWebSocketServer = () => {
         userId = id as string
         
         clients.set(userId, socket);
-
-        sendToUser(userId, {
-          type: 'TEST_NOTIFICATION',
-          message: 'Тестовое уведомление',
-        });
       }
     });
 

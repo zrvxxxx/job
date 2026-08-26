@@ -5,3 +5,4 @@ export interface NotificationCreate {
   message: string;
   data: unknown;
 }
+

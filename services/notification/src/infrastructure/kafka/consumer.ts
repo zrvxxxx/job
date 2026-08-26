@@ -1,5 +1,7 @@
 import { notificationService } from '@/instances.js';
 
+import { sendToUser } from '../websocket/websocket.server.js';
+
 import { kafka } from './kafka.js';
 
 export const consumer = kafka.consumer({
@@ -22,7 +24,12 @@ export const connectConsumer = async () => {
 
       const event = JSON.parse(message.value.toString());
 
-      await notificationService.handleEvent(event);
+      const notification = await notificationService.handleEvent(event);
+      if (!notification) {
+        return;
+      }
+      
+      sendToUser(notification.userId, notification)
     },
   });
 };

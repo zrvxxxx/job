@@ -1,11 +1,13 @@
 import type { Pool } from 'pg';
 
+import type { Notification } from '@/types/db.js';
+
 import type { NotificationCreate } from './notification.types.js';
 
 class NotificationRepository {
   constructor(private readonly pool: Pool) {}
 
-  async create({ userId, title, message, data, type }: NotificationCreate) {
+  async create({ userId, title, message, data, type }: NotificationCreate): Promise<Notification> {
     const query = `
       INSERT 
         INTO notifications (user_id, type, title, message, data) 
