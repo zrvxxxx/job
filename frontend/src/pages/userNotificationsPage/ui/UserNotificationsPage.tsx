@@ -42,20 +42,15 @@ const UserNotificationsPage = () => {
            return {
              pageParams: oldData.pageParams,
              pages: [
-               notification,
-               ...oldData.pages
+               [
+                 notification,
+                 ...oldData.pages[0]
+               ],
+               ...oldData.pages.slice(1)
              ]
            }
          },
        );
-     };
- 
-     socket.onclose = () => {
-       console.log('[WS] Disconnected');
-     };
- 
-     socket.onerror = (error) => {
-       console.error('[WS] Error:', error);
      };
  
      return () => {
