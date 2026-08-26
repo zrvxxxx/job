@@ -32,7 +32,7 @@ const UserNotificationsPage = () => {
      };
      
      socket.onmessage = (event) => {
-       console.log('[WS] Message:', event.data);
+       console.log(JSON.parse(event.data));
      };
  
      socket.onclose = () => {
