@@ -1,8 +1,11 @@
+import { jwtVerify } from 'jose';
 import {
   WebSocketServer,
   type WebSocket as WebSocketType,
   WebSocket,
 } from 'ws';
+
+import env from '@/config/env.js';
 
 const clients = new Map<string, WebSocketType>();
 
@@ -29,19 +32,19 @@ export const createWebSocketServer = () => {
   });
 
   wss.on('connection', (socket) => {
-    console.log('Клиент подключился');
-
-    socket.on('message', (message) => {
+    let userId: string | null = null
+    
+    socket.on('message', async (message) => {
       const data = JSON.parse(message.toString());
 
       if (data.type === 'AUTH') {
-        clients.set(data.userId, socket);
+        const { payload: { userId: id } } = await jwtVerify(data.token, env.JWT_SECRET)
 
-        console.log(
-          `Пользователь ${data.userId} подключён`,
-        );
+        userId = id as string
+        
+        clients.set(userId, socket);
 
-        sendToUser(data.userId, {
+        sendToUser(userId, {
           type: 'TEST_NOTIFICATION',
           message: 'Тестовое уведомление',
         });
@@ -49,8 +52,10 @@ export const createWebSocketServer = () => {
     });
 
     socket.on('close', () => {
-      console.log('Клиент отключился');
-    });
+      if (userId) {
+        clients.delete(userId)
+      }
+    })
   });
 
   return wss;

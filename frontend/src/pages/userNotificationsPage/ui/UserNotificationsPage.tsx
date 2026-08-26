@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
 
+import tokenStorage from '@/shared/lib/tokenStorage';
 import Container from '@/shared/ui/container';
 import NotificationsList from '@/widgets/notificationsList';
 
 import './styles.scss'
 
 const UserNotificationsPage = () => {
+  const token = tokenStorage.get()
+  
   const getWebSocketUrl = () => {
     const protocol =
       window.location.protocol === 'https:'
@@ -21,18 +24,16 @@ const UserNotificationsPage = () => {
      );
  
      socket.onopen = () => {
-       console.log('[WS] Connected');
-       
        socket.send(
          JSON.stringify({
            type: 'AUTH',
-           userId: '123',
+           token,
          }),
        );
      };
      
      socket.onmessage = (event) => {
-       console.log(JSON.parse(event.data));
+       console.log('[WS] Message:', event.data);
      };
  
      socket.onclose = () => {
