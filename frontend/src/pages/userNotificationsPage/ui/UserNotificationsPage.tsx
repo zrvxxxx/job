@@ -23,6 +23,13 @@ const UserNotificationsPage = () => {
      socket.onopen = () => {
        console.log('[WS] Connected');
      };
+     
+     socket.send(
+       JSON.stringify({
+         type: 'AUTH',
+         userId: '123',
+       }),
+     );
  
      socket.onmessage = (event) => {
        console.log('[WS] Message:', event.data);

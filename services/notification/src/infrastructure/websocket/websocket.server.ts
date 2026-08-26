@@ -11,10 +11,9 @@ export const createWebSocketServer = () => {
     socket.send('Привет от WebSocket сервера!');
 
     socket.on('message', (message) => {
-      console.log(
-        'Получено сообщение:',
-        message.toString(),
-      );
+      const data = JSON.parse(message.toString());
+    
+      console.log('[WS] Message:', data);
     });
 
     socket.on('close', () => {
