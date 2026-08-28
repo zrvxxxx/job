@@ -112,6 +112,16 @@
     overflow: hidden;
   }
 
+  &__notifications {
+    @include m.hover {
+      color: v.$primary-color;
+    }
+
+    &.active {
+      color: v.$primary-color;
+    }
+  }
+
   &__responses {
     width: 30px;
     height: 30px;

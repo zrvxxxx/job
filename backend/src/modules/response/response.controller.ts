@@ -2,7 +2,7 @@ import { Router, type Response } from 'express';
 
 import authenticate from '@/middlewares/authenticate.js';
 import type { AuthenticatedRequest } from '@/types/express.js';
-import asyncHandler from '@/utills/asyncHandler.js';
+import asyncHandler from '@/utils/asyncHandler.js';
 
 import { responseCreateDto } from './dto/response-create.dto.js';
 import { responseGetMineDto } from './dto/response-get-mine.dto.js';

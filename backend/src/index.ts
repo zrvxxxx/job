@@ -1,7 +1,10 @@
 import app from './app.js';
+import { connectProducer } from './infrastructure/kafka/producer.js';
 
-const run = () => {
+const run = async () => {
   try {
+    await connectProducer();
+
     app.listen(3000);
     console.log('SERVER STARTED');
   } catch {

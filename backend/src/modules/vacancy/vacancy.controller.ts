@@ -3,7 +3,7 @@ import { Router } from 'express';
 
 import authenticate from '@/middlewares/authenticate.js';
 import type { AuthenticatedRequest } from '@/types/express.js';
-import asyncHandler from '@/utills/asyncHandler.js';
+import asyncHandler from '@/utils/asyncHandler.js';
 
 import { VacancyCreateDto } from './dto/vacancy-create.dto.js';
 import { deleteVacancyDto } from './dto/vacancy-delete.dto.js';

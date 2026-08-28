@@ -15,7 +15,12 @@ describe('ResponseService', () => {
       }),
     };
 
-    const responseService = new ResponseService(responseRepositoryMock as any);
+    const userServiceMock = {};
+
+    const responseService = new ResponseService(
+      responseRepositoryMock as any,
+      userServiceMock as any,
+    );
 
     const result = await responseService.create('user-id', 'vacancy-id');
 
@@ -37,7 +42,12 @@ describe('ResponseService', () => {
       create: vi.fn(),
     };
 
-    const responseService = new ResponseService(responseRepositoryMock as any);
+    const userServiceMock = {};
+
+    const responseService = new ResponseService(
+      responseRepositoryMock as any,
+      userServiceMock as any,
+    );
 
     const createResponse = async () => {
       await responseService.create('user-id', 'vacancy-id');
@@ -67,7 +77,12 @@ describe('ResponseService', () => {
       ]),
     };
 
-    const responseService = new ResponseService(responseRepositoryMock as any);
+    const userServiceMock = {};
+
+    const responseService = new ResponseService(
+      responseRepositoryMock as any,
+      userServiceMock as any,
+    );
 
     const options = {
       limit: 20,
@@ -101,7 +116,12 @@ describe('ResponseService', () => {
       getByOptionsAndUserId: vi.fn().mockResolvedValue([]),
     };
 
-    const responseService = new ResponseService(responseRepositoryMock as any);
+    const userServiceMock = {};
+
+    const responseService = new ResponseService(
+      responseRepositoryMock as any,
+      userServiceMock as any,
+    );
 
     const result = await responseService.getMine({ limit: 20, offset: 0 } as any, 'user-id');
 

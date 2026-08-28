@@ -19,6 +19,25 @@ class UserRepository {
     return rows[0];
   }
 
+  async getByVacancyId(id: string) {
+    const query = `
+      SELECT
+        u.id,
+        u.name,
+        u.email,
+        u.created_at
+      FROM vacancies v
+      JOIN companies c
+        ON v.company_id = c.id
+      JOIN users u
+        ON c.owner_user_id = u.id
+      WHERE v.id = $1
+      LIMIT 1
+    `;
+    const { rows } = await this.pool.query(query, [id]);
+    return rows[0];
+  }
+
   async existsByEmailOrUsername(name = '', email = ''): Promise<boolean> {
     const query = 'SELECT EXISTS (SELECT 1 FROM users WHERE name = $1 OR email = $2)';
     const { rows } = await this.pool.query(query, [name, email]);
