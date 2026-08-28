@@ -5,7 +5,7 @@ import ConflictError from '@/errors/ConflictError.js';
 import ResponseService from './response.service.js';
 
 vi.mock('@/infrastructure/kafka/producer.js', () => ({
-  sendMessage: vi.fn()
+  sendMessage: vi.fn(),
 }));
 
 describe('ResponseService', () => {
@@ -20,7 +20,7 @@ describe('ResponseService', () => {
     };
 
     const userServiceMock = {
-      getByVacancyId: vi.fn()
+      getByVacancyId: vi.fn(),
     };
 
     const responseService = new ResponseService(
@@ -49,7 +49,7 @@ describe('ResponseService', () => {
     };
 
     const userServiceMock = {
-      getByVacancyId: vi.fn()
+      getByVacancyId: vi.fn(),
     };
 
     const responseService = new ResponseService(
@@ -86,7 +86,7 @@ describe('ResponseService', () => {
     };
 
     const userServiceMock = {
-      getByVacancyId: vi.fn()
+      getByVacancyId: vi.fn(),
     };
 
     const responseService = new ResponseService(
@@ -127,7 +127,7 @@ describe('ResponseService', () => {
     };
 
     const userServiceMock = {
-      getByVacancyId: vi.fn()
+      getByVacancyId: vi.fn(),
     };
 
     const responseService = new ResponseService(

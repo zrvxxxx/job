@@ -25,6 +25,7 @@ class NotificationService {
 
       default:
         console.warn(`Unknown event type: ${event.type}`);
+        return;
     }
   }
 
