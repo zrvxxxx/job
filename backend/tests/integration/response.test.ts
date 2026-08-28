@@ -7,6 +7,10 @@ import pool from '@/config/postgres.js';
 
 import db from '../helpers/db.js';
 
+vi.mock('@/infrastructure/kafka/producer.js', () => ({
+  sendMessage: vi.fn()
+}));
+
 describe('Responses', () => {
   beforeEach(async () => {
     await db.reset();

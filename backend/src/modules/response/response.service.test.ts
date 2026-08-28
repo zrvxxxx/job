@@ -4,6 +4,10 @@ import ConflictError from '@/errors/ConflictError.js';
 
 import ResponseService from './response.service.js';
 
+vi.mock('@/infrastructure/kafka/producer.js', () => ({
+  sendMessage: vi.fn()
+}));
+
 describe('ResponseService', () => {
   it('Проверка что сервис создаёт отклик, если такого отклика ещё нет', async () => {
     const responseRepositoryMock = {
@@ -15,7 +19,9 @@ describe('ResponseService', () => {
       }),
     };
 
-    const userServiceMock = {};
+    const userServiceMock = {
+      getByVacancyId: vi.fn()
+    };
 
     const responseService = new ResponseService(
       responseRepositoryMock as any,
@@ -42,7 +48,9 @@ describe('ResponseService', () => {
       create: vi.fn(),
     };
 
-    const userServiceMock = {};
+    const userServiceMock = {
+      getByVacancyId: vi.fn()
+    };
 
     const responseService = new ResponseService(
       responseRepositoryMock as any,
@@ -77,7 +85,9 @@ describe('ResponseService', () => {
       ]),
     };
 
-    const userServiceMock = {};
+    const userServiceMock = {
+      getByVacancyId: vi.fn()
+    };
 
     const responseService = new ResponseService(
       responseRepositoryMock as any,
@@ -116,7 +126,9 @@ describe('ResponseService', () => {
       getByOptionsAndUserId: vi.fn().mockResolvedValue([]),
     };
 
-    const userServiceMock = {};
+    const userServiceMock = {
+      getByVacancyId: vi.fn()
+    };
 
     const responseService = new ResponseService(
       responseRepositoryMock as any,
