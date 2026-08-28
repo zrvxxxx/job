@@ -1,6 +1,8 @@
 const getWebSocketUrl = () => {
   if (import.meta.env.PROD) {
-    return process.env['NOTIFICATIONS'] ?? '';
+    const url = process.env['NOTIFICATIONS'] ?? ''
+    
+    return `${url}/ws/notifications`
   }
 
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
