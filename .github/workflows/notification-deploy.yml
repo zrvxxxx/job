@@ -1,0 +1,55 @@
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - services/notification/**
+      - docker-compose.yaml
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    permissions:
+      contents: read
+      packages: write
+        
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        run: corepack enable pnpm
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: services/notification/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --dir services/notification
+
+      - name: Run Linter
+        working-directory: services/notification
+        run: pnpm lint
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with: 
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: services/notification
+          file: services/notification/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository }}/notification:latest
+
+      - name: Trigger Render Deploy via Webhook
+        run: |
+          curl -X POST "${{ secrets.NOTIFICATION_RENDER_DEPLOY_HOOK_URL }}"
