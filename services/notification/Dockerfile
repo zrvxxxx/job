@@ -15,12 +15,14 @@ COPY . .
 RUN npx tsc && npx tsc-alias
 
 FROM node:22-alpine AS production
-RUN corepack enable pnpm
 WORKDIR /app
 ENV NODE_ENV=production
-COPY package*.json pnpm-lock.yaml ./
-RUN CI=true pnpm i --prod --frozen-lockfile && pnpm store prune
+RUN apk add --no-cache nginx gettext supervisor libc6-compat
 COPY --from=builder /app/dist ./dist
-EXPOSE 3000
-USER node
-CMD ["node", "./dist/src/index.js"]
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package*.json ./
+COPY nginx.conf /etc/nginx/nginx.conf.template
+COPY supervisor.conf /etc/supervisor/supervisord.conf
+EXPOSE 3000 3001
+CMD envsubst '${PORT}' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf && \
+    /usr/bin/supervisord -c /etc/supervisor/supervisord.conf
