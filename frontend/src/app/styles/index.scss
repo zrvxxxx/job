@@ -16,8 +16,8 @@ body {
 }
 
 .primary-link {
-  color: white;
-  background-color: black;
+  color: var(--bg-color);
+  background-color: var(--text-color);
 }
 
 .primary-button {

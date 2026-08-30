@@ -7,6 +7,7 @@
   left: 0;
   z-index: 9999;
   background-color: rgba(255, 255, 255, 0.25);
+  background-color: var(--bg-color);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
@@ -18,6 +19,7 @@
     padding-right: 30px;
     font-size: m.rem(27);
     font-weight: 500;
+    color: var(--text-color);
   }
 
   &__nav {
@@ -91,15 +93,16 @@
       padding-inline: 20px;
       border-radius: 6px;
       text-wrap: nowrap;
+      color: var(--text-color);
 
       @include m.hover {
-        background-color: rgba(102, 102, 102, 0.25);
+        background-color: var(--bg-color);
 
         @include m.transition(background-color);
       }
 
       &.active {
-        background-color: white;
+        background-color: var(--bg-color);
       }
     }
   }
@@ -145,6 +148,7 @@
 .account {
   &__register-link {
     border: var(--button-border);
+    color: var(--text-color)
   }
 
   &__login-link {
