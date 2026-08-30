@@ -35,6 +35,9 @@
   }
 
   &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
     padding: m.rem(24);
     border: var(--main-block-border);
     border-radius: m.rem(12);
