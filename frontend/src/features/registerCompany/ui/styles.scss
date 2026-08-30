@@ -2,7 +2,7 @@
   width: 30vw;
   padding: 35px;
   min-width: 275px;
-  border: v.$main-block-border;
+  border: var(--main-block-border);
   border-radius: 6px;
   font-size: m.rem(18);
 
@@ -13,14 +13,14 @@
 
     & input {
       height: 40px;
-      border: v.$input-border;
+      border: var(--input-border);
       border-radius: 6px;
     }
 
     & textarea {
       max-height: 420px;
       min-height: 140px;
-      border: v.$input-border;
+      border: var(--input-border);
       border-radius: 6px;
     }
   }

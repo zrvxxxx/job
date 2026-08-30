@@ -1,7 +1,7 @@
 .response-card {
-  background-color: v.$bg-color;
-  color: v.$text-color;
-  border: v.$vacancy-border;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border: var(--vacancy-border);
   padding: m.rem(24);
   border-radius: m.rem(8);
   font-family: sans-serif;
@@ -12,7 +12,7 @@
   @include m.transition(box-shadow, border-color);
   @include m.hover {
     box-shadow: 0 m.rem(4) m.rem(12) rgba(0, 0, 0, 0.08);
-    border-color: v.$primary-color;
+    border-color: var(--primary-color);
   }
 
   &__header {
@@ -45,7 +45,7 @@
   &__company,
   &__location {
     font-size: m.rem(14);
-    color: v.$primary-color;
+    color: var(--primary-color);
     font-weight: 500;
     width: 100%;
     overflow: hidden;
@@ -73,7 +73,7 @@
 
   &__user-label {
     font-size: m.rem(14);
-    color: v.$primary-color;
+    color: var(--primary-color);
     width: m.rem(80);
   }
 
@@ -87,7 +87,7 @@
 
   &__user-email {
     font-size: m.rem(14);
-    color: v.$text-color;
+    color: var(--text-color);
     text-decoration: none;
     white-space: nowrap;
     overflow: hidden;
@@ -96,7 +96,7 @@
     @include m.transition(color);
 
     @include m.hover {
-      color: v.$primary-color;
+      color: var(--primary-color);
     }
   }
 
@@ -107,9 +107,9 @@
   &__button {
     width: 100%;
     padding: m.rem(10) m.rem(16);
-    background-color: v.$button-color;
-    border: v.$button-border;
-    color: v.$text-color;
+    background-color: var(--button-color);
+    border: var(--button-border);
+    color: var(--text-color);
     border-radius: m.rem(4);
     font-size: m.rem(14);
     cursor: pointer;
@@ -119,7 +119,7 @@
 
     @include m.hover {
       background-color: rgba(102, 102, 102, 0.25);
-      border-color: v.$main-block-border;
+      border-color: var(--main-block-border);
     }
 
     &:active {

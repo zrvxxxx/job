@@ -5,8 +5,8 @@
   min-width: 265px;
   padding: 16px;
   border-radius: 12px;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--bg-color);
+  border: var(--vacancy-border);
   text-wrap: auto;
 
   @include m.transition(transform, box-shadow);
@@ -41,7 +41,7 @@
   &__date {
     margin: 0;
     font-size: 14px;
-    color: #6b7280;
+    color: var(--primary-color);
   }
 
   &__actions {

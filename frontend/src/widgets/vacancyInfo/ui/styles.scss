@@ -10,7 +10,7 @@
 
   &__header {
     padding-bottom: m.rem(16);
-    border-bottom: v.$main-block-border;
+    border-bottom: var(--main-block-border);
 
     h1 {
       font-size: m.rem(36);
@@ -27,7 +27,7 @@
 
   &__field {
     padding: m.rem(16);
-    border: v.$main-block-border;
+    border: var(--main-block-border);
     border-radius: m.rem(8);
     min-width: 0;
 
@@ -41,13 +41,13 @@
 
   &__label {
     font-size: m.rem(14);
-    color: v.$primary-color;
+    color: var(--primary-color);
   }
 
   &__description,
   &__company {
     padding: m.rem(24);
-    border: v.$main-block-border;
+    border: var(--main-block-border);
     border-radius: m.rem(8);
     min-width: 0;
 

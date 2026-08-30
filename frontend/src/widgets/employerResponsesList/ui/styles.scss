@@ -9,14 +9,14 @@
 
   &__title {
     font-size: m.rem(32);
-    color: v.$text-color;
+    color: var(--text-color);
     margin: 0;
     font-weight: 700;
   }
 
   &__subtitle {
     font-size: m.rem(16);
-    color: v.$primary-color;
+    color: var(--primary-color);
     margin: 0;
   }
 

@@ -114,11 +114,11 @@
 
   &__notifications {
     @include m.hover {
-      color: v.$primary-color;
+      color: var(--primary-color);
     }
 
     &.active {
-      color: v.$primary-color;
+      color: var(--primary-color);
     }
   }
 
@@ -130,13 +130,13 @@
       & path {
         @include m.transition(stroke);
 
-        stroke: v.$primary-color;
+        stroke: var(--primary-color);
       }
     }
 
     &.active {
       & path {
-        stroke: v.$primary-color;
+        stroke: var(--primary-color);
       }
     }
   }
@@ -144,7 +144,7 @@
 
 .account {
   &__register-link {
-    border: v.$button-border;
+    border: var(--button-border);
   }
 
   &__login-link {
@@ -184,7 +184,7 @@
   }
 
   & > span {
-    border: v.$main-block-border;
+    border: var(--main-block-border);
 
     @include m.transition(transform);
   }

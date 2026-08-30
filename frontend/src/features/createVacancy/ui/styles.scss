@@ -3,7 +3,7 @@
   min-width: 275px;
   min-height: 806px;
   padding: 35px;
-  border: v.$main-block-border;
+  border: var(--main-block-border);
   border-radius: 6px;
   font-size: m.rem(18);
 
@@ -16,7 +16,7 @@
     & textarea,
     & select {
       height: 40px;
-      border: v.$input-border;
+      border: var(--input-border);
       border-radius: 6px;
     }
 

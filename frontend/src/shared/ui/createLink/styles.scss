@@ -2,16 +2,16 @@
   width: 50px;
   height: 40px;
   border-radius: 6px;
-  background-color: black;
+  background-color: var(--text-color);
 
   @include m.flex-center();
   @include m.hover {
-    background-color: white;
+    background-color: var(--bg-color);
 
     @include m.transition(bg-color);
 
     & path {
-      stroke: black;
+      stroke: var(--text-color);
     }
   }
 }

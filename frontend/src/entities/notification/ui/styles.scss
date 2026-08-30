@@ -7,10 +7,10 @@
   width: 100%;
   padding: m.rem(16);
 
-  border: v.$vacancy-border;
+  border: var(--vacancy-border);
   border-radius: m.rem(8);
 
-  background-color: v.$bg-color;
+  background-color: var(--bg-color);
 
   &__content {
     @include m.flex-column(flex-start, stretch, m.rem(4));
@@ -22,7 +22,7 @@
   &__title {
     margin: 0;
 
-    color: v.$text-color;
+    color: var(--text-color);
 
     font-size: m.rem(16);
     font-weight: 600;
