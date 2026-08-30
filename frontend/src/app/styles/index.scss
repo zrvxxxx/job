@@ -1,6 +1,6 @@
 @use './reset';
 @use './mixins';
-@use './variables';
+@use './themes';
 @use './utilities';
 
 body {
@@ -13,21 +13,23 @@ body {
 #root {
   width: 100%;
   height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
 }
 
 .primary-link {
-  color: white;
-  background-color: black;
+  color: var(--bg-color);
+  background-color: var(--text-color);
 }
 
 .primary-button {
   padding: 10px;
-  border: v.$button-border;
+  border: var(--button-border);
   border-radius: 4px;
 
   @include m.transition(background-color);
 
   &:hover {
-    background-color: v.$button-color;
+    background-color: var(--button-color);
   }
 }

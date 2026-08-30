@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 
 import useUserStore from '@/entities/user/model/useUserStore';
+import ThemeSwitch from '@/features/themeSwitch/ui/ThemeSwitch';
 import PeopleSvg from '@/shared/ui/peopleSvg/PeopleSvg';
 
 import './styles.scss';
@@ -22,6 +23,7 @@ const Header = () => {
             <PeopleSvg />
           </NavLink>
           <div className="user__name">{user.name}</div>
+          <ThemeSwitch />
         </div>
       );
     }

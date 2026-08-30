@@ -1,7 +1,11 @@
 .delete-button {
+  & path {
+    fill: var(--text-color);
+  }
+  
   @include m.hover {
     & path {
-      fill: v.$error-message-text;
+      fill: var(--error-message-text);
 
       @include m.transition(fill);
     }

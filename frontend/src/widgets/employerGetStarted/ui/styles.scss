@@ -10,7 +10,7 @@
   }
 
   &__description {
-    color: v.$primary-color;
+    color: var(--primary-color);
     font-size: m.rem(18);
   }
 
@@ -22,7 +22,7 @@
     display: flex;
     min-width: 242px;
     padding: m.rem(20);
-    border: v.$main-block-border;
+    border: var(--main-block-border);
     border-radius: m.rem(8);
 
     & > span {
@@ -36,7 +36,7 @@
     height: m.rem(40);
 
     border-radius: 50%;
-    border: v.$button-border;
+    border: var(--button-border);
 
     font-weight: 700;
 
@@ -49,7 +49,7 @@
   }
 
   p {
-    color: v.$primary-color;
+    color: var(--primary-color);
     line-height: 1.5;
   }
 }

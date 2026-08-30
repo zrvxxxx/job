@@ -26,12 +26,12 @@ const EmployerVacanciesList = () => {
   };
 
   return (
-    <section className="employer-dashboard__vacancies">
-      <div className="employer-dashboard__vacancies-header">
+    <section className="employer-vacancies-list__vacancies">
+      <div className="employer-vacancies-list__vacancies-header">
         <h2>Мои вакансии:</h2>
         <CreateLink to="/vacancy/create" />
       </div>
-      <div className="employer-dashboard__my-vacancies">{renderVacancies()}</div>
+      <div className="employer-vacancies-list__my-vacancies">{renderVacancies()}</div>
     </section>
   );
 };

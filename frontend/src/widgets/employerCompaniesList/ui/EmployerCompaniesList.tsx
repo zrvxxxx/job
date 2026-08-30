@@ -26,12 +26,12 @@ const EmployerCompaniesList = () => {
   };
 
   return (
-    <section className="employer-dashboard__companies">
-      <div className="employer-dashboard__companies-header">
+    <section className="employer-companies-list__companies">
+      <div className="employer-companies-list__companies-header">
         <h2>Мои компании:</h2>
         <CreateLink to="/company/register" />
       </div>
-      <div className="employer-dashboard__my-companies">{renderCompanies()}</div>
+      <div className="employer-companies-list__my-companies">{renderCompanies()}</div>
     </section>
   );
 };

@@ -7,6 +7,7 @@
   left: 0;
   z-index: 9999;
   background-color: rgba(255, 255, 255, 0.25);
+  background-color: var(--bg-color);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
@@ -18,6 +19,7 @@
     padding-right: 30px;
     font-size: m.rem(27);
     font-weight: 500;
+    color: var(--text-color);
   }
 
   &__nav {
@@ -91,15 +93,16 @@
       padding-inline: 20px;
       border-radius: 6px;
       text-wrap: nowrap;
+      color: var(--text-color);
 
       @include m.hover {
-        background-color: rgba(102, 102, 102, 0.25);
+        background-color: var(--bg-color);
 
         @include m.transition(background-color);
       }
 
       &.active {
-        background-color: white;
+        background-color: var(--bg-color);
       }
     }
   }
@@ -114,11 +117,11 @@
 
   &__notifications {
     @include m.hover {
-      color: v.$primary-color;
+      color: var(--primary-color);
     }
 
     &.active {
-      color: v.$primary-color;
+      color: var(--primary-color);
     }
   }
 
@@ -126,17 +129,21 @@
     width: 30px;
     height: 30px;
 
+    & path {
+      stroke: var(--text-color)
+    }
+
     @include m.hover {
       & path {
         @include m.transition(stroke);
 
-        stroke: v.$primary-color;
+        stroke: var(--second-color);
       }
     }
 
     &.active {
       & path {
-        stroke: v.$primary-color;
+        stroke: var(--primary-color);
       }
     }
   }
@@ -144,7 +151,8 @@
 
 .account {
   &__register-link {
-    border: v.$button-border;
+    border: var(--button-border);
+    color: var(--text-color)
   }
 
   &__login-link {
@@ -184,7 +192,7 @@
   }
 
   & > span {
-    border: v.$main-block-border;
+    border: var(--main-block-border);
 
     @include m.transition(transform);
   }
