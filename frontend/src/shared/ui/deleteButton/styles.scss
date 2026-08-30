@@ -1,4 +1,8 @@
 .delete-button {
+  & path {
+    fill: var(--text-color);
+  }
+  
   @include m.hover {
     & path {
       fill: var(--error-message-text);
