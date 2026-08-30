@@ -129,11 +129,15 @@
     width: 30px;
     height: 30px;
 
+    & path {
+      stroke: var(--text-color)
+    }
+
     @include m.hover {
       & path {
         @include m.transition(stroke);
 
-        stroke: var(--primary-color);
+        stroke: var(--second-color);
       }
     }
 
