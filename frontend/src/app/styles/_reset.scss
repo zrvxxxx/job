@@ -1,75 +1,65 @@
-// 1. Сбрасываем отступы и настраиваем box-sizing для ВСЕХ элементов
 *,
 *::before,
 *::after {
-  box-sizing: border-box; // Теперь padding и border не раздувают ширину элементов
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-// 2. Настройки для плавного скролла и корректного отображения высоты
 html {
-  font-size: 16px; // Базовый размер для расчета rem
-  scroll-behavior: smooth; // Плавная прокрутка по якорным ссылкам
+  font-size: 16px;
+  scroll-behavior: smooth;
   height: 100%;
-  -webkit-text-size-adjust: 100%; // Запрещаем iOS менять размер шрифта при повороте
+  -webkit-text-size-adjust: 100%; 
   scrollbar-gutter: stable;
 }
 
-// 3. Базовые стили для body (улучшаем рендеринг шрифтов)
 body {
   min-height: 100%;
   line-height: 1.5;
-  text-rendering: optimizeSpeed; // Ускоряет отрисовку текста браузером
-  -webkit-font-smoothing: antialiased; // Делает шрифты более гладкими на Mac/iOS
+  text-rendering: optimizeSpeed; 
+  -webkit-font-smoothing: antialiased; 
   -moz-osx-font-smoothing: grayscale;
 }
 
-// 4. Элементы списков (убираем маркеры по умолчанию)
 ul,
 ol {
   list-style: none;
 }
 
-// 5. Ссылки (убираем подчеркивание и наследуем цвет текста)
 a {
   text-decoration: none;
   color: inherit;
-  display: inline-block; // Чтобы можно было задавать отступы
+  display: inline-block; 
 }
 
-// 6. Картинки и медиа-файлы (делаем их адаптивными по умолчанию)
 img,
 picture,
 video,
 canvas,
 svg {
   display: block;
-  max-width: 100%; // Картинка никогда не вылезет за пределы своего родителя
-  height: auto; // Сохраняем пропорции
-}
+  max-width: 100%; 
+  height: auto; 
 
-// 7. Формы, кнопки и инпуты (наследуют шрифты и сбрасывают дефолтные стили браузера)
 input,
 button,
 textarea,
 select {
-  font: inherit; // Инпуты теперь используют тот же шрифт, что и весь сайт
+  font: inherit; 
   color: inherit;
   background-color: transparent;
   border: none;
 }
 
-// Настройки конкретно для кнопок
 button {
   cursor: pointer;
 
   &:disabled {
-    cursor: default; // Если кнопка заблокирована — курсор обычный
+    cursor: default; 
   }
 }
 
-// Убираем дефолтную рамку при фокусе, но оставляем её для доступности (опционально)
 input:focus,
 textarea:focus,
 select:focus,
@@ -77,19 +67,15 @@ button:focus {
   outline: none;
 }
 
-// 8. Текстовое поле (запрещаем ломать верстку растягиванием по горизонтали)
 textarea {
-  resize: vertical; // Пользователь может тянуть его только вверх-вниз
+  resize: vertical; 
 }
 
-// 9. Сброс для таблиц
 table {
   border-collapse: collapse;
   border-spacing: 0;
 }
 
-// 10. Убираем анимации для пользователей, у которых они отключены в системе
-// (Важно для доступности и UX)
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {
     scroll-behavior: auto;
