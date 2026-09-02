@@ -41,44 +41,51 @@ Fullstack-платформа для поиска работы, создания 
 
 Оба клиента взаимодействуют с основным backend через HTTP API. Мобильное приложение использует тот же backend, но предоставляет ограниченный набор функций по сравнению с web-версией.
 
-Web-клиент дополнительно взаимодействует с Notification Service для получения уведомлений в реальном времени через WebSocket.
+Web-клиент дополнительно взаимодействует с Notification Service для получения уведомлений в реальном времени через WebSocket и, в отличие от мобильной версии, поддерживает переключение между светлой и тёмной темами.
 
 Основной backend отвечает за бизнес-логику приложения. Когда происходит событие, требующее уведомления пользователя, backend публикует событие в Apache Kafka.
 
 Notification Service является consumer'ом Kafka и обрабатывает полученные события. После создания уведомления сервис сохраняет его и доставляет пользователю через WebSocket.
 
 ```text
-┌─────────────────┐                    ┌─────────────────┐
-│  Web Frontend   │                    │  Mobile Client  │
-│   React + TS    │                    │  React Native   │
-└────────┬────────┘                    └────────┬────────┘
-         │                                      │
-         │ HTTP                                 │ HTTP
-         │                                      │
-         └──────────────────┬───────────────────┘
-                            ▼
-                   ┌─────────────────┐
-                   │     Backend     │
-                   │     Node.js     │
-                   └────────┬────────┘
-                            │
-                            │ Event
-                            ▼
-                   ┌─────────────────┐
-                   │      Kafka      │
-                   └────────┬────────┘
-                            │
-                            │ Event
-                            ▼
-                 ┌──────────────────────┐
-                 │ Notification Service │
-                 └──────────┬───────────┘
-                            │
-                            │ WebSocket
-                            ▼
-                   ┌─────────────────┐
-                   │  Web Frontend   │
-                   └─────────────────┘
+                         ┌─────────────────┐
+                         │  Web Frontend   │
+                         │   React + TS    │
+                         └────────┬────────┘
+                                  │
+                                  │ HTTP
+                                  ▼
+                         ┌─────────────────┐
+                         │     Backend     │
+                         │     Node.js     │
+                         └────────┬────────┘
+                                  │
+                                  │ Event
+                                  ▼
+                         ┌─────────────────┐
+                         │      Kafka      │
+                         └────────┬────────┘
+                                  │
+                                  │ Event
+                                  ▼
+                       ┌──────────────────────┐
+                       │ Notification Service │
+                       └──────────┬───────────┘
+                                  │
+                                  │ WebSocket
+                                  ▼
+                         ┌─────────────────┐
+                         │  Web Frontend   │
+                         └─────────────────┘
+
+
+┌─────────────────┐
+│  Mobile Client  │
+│  React Native   │
+└────────┬────────┘
+         │
+         │ HTTP
+         └──────────────────────► Backend
 ```
 
 Такое разделение позволяет использовать один backend для нескольких клиентов, сохраняя при этом независимость frontend-приложений.
@@ -96,7 +103,6 @@ Notification Service является consumer'ом Kafka и обрабатыв�
 **WebSocket** используется для доставки новых уведомлений web-клиенту в реальном времени.
 
 ---
-
 ## Frontend
 
 Основной frontend разработан на React и TypeScript.
@@ -120,12 +126,10 @@ Notification Service является consumer'ом Kafka и обрабатыв�
 - SCSS
     
 - Vite
-    
 
 Архитектура frontend построена с использованием подхода Feature-Sliced Design.
 
 ---
-
 ## Backend
 
 Backend реализован на Node.js и TypeScript.
@@ -140,34 +144,63 @@ Backend реализован на Node.js и TypeScript.
     
 - PostgreSQL
     
-- Redis
+- Kafka
+    
+- WebSocket
+    
+- Zod
     
 - JWT
     
 - bcrypt
-    
-- Kafka
-    
 
 Backend разделён на несколько уровней, что позволяет отделить HTTP-слой от бизнес-логики и работы с данными.
 
 ---
-
 ## Тестирование
 
 В проекте используются:
 
-- Vitest;
+- Vitest
     
-- React Testing Library;
+- React Testing Library
     
-- Playwright.
+- React Native Testing Library
+    
+- Playwright
+    
+- Supertest
+    
+- MSW
     
 
 Покрыты различные уровни тестирования:
 
-- unit-тесты;
+- unit-тесты
     
-- интеграционные тесты;
+- интеграционные тесты
     
-- end-to-end тесты.
+- end-to-end тесты
+
+---
+## Mobile
+
+### Основные технологии
+
+- React Native
+    
+- TypeScript
+    
+- Expo
+    
+- Expo Router
+    
+- React Navigation
+    
+- Zustand
+    
+- TanStack Query
+    
+- React Hook Form
+    
+- Zod
