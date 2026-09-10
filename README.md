@@ -187,22 +187,22 @@ Backend разделён на несколько уровней, что позв
 ---
 ## Mobile
 
+Мобильная версия приложения реализована на React Native и позволяет использовать основную функциональность Job Board с мобильного устройства.
+
 ### Основные технологии
 
-- React Native
-    
-- TypeScript
-    
-- Expo
-    
-- Expo Router
-    
-- React Navigation
-    
-- Zustand
-    
-- TanStack Query
-    
-- React Hook Form
-    
-- Zod
+* React Native
+* TypeScript
+* Expo
+* Expo Router
+* React Navigation
+* Zustand
+* TanStack Query
+* React Hook Form
+* Zod
+
+### Запуск
+
+Мобильное приложение доступно через Expo:
+
+**[Открыть приложение в Expo](https://expo.dev/accounts/zrvxxx/projects/mobile/builds/fa4f4c84-d5b1-42db-ba81-8dfa3db99776)**
